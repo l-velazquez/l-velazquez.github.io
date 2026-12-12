@@ -1,65 +1,349 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Luis Intro</title>
-        <link rel="icon" href="images/ico/LV.ico" />
-        <link rel="stylesheet" href="css/styles.css" />
-    </head>
-    <body>
-        <div class="container">
-            <h1 class="name">Luis Fernando Javier Velázquez-Sosa</h1>
-
-            <div class="links">
-                <a
-                    href="https://github.com/l-velazquez"
-                    target="_blank"
-                    class="icon"
-                >
-                    <img src="images/logo/github.webp" alt="GitHub" />
-                </a>
-                <a
-                    href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
-                    target="_blank"
-                    class="icon"
-                >
-                    <img src="images/logo/linkedin.webp" alt="LinkedIn" />
-                </a>
-            </div>
-            <div class="link">
-                <a href="projects.html" class="button" data-preload="projects.html"
-                    >View Projects</a
-                >
-            </div>
-            <div class="link">
-                <a href="resume.html" class="button" data-preload="resume.html"
-                    >View Resume</a
-                >
-            </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luis Fernando Javier Velázquez-Sosa — Software Engineer</title>
+    <meta
+      name="description"
+      content="Software engineer building desktop apps, developer tools and interactive maps of Puerto Rico."
+    />
+    <meta
+      property="og:title"
+      content="Luis Fernando Javier Velázquez-Sosa — Software Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Software engineer building desktop apps, developer tools and interactive maps of Puerto Rico."
+    />
+    <meta
+      property="og:image"
+      content="https://l-velazquez.com/images/share.jpg"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/ico/LV.ico" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+    <script src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><svg
+            width="42"
+            height="36"
+            aria-hidden="true"
+            viewBox="0 0 42 36"
+            fill="currentColor"
+          >
+            <path d="M2 4h6v22h10l3 6H2zM11 4h7l9 19 8-19h7L30 32h-6z" /></svg
+          >Luis Velázquez</a
+        >
+        <nav>
+          <a href="index.html" aria-current="page"
+            ><span data-es="Inicio">Home</span></a
+          ><a href="projects.html"><span data-es="Proyectos">Projects</span></a
+          ><a href="resume.html"><span data-es="Currículum">Résumé</span></a
+          ><a href="#contact"><span data-es="Contacto">Contact</span></a>
+        </nav>
+        <div class="settings">
+          <button id="language" aria-label="Cambiar a español">
+            <svg
+              class="globe"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2Q3 12 12 22Q21 12 12 2Z"
+              /></svg
+            ><span>ES</span></button
+          ><button id="theme" aria-label="Toggle color theme">
+            <svg
+              class="moon"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
+            ><svg
+              class="sun"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              />
+            </svg>
+          </button>
         </div>
-        <script>
-            document.querySelectorAll(".button").forEach((button) => {
-                let preloaded = false; // Keep track of whether the page has been preloaded
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="copy">
+            <h1>Luis Fernando Javier<br />Velázquez-Sosa</h1>
+            <p class="role">
+              <span data-es="Ingeniero de software">Software Engineer</span>
+            </p>
+            <p class="bio">
+              <span data-es="Desarrollo software para la salud, la investigación y la vida diaria, desde mapas de Puerto Rico hasta herramientas de desarrollo y aplicaciones de escritorio.">I build software for healthcare, research, and everyday use, from interactive maps of Puerto Rico to developer tools and desktop apps.</span>
+            </p>
+            <div class="buttons">
+              <a class="primary" href="#work"
+                ><span data-es="Ver proyectos">Explore my work</span>
+                <svg
+                  class="arrow"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 12h16m-6-6 6 6-6 6" /></svg></a
+              ><a class="secondary" href="resume.html"
+                ><span data-es="Ver currículum">View résumé</span></a
+              >
+            </div>
+            <div class="social">
+              <a href="https://github.com/l-velazquez"
+                ><img src="images/logo/github.webp" alt="" />GitHub</a
+              ><a href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
+                ><img src="images/logo/linkedin.webp" alt="" />LinkedIn</a
+              ><a href="mailto:luisfj.velazquez@gmail.com"
+                ><svg
+                  class="mail"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M2 5h20v14H2z M2 6l10 8L22 6" /></svg
+                ><span data-es="Correo">Email</span></a
+              >
+            </div>
+          </div>
+          <div class="atlas" aria-hidden="true">
+            <div class="grid"></div>
+            <img class="waves" src="images/waves.webp" alt="" /><img
+              class="island"
+              src="images/island.webp"
+              alt=""
+            />
+            <div class="pin">San Juan</div>
+            <svg class="compass" viewBox="0 0 64 88" fill="currentColor">
+              <text x="32" y="13" font-size="14" text-anchor="middle">N</text>
+              <g stroke="currentColor" fill="none">
+                <circle cx="32" cy="53" r="21" />
+                <path d="M32 22l4 27 26 4-26 4-4 26-4-26-26-4 26-4Z" />
+              </g>
+              <path
+                d="M32 22v31l-4-4ZM32 53l4 4-4 26ZM2 53h30l-4 4Zm30 0 4-4 26 4Z"
+              />
+            </svg>
+            <div class="coords">18°13′ N &nbsp; 66°35′ W</div>
+          </div>
+        </div>
+      </section>
+      <section id="work" class="wrap work">
+        <div class="heading">
+          <h2><span data-es="Proyectos destacados">Selected work</span></h2>
+          <a href="projects.html"
+            ><span data-es="Todos los proyectos">All projects</span>
+            <svg
+              class="arrow"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+          ></a>
+        </div>
+        <!-- catalog:start -->
+        <!-- Generated by scripts/build-projects.mjs from data/projects.json -->
 
-                button.addEventListener("mouseenter", () => {
-                    if (!preloaded) {
-                        const preloadUrl = button.getAttribute("data-preload");
-                        if (preloadUrl) {
-                            const preloadLink = document.createElement("link");
-                            preloadLink.rel = "prefetch";
-                            preloadLink.href = preloadUrl;
-                            document.head.appendChild(preloadLink);
-                            preloaded = true; // Mark as preloaded
-                        } else {
-                            console.warn(
-                                "No data-preload attribute set for",
-                                button,
-                            );
-                        }
-                    }
-                });
-            });
-        </script>
-    </body>
+        <div class="projects">
+        <article id="azul" data-category="apps" class="project wide">
+          <a class="preview" href="projects.html#azul" aria-labelledby="azul-title">
+            <img src="images/projects/azul.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+            <h3 id="azul-title">azul-code</h3>
+            <p><span data-es="Consulta cuánto usas Codex, Claude Code y OpenCode, a qué ritmo consumes tu cuota y cuánto te queda. Tu historial se guarda en tu Mac.">See how much you use Codex, Claude Code, and OpenCode, how fast you’re using your allowance, and what’s left. Your usage history stays on your Mac.</span></p>
+            <div class="stack">macOS &nbsp;·&nbsp; Electron &nbsp;·&nbsp; TypeScript</div>
+
+            <div class="actions">
+              <a href="projects.html#azul"><span data-es="Ver proyecto">Explore project</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/l-velazquez/ai-codeing-stats"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article id="pele" data-category="apps" class="project">
+          <a class="preview" href="projects.html#pele" aria-labelledby="pele-title">
+            <img src="images/projects/pele.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+            <h3 id="pele-title">Pele Studio</h3>
+            <p><span data-es="Convierte texto Mermaid en un diagrama, ajusta los colores y la tipografía y expórtalo como PNG o SVG.">Turn Mermaid text into a diagram, adjust the colors and typography, and export a PNG or SVG.</span></p>
+            <div class="stack">TypeScript &nbsp;·&nbsp; CodeMirror &nbsp;·&nbsp; Mermaid</div>
+
+            <div class="actions">
+              <a href="https://pele-studio.cc/"><span data-es="Abrir aplicación">Open app</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/l-velazquez/pele-studio"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article id="subwasm" data-category="apps" class="project">
+          <a class="preview" href="projects.html#subwasm" aria-labelledby="subwasm-title">
+            <img src="images/projects/subwasm.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+            <h3 id="subwasm-title">Subwasm</h3>
+            <p><span data-es="Añade subtítulos en varios idiomas y ajusta su sincronización en el navegador. El video permanece en tu dispositivo.">Add subtitle tracks in multiple languages and adjust their timing in your browser. Your video never leaves your device.</span></p>
+            <div class="stack">JavaScript &nbsp;·&nbsp; WebAssembly &nbsp;·&nbsp; FFmpeg</div>
+
+            <div class="actions">
+              <a href="https://l-velazquez.com/subwasm/"><span data-es="Abrir aplicación">Open app</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/l-velazquez/subwasm"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article id="health" data-category="data" class="project">
+          <a class="preview" href="projects.html#health" aria-labelledby="health-title">
+            <img src="images/health.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+            <h3 id="health-title"><span data-es="Riesgo de salud y determinantes sociales">SDOH Health Risk Dashboard</span></h3>
+            <p><span data-es="Compara el riesgo cardiometabólico con factores sociales por municipio y código postal en Puerto Rico.">Compare cardiometabolic risk with social factors across Puerto Rico’s municipalities and ZIP codes.</span></p>
+            <div class="stack">MapLibre GL &nbsp;·&nbsp; Chart.js &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Docker</div>
+
+            <div class="actions">
+              <a href="https://sdoh-rcmi.rcm.upr.edu/"><span data-es="Abrir mapa">Open map</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/l-velazquez/Dashboard-SDOH"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article id="flood" data-category="data" class="project">
+          <a class="preview" href="projects.html#flood" aria-labelledby="flood-title">
+            <img src="images/flood.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+            <h3 id="flood-title"><span data-es="Mapa de inundaciones de Puerto Rico">Puerto Rico Flood Hazard Map</span></h3>
+            <p><span data-es="Busca una dirección en Puerto Rico y explora las zonas inundables cercanas con datos de FEMA.">Search for an address in Puerto Rico and explore nearby flood hazard zones using FEMA data.</span></p>
+            <div class="stack">MapLibre &nbsp;·&nbsp; GeoJSON &nbsp;·&nbsp; JavaScript</div>
+
+            <div class="actions">
+              <a href="https://l-velazquez.com/inundacionespr/"><span data-es="Abrir mapa">Open map</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/l-velazquez/inundacionespr"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article id="chaic" data-category="web" class="project wide">
+          <a class="preview" href="projects.html#chaic" aria-labelledby="chaic-title">
+            <img src="images/projects/chaic.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+            <h3 id="chaic-title">Caribbean Health AI Congress</h3>
+            <p><span data-es="Diseñé y desarrollé la web del congreso de 2026 junto al Advanced Medical Research Center para que los asistentes pudieran consultar los ponentes, los talleres y el programa de dos días en San Juan.">I designed and built the 2026 congress website with the Advanced Medical Research Center so attendees could explore speakers, workshops, and the two-day program in San Juan.</span></p>
+            <div class="stack">HTML &nbsp;·&nbsp; CSS &nbsp;·&nbsp; JavaScript</div>
+
+            <div class="actions">
+              <a href="https://www.chaicpr.com/"><span data-es="Ver sitio">Visit site</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/l-velazquez/CHAIC"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </article>
+        </div>
+        <!-- catalog:end -->
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div>
+          <h2><span data-es="Contacto">Get in touch</span></h2>
+          <a href="mailto:luisfj.velazquez@gmail.com"
+            >luisfj.velazquez@gmail.com
+            <svg
+              class="out"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/l-velazquez"
+            ><img src="images/logo/github.webp" alt="" />GitHub</a
+          ><a href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
+            ><img src="images/logo/linkedin.webp" alt="" />LinkedIn</a
+          ><a href="mailto:luisfj.velazquez@gmail.com"
+            ><svg
+              class="mail"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M2 5h20v14H2z M2 6l10 8L22 6" /></svg
+            ><span data-es="Correo">Email</span></a
+          >
+        </div>
+      </div>
+      <div class="wrap fine">
+        © 2026 Luis Fernando Javier Velázquez-Sosa
+        <a href="https://registry.opendata.aws/terrain-tiles/"
+          ><span data-es="Datos de elevación">Terrain data</span> · Mapzen</a
+        >
+      </div>
+    </footer>
+  </body>
 </html>

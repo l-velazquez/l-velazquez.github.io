@@ -1,89 +1,204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resume — Luis Velázquez Sosa</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Résumé — Luis Velázquez-Sosa</title>
+    <meta
+      name="description"
+      content="Experience in software engineering, data science and biomedical informatics at the University of Puerto Rico."
+    />
+    <meta property="og:title" content="Résumé — Luis Velázquez-Sosa" />
+    <meta
+      property="og:description"
+      content="Experience in software engineering, data science and biomedical informatics at the University of Puerto Rico."
+    />
+    <meta
+      property="og:image"
+      content="https://l-velazquez.com/images/share.jpg"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="images/ico/LV.ico" />
+    <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/resume.css" />
+    <script src="site.js"></script>
   </head>
   <body>
-    <div class="page">
-      <header class="hero">
-        <div class="hero-inner">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><svg
+            width="42"
+            height="36"
+            aria-hidden="true"
+            viewBox="0 0 42 36"
+            fill="currentColor"
+          >
+            <path d="M2 4h6v22h10l3 6H2zM11 4h7l9 19 8-19h7L30 32h-6z" /></svg
+          >Luis Velázquez</a
+        >
+        <nav>
+          <a href="index.html"><span data-es="Inicio">Home</span></a
+          ><a href="projects.html"><span data-es="Proyectos">Projects</span></a
+          ><a href="resume.html" aria-current="page"
+            ><span data-es="Currículum">Résumé</span></a
+          ><a href="#contact"><span data-es="Contacto">Contact</span></a>
+        </nav>
+        <div class="settings">
+          <button id="language" aria-label="Cambiar a español">
+            <svg
+              class="globe"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2Q3 12 12 22Q21 12 12 2Z"
+              /></svg
+            ><span>ES</span></button
+          ><button id="theme" aria-label="Toggle color theme">
+            <svg
+              class="moon"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
+            ><svg
+              class="sun"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="wrap resume">
+        <div class="identity">
           <img
             src="images/profile_picture/profile_medium.webp"
-            alt="Profile Picture"
-            class="avatar"
+            alt=""
+            width="110"
+            height="110"
           />
-          <div class="hero-text">
-            <h1>Luis Fernando Javier Velázquez Sosa</h1>
-            <p class="tagline">
-              Software Engineer
+          <div>
+            <h1>Luis Fernando Javier Velázquez-Sosa</h1>
+            <p class="role">
+              <span data-es="Ingeniero de software">Software Engineer</span>
             </p>
-            <ul class="contact-bar">
-              <li>
-                <a href="mailto:luisfj.velazquez@gmail.com"
-                  >luisfj.velazquez@gmail.com</a
-                >
-              </li>
-              <li><span>(571)-457-1608</span></li>
-              <li>
-                <a
-                  href="https://github.com/l-velazquez"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >GitHub</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >LinkedIn</a
-                >
-              </li>
-            </ul>
+            <div class="contacts">
+              <a href="mailto:luisfj.velazquez@gmail.com"
+                >luisfj.velazquez@gmail.com</a
+              ><a href="tel:+15714571608">(571) 457-1608</a
+              ><a href="https://github.com/l-velazquez">GitHub</a
+              ><a href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
+                >LinkedIn</a
+              >
+            </div>
           </div>
+          <a class="primary" id="pdf" href="Luis-Velazquez-Sosa.pdf" download
+            ><svg
+              class="download"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6" /></svg
+            ><span data-es="Descargar PDF">Download PDF</span></a
+          >
         </div>
-      </header>
-
-      <main class="content">
         <div class="two-col">
           <!-- LEFT COLUMN -->
           <div class="col-main">
             <section class="section">
-              <h2 class="section-title">Experience</h2>
+              <h2 class="section-title">
+                <span data-es="Experiencia">Experience</span>
+              </h2>
 
               <div class="timeline">
                 <div class="timeline-item">
                   <div class="timeline-marker"></div>
                   <div class="timeline-body">
-                    <span class="date">Sep 2025 — Present</span>
-                    <h3>Software Engineer</h3>
+                    <span class="date"
+                      ><span data-es="sep. 2025 — presente"
+                        >Sep 2025 — Present</span
+                      ></span
+                    >
+                    <h3>
+                      <span data-es="Ingeniero de software"
+                        >Software Engineer</span
+                      >
+                    </h3>
                     <p class="org">
-                      University of Puerto Rico, Medical Sciences Campus —
-                      Deanship for Academic Affairs
+                      <span
+                        data-es="Universidad de Puerto Rico, Recinto de Ciencias Médicas — Decanato de Asuntos Académicos"
+                        >University of Puerto Rico, Medical Sciences Campus —
+                        Deanship for Academic Affairs</span
+                      >
                     </p>
                     <ul>
                       <li>
-                        Designing and building "Cultura de Datos," an
-                        institutional database system to centralize data
-                        collection and reporting for accreditation compliance.
+                        <span
+                          data-es="Diseño y desarrollo Cultura de Datos, un sistema institucional que centraliza la recopilación de datos y los informes para la acreditación."
+                          >Designing and building "Cultura de Datos," an
+                          institutional database system to centralize data
+                          collection and reporting for accreditation
+                          compliance.</span
+                        >
                       </li>
                       <li>
-                        Architecting the full stack: database schema design,
-                        REST API development with Django, and frontend
-                        interfaces.
+                        <span
+                          data-es="Diseño esquemas de bases de datos, desarrollo API REST con Django y creo interfaces de usuario."
+                          >Architecting the full stack: database schema design,
+                          REST API development with Django, and frontend
+                          interfaces.</span
+                        >
                       </li>
                       <li>
-                        Managing server deployments, CI/CD pipelines, Docker
-                        and Docker Compose environments on Linux.
+                        <span
+                          data-es="Gestiono despliegues, procesos de integración y entrega continuas y entornos de Docker y Docker Compose en Linux."
+                          >Managing server deployments, CI/CD pipelines, Docker
+                          and Docker Compose environments on Linux.</span
+                        >
                       </li>
                       <li>
-                        Producing technical documentation, system requirements,
-                        and API specifications for stakeholder alignment.
+                        <span
+                          data-es="Preparo documentación técnica, requisitos del sistema y especificaciones de API con las partes interesadas."
+                          >Producing technical documentation, system
+                          requirements, and API specifications for stakeholder
+                          alignment.</span
+                        >
                       </li>
                     </ul>
                   </div>
@@ -92,29 +207,55 @@
                 <div class="timeline-item">
                   <div class="timeline-marker"></div>
                   <div class="timeline-body">
-                    <span class="date">Aug 2024 — Sep 2025</span>
-                    <h3>Data Scientist &amp; ML Specialist</h3>
+                    <span class="date"
+                      ><span data-es="ago. 2024 — sep. 2025"
+                        >Aug 2024 — Sep 2025</span
+                      ></span
+                    >
+                    <h3>
+                      <span
+                        data-es="Científico de datos y especialista en aprendizaje automático"
+                        >Data Scientist &amp; ML Specialist</span
+                      >
+                    </h3>
                     <p class="org">
-                      University of Puerto Rico, Medical Sciences Campus —
-                      RCMI-CCRHD
+                      <span
+                        data-es="Universidad de Puerto Rico, Recinto de Ciencias Médicas — RCMI-CCRHD"
+                        >University of Puerto Rico, Medical Sciences Campus —
+                        RCMI-CCRHD</span
+                      >
                     </p>
                     <ul>
                       <li>
-                        Collaborating with medical labs to determine reference
-                        intervals for cardio-metabolic diseases using ML to
-                        classify pathological vs. non-pathological results.
+                        <span
+                          data-es="Colaboré con laboratorios para determinar intervalos de referencia cardiometabólicos y distinguir resultados patológicos mediante aprendizaje automático."
+                          >Collaborated with medical labs to determine reference
+                          intervals for cardio-metabolic diseases using ML to
+                          classify pathological vs. non-pathological
+                          results.</span
+                        >
                       </li>
                       <li>
-                        Researching population-specific variations (race, gender,
-                        ethnicity) using OCHIN and local Puerto Rican lab data.
+                        <span
+                          data-es="Investigué variaciones por raza, género y etnia con datos de OCHIN y laboratorios de Puerto Rico."
+                          >Researched population-specific variations (race,
+                          gender, ethnicity) using OCHIN and local Puerto Rican
+                          lab data.</span
+                        >
                       </li>
                       <li>
-                        Working with R, Python, and advanced ML algorithms on
-                        large clinical datasets.
+                        <span
+                          data-es="Utilicé R, Python y algoritmos de aprendizaje automático con grandes conjuntos de datos clínicos."
+                          >Worked with R, Python, and advanced ML algorithms on
+                          large clinical datasets.</span
+                        >
                       </li>
                       <li>
-                        Aiming to improve diagnosis accuracy by tailoring
-                        reference intervals for diverse populations.
+                        <span
+                          data-es="Estudié cómo adaptar los intervalos de referencia a diversas poblaciones para mejorar la precisión del diagnóstico."
+                          >Aimed to improve diagnosis accuracy by tailoring
+                          reference intervals for diverse populations.</span
+                        >
                       </li>
                     </ul>
                   </div>
@@ -123,20 +264,38 @@
                 <div class="timeline-item">
                   <div class="timeline-marker"></div>
                   <div class="timeline-body">
-                    <span class="date">Apr 2023 — Jun 2024</span>
-                    <h3>Software Engineer</h3>
+                    <span class="date"
+                      ><span data-es="abr. 2023 — jun. 2024"
+                        >Apr 2023 — Jun 2024</span
+                      ></span
+                    >
+                    <h3>
+                      <span data-es="Ingeniero de software"
+                        >Software Engineer</span
+                      >
+                    </h3>
                     <p class="org">
-                      University of Puerto Rico, Río Piedras Campus — DECEP
+                      <span
+                        data-es="Universidad de Puerto Rico, Recinto de Río Piedras — DECEP"
+                        >University of Puerto Rico, Río Piedras Campus —
+                        DECEP</span
+                      >
                     </p>
                     <ul>
                       <li>
-                        Enhanced a Django + PostgreSQL platform: improved UI,
-                        streamlined course enrollments, and integrated Stripe
-                        payments.
+                        <span
+                          data-es="Mejoré la interfaz y la matrícula de cursos e integré pagos con Stripe en una plataforma Django y PostgreSQL."
+                          >Enhanced a Django + PostgreSQL platform: improved UI,
+                          streamlined course enrollments, and integrated Stripe
+                          payments.</span
+                        >
                       </li>
                       <li>
-                        Worked with Agile methodologies using Python, SQL, HTML,
-                        CSS, and JavaScript.
+                        <span
+                          data-es="Trabajé con metodologías ágiles y Python, SQL, HTML, CSS y JavaScript."
+                          >Worked with Agile methodologies using Python, SQL,
+                          HTML, CSS, and JavaScript.</span
+                        >
                       </li>
                     </ul>
                   </div>
@@ -145,20 +304,39 @@
                 <div class="timeline-item">
                   <div class="timeline-marker"></div>
                   <div class="timeline-body">
-                    <span class="date">Nov 2022 — Sep 2023</span>
-                    <h3>Biomedical Informatics Research Student</h3>
+                    <span class="date"
+                      ><span data-es="nov. 2022 — sep. 2023"
+                        >Nov 2022 — Sep 2023</span
+                      ></span
+                    >
+                    <h3>
+                      <span
+                        data-es="Estudiante investigador de informática biomédica"
+                        >Biomedical Informatics Research Student</span
+                      >
+                    </h3>
                     <p class="org">
-                      University of Puerto Rico, Medical Sciences Campus —
-                      RCMI-CCRHD
+                      <span
+                        data-es="Universidad de Puerto Rico, Recinto de Ciencias Médicas — RCMI-CCRHD"
+                        >University of Puerto Rico, Medical Sciences Campus —
+                        RCMI-CCRHD</span
+                      >
                     </p>
                     <ul>
                       <li>
-                        Applied unsupervised ML for data visualization and
-                        statistical analysis with Python and R.
+                        <span
+                          data-es="Apliqué aprendizaje no supervisado para visualización de datos y análisis estadístico con Python y R."
+                          >Applied unsupervised ML for data visualization and
+                          statistical analysis with Python and R.</span
+                        >
                       </li>
                       <li>
-                        Analyzed confidential patient data uncovering patterns in
-                        lab outcomes by sex, age, and ethnicity.
+                        <span
+                          data-es="Analicé datos confidenciales de pacientes para identificar patrones en resultados de laboratorio por sexo, edad y etnia."
+                          >Analyzed confidential patient data uncovering
+                          patterns in lab outcomes by sex, age, and
+                          ethnicity.</span
+                        >
                       </li>
                     </ul>
                   </div>
@@ -170,18 +348,30 @@
           <!-- RIGHT COLUMN -->
           <div class="col-side">
             <section class="section">
-              <h2 class="section-title">Education</h2>
+              <h2 class="section-title">
+                <span data-es="Educación">Education</span>
+              </h2>
               <div class="card">
-                <h3>University of Puerto Rico, Río Piedras</h3>
-                <p>B.S. Computer Science</p>
+                <h3>
+                  <span data-es="Universidad de Puerto Rico, Río Piedras"
+                    >University of Puerto Rico, Río Piedras</span
+                  >
+                </h3>
+                <p>
+                  <span data-es="Bachillerato en Ciencias de Computación"
+                    >B.S. Computer Science</span
+                  >
+                </p>
               </div>
             </section>
 
             <section class="section">
-              <h2 class="section-title">Skills</h2>
+              <h2 class="section-title">
+                <span data-es="Destrezas">Skills</span>
+              </h2>
 
               <div class="skill-group">
-                <h4>Languages</h4>
+                <h4><span data-es="Lenguajes">Languages</span></h4>
                 <div class="tags">
                   <span class="tag">Python</span>
                   <span class="tag">C++</span>
@@ -194,7 +384,11 @@
               </div>
 
               <div class="skill-group">
-                <h4>Frameworks &amp; Tools</h4>
+                <h4>
+                  <span data-es="Marcos de trabajo y herramientas"
+                    >Frameworks &amp; Tools</span
+                  >
+                </h4>
                 <div class="tags">
                   <span class="tag">Django</span>
                   <span class="tag">REST APIs</span>
@@ -208,7 +402,7 @@
               </div>
 
               <div class="skill-group">
-                <h4>Databases</h4>
+                <h4><span data-es="Bases de datos">Databases</span></h4>
                 <div class="tags">
                   <span class="tag">PostgreSQL</span>
                   <span class="tag">SQL</span>
@@ -216,7 +410,7 @@
               </div>
 
               <div class="skill-group">
-                <h4>Platforms</h4>
+                <h4><span data-es="Plataformas">Platforms</span></h4>
                 <div class="tags">
                   <span class="tag">Linux</span>
                   <span class="tag">macOS</span>
@@ -226,20 +420,69 @@
               </div>
 
               <div class="skill-group">
-                <h4>Languages (Spoken)</h4>
+                <h4><span data-es="Idiomas">Languages (Spoken)</span></h4>
                 <div class="tags">
-                  <span class="tag">English</span>
-                  <span class="tag">Spanish</span>
+                  <span class="tag"><span data-es="Inglés">English</span></span>
+                  <span class="tag"
+                    ><span data-es="Español">Spanish</span></span
+                  >
                 </div>
               </div>
             </section>
           </div>
         </div>
-      </main>
-
-      <footer>
-        <p>&copy; 2026 Luis Fernando Javier Velázquez Sosa</p>
-      </footer>
-    </div>
+      </div>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div>
+          <h2><span data-es="Contacto">Get in touch</span></h2>
+          <a href="mailto:luisfj.velazquez@gmail.com"
+            >luisfj.velazquez@gmail.com
+            <svg
+              class="out"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/l-velazquez"
+            ><img src="images/logo/github.webp" alt="" />GitHub</a
+          ><a href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
+            ><img src="images/logo/linkedin.webp" alt="" />LinkedIn</a
+          ><a href="mailto:luisfj.velazquez@gmail.com"
+            ><svg
+              class="mail"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M2 5h20v14H2z M2 6l10 8L22 6" /></svg
+            ><span data-es="Correo">Email</span></a
+          >
+        </div>
+      </div>
+      <div class="wrap fine">
+        © 2026 Luis Fernando Javier Velázquez-Sosa
+        <a href="https://registry.opendata.aws/terrain-tiles/"
+          ><span data-es="Datos de elevación">Terrain data</span> · Mapzen</a
+        >
+      </div>
+    </footer>
   </body>
 </html>

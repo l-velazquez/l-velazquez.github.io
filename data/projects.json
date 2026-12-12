@@ -1,0 +1,216 @@
+[
+  {
+    "id": "azul",
+    "category": "apps",
+    "featured": "wide",
+    "title": "azul-code",
+    "image": "images/projects/azul.webp",
+    "repo": "ai-codeing-stats",
+    "stack": ["macOS", "Electron", "TypeScript"],
+    "description": {
+      "en": "See how much you use Codex, Claude Code, and OpenCode, how fast you’re using your allowance, and what’s left. Your usage history stays on your Mac.",
+      "es": "Consulta cuánto usas Codex, Claude Code y OpenCode, a qué ritmo consumes tu cuota y cuánto te queda. Tu historial se guarda en tu Mac."
+    },
+    "details": {
+      "en": "Compare token usage by model, project, or session. A menu bar summary keeps your remaining allowance in sight while you code.",
+      "es": "Compara el consumo de tokens por modelo, proyecto o sesión. La barra de menús muestra tu cuota disponible mientras programas."
+    }
+  },
+  {
+    "id": "pele",
+    "category": "apps",
+    "featured": "standard",
+    "title": "Pele Studio",
+    "image": "images/projects/pele.webp",
+    "repo": "pele-studio",
+    "live": "https://pele-studio.cc/",
+    "stack": ["TypeScript", "CodeMirror", "Mermaid"],
+    "description": {
+      "en": "Turn Mermaid text into a diagram, adjust the colors and typography, and export a PNG or SVG.",
+      "es": "Convierte texto Mermaid en un diagrama, ajusta los colores y la tipografía y expórtalo como PNG o SVG."
+    },
+    "details": {
+      "en": "Pele renders the diagram as you type. If the syntax breaks, the editor highlights the error and keeps the last valid preview on screen.",
+      "es": "Pele dibuja el diagrama mientras escribes. Si hay un error de sintaxis, el editor lo señala y conserva la última vista válida."
+    }
+  },
+  {
+    "id": "subwasm",
+    "category": "apps",
+    "featured": "standard",
+    "title": "Subwasm",
+    "image": "images/projects/subwasm.webp",
+    "repo": "subwasm",
+    "live": "https://l-velazquez.com/subwasm/",
+    "stack": ["JavaScript", "WebAssembly", "FFmpeg"],
+    "description": {
+      "en": "Add subtitle tracks in multiple languages and adjust their timing in your browser. Your video never leaves your device.",
+      "es": "Añade subtítulos en varios idiomas y ajusta su sincronización en el navegador. El video permanece en tu dispositivo."
+    },
+    "details": {
+      "en": "FFmpeg copies the audio and video without re-encoding. Each SRT file becomes a separate track that viewers can switch on or off.",
+      "es": "FFmpeg copia el audio y el video sin volver a codificarlos. Cada archivo SRT se convierte en una pista que puedes activar o desactivar."
+    }
+  },
+  {
+    "id": "health",
+    "category": "data",
+    "featured": "standard",
+    "title": {
+      "en": "SDOH Health Risk Dashboard",
+      "es": "Riesgo de salud y determinantes sociales"
+    },
+    "image": "images/health.webp",
+    "repo": "Dashboard-SDOH",
+    "live": "https://sdoh-rcmi.rcm.upr.edu/",
+    "stack": ["MapLibre GL", "Chart.js", "JavaScript", "Docker"],
+    "description": {
+      "en": "Compare cardiometabolic risk with social factors across Puerto Rico’s municipalities and ZIP codes.",
+      "es": "Compara el riesgo cardiometabólico con factores sociales por municipio y código postal en Puerto Rico."
+    },
+    "details": {
+      "en": "The dashboard combines Abartys Health laboratory data with the U.S. Census American Community Survey. Circles show health risk over a map of the selected demographic factor.",
+      "es": "El panel combina datos de laboratorio de Abartys Health con la Encuesta sobre la Comunidad Estadounidense del Censo. Los círculos indican el riesgo sobre un mapa del factor demográfico seleccionado."
+    }
+  },
+  {
+    "id": "flood",
+    "category": "data",
+    "featured": "standard",
+    "title": {
+      "en": "Puerto Rico Flood Hazard Map",
+      "es": "Mapa de inundaciones de Puerto Rico"
+    },
+    "image": "images/flood.webp",
+    "repo": "inundacionespr",
+    "live": "https://l-velazquez.com/inundacionespr/",
+    "stack": ["MapLibre", "GeoJSON", "JavaScript"],
+    "description": {
+      "en": "Search for an address in Puerto Rico and explore nearby flood hazard zones using FEMA data.",
+      "es": "Busca una dirección en Puerto Rico y explora las zonas inundables cercanas con datos de FEMA."
+    },
+    "details": {
+      "en": "Switch between street and satellite views and compare risk zones with base flood elevations from the National Flood Hazard Layer.",
+      "es": "Alterna entre calles y satélite y compara las zonas de riesgo con las elevaciones de inundación base de FEMA."
+    }
+  },
+  {
+    "id": "chaic",
+    "category": "web",
+    "featured": "wide",
+    "title": "Caribbean Health AI Congress",
+    "image": "images/projects/chaic.webp",
+    "repo": "CHAIC",
+    "live": "https://www.chaicpr.com/",
+    "stack": ["HTML", "CSS", "JavaScript"],
+    "description": {
+      "en": "I designed and built the 2026 congress website with the Advanced Medical Research Center so attendees could explore speakers, workshops, and the two-day program in San Juan.",
+      "es": "Diseñé y desarrollé la web del congreso de 2026 junto al Advanced Medical Research Center para que los asistentes pudieran consultar los ponentes, los talleres y el programa de dos días en San Juan."
+    },
+    "details": {
+      "en": "The interactive agenda calculates session totals from the published schedule, keeping the daily summaries in sync when the program changes.",
+      "es": "La agenda interactiva calcula los totales de sesiones a partir del programa publicado para que el resumen diario refleje cada cambio."
+    }
+  },
+  {
+    "id": "apple",
+    "category": "apps",
+    "title": "Apple Intelligence Report Explorer",
+    "image": "images/projects/apple.webp",
+    "repo": "Apple-Inteligence-Report-Deserialization",
+    "live": "https://apple-inteligence-report.lvelazquez.cc/",
+    "stack": ["JavaScript", "JSON"],
+    "description": {
+      "en": "Inspect model requests and Private Cloud Compute activity from an Apple Intelligence report without uploading it.",
+      "es": "Examina las solicitudes a modelos y la actividad de Private Cloud Compute sin subir tu informe de Apple Intelligence."
+    },
+    "details": {
+      "en": "The browser parses a JSON export in memory so you can follow request IDs and explore the report structure locally.",
+      "es": "El navegador procesa el archivo JSON en memoria para que puedas seguir los identificadores de solicitudes y explorar el informe localmente."
+    }
+  },
+  {
+    "id": "rcm",
+    "category": "data",
+    "title": { "en": "RCM Organization Chart", "es": "Organigrama del RCM" },
+    "image": "images/projects/rcm.webp",
+    "repo": "Organigrama-RCM",
+    "live": "https://l-velazquez.com/Organigrama-RCM/",
+    "stack": ["HTML", "CSS", "JavaScript"],
+    "description": {
+      "en": "Explore the academic and administrative structure of the University of Puerto Rico’s Medical Sciences Campus.",
+      "es": "Explora la estructura académica y administrativa del Recinto de Ciencias Médicas de la Universidad de Puerto Rico."
+    },
+    "details": {
+      "en": "Expand branches of the bilingual chart to trace how offices and departments connect to the campus leadership.",
+      "es": "Expande las ramas del organigrama bilingüe para ver cómo se relacionan las oficinas y departamentos con la rectoría."
+    }
+  },
+  {
+    "id": "unifood",
+    "category": "systems",
+    "title": "UniFood API",
+    "image": "images/projects/unifood.svg",
+    "repo": "UniFood_API",
+    "stack": ["C#", ".NET 7", "REST"],
+    "description": {
+      "en": "A campus dining API that brings together universities, dining locations, menus, and personal favorites.",
+      "es": "Una API que reúne universidades, establecimientos de comida, menús y favoritos personales."
+    },
+    "details": {
+      "en": "Separate controllers handle campus data, menus, and user accounts for the UniFood client.",
+      "es": "Controladores independientes gestionan los datos universitarios, los menús y las cuentas de usuario para el cliente de UniFood."
+    }
+  },
+  {
+    "id": "clock",
+    "category": "hardware",
+    "title": { "en": "LED Matrix Clock", "es": "Reloj de matriz LED" },
+    "image": "images/projects/clock.svg",
+    "repo": "clock-led-matrix",
+    "stack": ["Python", "Raspberry Pi Zero 2 W", "OpenWeatherMap"],
+    "description": {
+      "en": "A Raspberry Pi desk clock that displays the time and local temperature on a 64 × 32 LED panel.",
+      "es": "Un reloj de escritorio con Raspberry Pi que muestra la hora y la temperatura local en un panel LED de 64 × 32."
+    },
+    "details": {
+      "en": "The display changes color throughout the day and refreshes the weather reading every ten minutes.",
+      "es": "La pantalla cambia de color durante el día y actualiza la temperatura cada diez minutos."
+    }
+  },
+  {
+    "id": "transport",
+    "category": "systems",
+    "title": {
+      "en": "Reliable Transport Layer",
+      "es": "Capa de transporte confiable"
+    },
+    "image": "images/transport.svg",
+    "repo": "Transport-layer-proyecto",
+    "stack": ["Python", "UDP"],
+    "description": {
+      "en": "A one-way protocol that implements reliable data delivery over UDP.",
+      "es": "Un protocolo que implementa la entrega unidireccional confiable sobre UDP."
+    },
+    "details": {
+      "en": "Custom headers track delivery, modeling how TCP provides reliability over an unreliable channel.",
+      "es": "Los encabezados personalizados permiten rastrear la entrega y simular cómo TCP garantiza la fiabilidad en un canal no confiable."
+    }
+  },
+  {
+    "id": "packet",
+    "category": "systems",
+    "title": { "en": "Packet Sniffer", "es": "Analizador de paquetes" },
+    "image": "images/packet.svg",
+    "repo": "Packet_sniffer",
+    "stack": ["Python", "Raw sockets"],
+    "description": {
+      "en": "A Python utility that identifies protocols across network layers.",
+      "es": "Una herramienta de Python que identifica protocolos en distintas capas de red."
+    },
+    "details": {
+      "en": "The classifier distinguishes ARP, IP, TCP, and UDP and recognizes application protocols such as HTTP and DNS.",
+      "es": "El clasificador distingue ARP, IP, TCP y UDP y reconoce protocolos de aplicación como HTTP y DNS."
+    }
+  }
+]

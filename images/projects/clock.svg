@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400">
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="3.1" fill="white"/>
+    </pattern>
+    <mask id="led"><rect width="700" height="400" fill="url(#dots)"/></mask>
+  </defs>
+  <rect width="700" height="400" fill="#112e44"/>
+  <rect x="84" y="60" width="536" height="280" rx="16" fill="#061625" stroke="#446177" stroke-width="3"/>
+  <g mask="url(#led)">
+    <rect x="96" y="72" width="512" height="256" fill="#1a3546"/>
+    <g font-family="monospace" font-weight="bold" text-anchor="middle" fill="#ffae4c">
+      <text x="352" y="215" font-size="145">10:24</text>
+      <text x="352" y="296" font-size="75">82°F</text>
+    </g>
+  </g>
+</svg>
