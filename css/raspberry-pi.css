@@ -73,9 +73,14 @@
 }
 
 .pi-server-map {
+  margin: 24px 0 0;
+  color: var(--body);
+  font-size: 16px;
+}
+.pi-server-map img {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 24px;
+  margin-bottom: 8px;
   border-radius: 15px;
 }
