@@ -84,7 +84,7 @@
     "image": "images/flood.webp",
     "repo": "inundacionespr",
     "live": "https://l-velazquez.com/inundacionespr/",
-    "stack": ["MapLibre", "GeoJSON", "JavaScript"],
+    "stack": ["MapLibre", "PMTiles", "JavaScript"],
     "description": {
       "en": "Search for an address in Puerto Rico and explore nearby flood hazard zones using FEMA data.",
       "es": "Busca una dirección en Puerto Rico y explora las zonas inundables cercanas con datos de FEMA."
