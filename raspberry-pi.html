@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/raspberry-pi.css" />
     <script src="site.js"></script>
+    <script src="raspberry-pi.js" defer></script>
   </head>
   <body>
     <header>
@@ -113,9 +114,13 @@
             <figcaption data-es="Mi Raspberry Pi 4 en su carcasa de metal, entre el monitor y el teclado.">My Raspberry Pi 4 in its metal case, tucked between my monitor and keyboard.</figcaption>
           </figure>
           <figure class="pi-media">
-            <video controls playsinline preload="none" width="720" height="762"
-              poster="images/projects/clock-poster.jpg" src="images/projects/clock.mp4"
-              aria-labelledby="pi-display"></video>
+            <img id="pi-animation" src="images/projects/clock-poster.jpg"
+              data-animation="images/projects/clock.webp" width="400" height="424"
+              loading="lazy" alt="" />
+            <button class="pi-toggle" aria-controls="pi-animation" hidden>
+              <span data-es="Reproducir animación">Play animation</span>
+              <span data-es="Detener animación" hidden>Stop animation</span>
+            </button>
             <figcaption>
               <span id="pi-display" data-es="Probando la temperatura de color de la pantalla LED, de rojo a azul.">Testing the LED display’s color temperature, from red to blue.</span>
               <strong class="pi-next" data-es="Próximamente, te cuento cómo hice mi reloj de matriz LED.">Coming soon — how I built my LED Matrix Clock.</strong>
