@@ -1,0 +1,41 @@
+name: Refresh YouTube views
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: youtube-views
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Read the public channel feed
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 \
+            'https://www.youtube.com/feeds/videos.xml?channel_id=UCvmwCoaeeNZAukboZ0h_xeQ' \
+            --output feed.xml
+          python3 scripts/youtube-views.py < feed.xml > views.json
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: youtube-stats
+          path: stats
+      - name: Publish only changed counts
+        working-directory: stats
+        run: |
+          cp ../views.json views.json
+          git diff --quiet -- views.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add views.json
+          git commit -m "Refresh Raspberry Pi tutorial views"
+          git push origin HEAD:youtube-stats
