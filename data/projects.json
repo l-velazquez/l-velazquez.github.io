@@ -174,8 +174,8 @@
       "es": "Un reloj de escritorio con Raspberry Pi que muestra la hora y la temperatura local en un panel LED de 64 × 32."
     },
     "details": {
-      "en": "The display changes color throughout the day and refreshes the weather reading every ten minutes.",
-      "es": "La pantalla cambia de color durante el día y actualiza la temperatura cada diez minutos."
+      "en": "I programmed the LEDs to turn orange at 7 AM, white at 8 AM and orange again at 5 PM. At 9 PM they turn red. From 11 PM to 5 AM they dim to a faint red because I wanted to keep the room dark and avoid disrupting my sleep cycle. The temperature updates every ten minutes.",
+      "es": "Programé los LED para que se pongan anaranjados a las 7 a. m., blancos a las 8 a. m. y anaranjados otra vez a las 5 p. m. A las 9 p. m. cambian a rojo. De 11 p. m. a 5 a. m. bajan a un rojo tenue porque quería mantener el cuarto oscuro y evitar que la luz interrumpiera mi ciclo de sueño. La temperatura se actualiza cada diez minutos."
     }
   },
   {
