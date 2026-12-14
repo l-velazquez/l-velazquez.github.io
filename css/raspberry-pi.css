@@ -28,7 +28,8 @@
 .pi-media a {
   display: block;
 }
-.pi-media img {
+.pi-media img,
+.pi-media video {
   display: block;
   width: 100%;
   height: auto;
@@ -69,15 +70,4 @@
   display: block;
   margin-top: 12px;
   color: var(--ink);
-}
-
-.pi-toggle[hidden] {
-  display: none;
-}
-.pi-toggle {
-  margin-bottom: 10px;
-  padding: 6px 12px;
-  color: var(--accent);
-  border: 1px solid var(--line);
-  border-radius: 8px;
 }

@@ -1,16 +1,15 @@
-const displayImage = document.querySelector("#pi-animation");
-const toggle = document.querySelector(".pi-toggle");
-const [playLabel, stopLabel] = toggle.children;
-const poster = displayImage.src;
+const displayVideo = document.querySelector("#pi-animation");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-function showAnimation(playing) {
-  displayImage.src = playing ? displayImage.dataset.animation : poster;
-  playLabel.hidden = playing;
-  stopLabel.hidden = !playing;
+function updatePlayback() {
+  displayVideo.autoplay = !reducedMotion.matches;
+  if (reducedMotion.matches) {
+    displayVideo.pause();
+  } else {
+    // Native controls remain available if the browser blocks autoplay.
+    displayVideo.play().catch(() => {});
+  }
 }
 
-toggle.hidden = false;
-toggle.addEventListener("click", () => showAnimation(!playLabel.hidden));
-reducedMotion.addEventListener("change", () => showAnimation(!reducedMotion.matches));
-showAnimation(!reducedMotion.matches);
+reducedMotion.addEventListener("change", updatePlayback);
+updatePlayback();
