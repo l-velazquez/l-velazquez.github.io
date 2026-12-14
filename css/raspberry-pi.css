@@ -65,3 +65,9 @@
   margin-top: 12px;
   color: var(--body);
 }
+
+.pi-next {
+  display: block;
+  margin-top: 12px;
+  color: var(--ink);
+}
