@@ -141,7 +141,6 @@ footer .wrap {
   font-size: 21px;
   gap: 12px;
 }
-.brand svg,
 nav a[aria-current],
 nav a:hover,
 button:hover,
@@ -417,8 +416,9 @@ footer h2 {
   .brand {
     font-size: 18px;
   }
-  .brand svg {
+  .brand img {
     width: 34px;
+    height: 34px;
   }
   .settings:before {
     display: none;
