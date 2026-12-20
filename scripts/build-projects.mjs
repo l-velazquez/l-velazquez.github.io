@@ -38,6 +38,17 @@ function label(en, es) {
 function localize(value) {
   return typeof value === "string" ? escape(value) : label(value.en, value.es);
 }
+function projectDetails({ details, detailLink }) {
+  if (!detailLink) return localize(details);
+  const { text, url } = detailLink;
+  const en = details.en.split(text);
+  const es = details.es.split(text);
+  if (en.length !== 2 || es.length !== 2 || !url.startsWith("https://"))
+    throw Error("Expected one matching link in each translation: " + text);
+  return label(en[0], es[0]) +
+    `<a href="${escape(url)}">${escape(text)}</a>` +
+    label(en[1], es[1]);
+}
 const arrow =
   '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg>';
 const filters = Object.entries(categories)
@@ -60,7 +71,7 @@ function card(p, home) {
     <p class="role-line">${localize(p.role)}</p>
     <h2 id="${p.id}-title">${localize(p.title)}</h2>
     <p>${localize(p.description)}</p>
-    <p>${localize(p.details)}</p>
+    <p>${projectDetails(p)}</p>
     ${p.live ? `<div class="actions"><a href="${escape(p.live)}">${label("Search certifications", "Buscar certificaciones")}${arrow}</a></div>` : `<div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>`}
   </div>
 </article>`;
@@ -97,7 +108,7 @@ function card(p, home) {
     <${tag} id="${p.id}-title">${localize(p.title)}</${tag}>
     <p>${localize(p.description)}</p>
     <div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>
-    ${home ? "" : wide ? "<p>" + localize(p.details) + "</p>" : "<details><summary>" + label("How it works", "Cómo funciona") + "</summary><p>" + localize(p.details) + "</p></details>"}
+    ${home ? "" : wide ? "<p>" + projectDetails(p) + "</p>" : "<details><summary>" + label("How it works", "Cómo funciona") + "</summary><p>" + projectDetails(p) + "</p></details>"}
     <div class="actions">
       ${actions}
       <a href="${escape(repo)}">${label("Source code", "Código fuente")}${arrow}</a>

@@ -1,6 +1,7 @@
 [
   {
     "id": "certificaciones",
+    "detailLink": { "text": "EmbeddingGemma 2", "url": "https://huggingface.co/google/embeddinggemma-2" },
     "category": "data",
     "title": { "en": "RCM certification search", "es": "Buscador de certificaciones del RCM" },
     "role": {
