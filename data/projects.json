@@ -1,5 +1,74 @@
 [
   {
+    "id": "certificaciones",
+    "caseStudy": "certificaciones.html",
+    "detailLink": { "text": "EmbeddingGemma 2", "url": "https://huggingface.co/google/embeddinggemma-2" },
+    "category": "data",
+    "title": { "en": "RCM certification search", "es": "Buscador de certificaciones del RCM" },
+    "role": {
+      "en": "UPR Medical Sciences · Software Engineer",
+      "es": "UPR Ciencias Médicas · Ingeniero de software"
+    },
+    "image": "images/projects/certificaciones.png",
+    "live": "https://certificaciones.rcm.upr.edu/",
+    "stack": ["Google EmbeddingGemma 2 (text)"],
+    "description": {
+      "en": "Anyone can search more than 4,000 certifications from the Academic Senate and Administrative Board in English or Spanish, even without knowing a document’s title or number.",
+      "es": "Cualquier persona puede buscar entre más de 4,000 certificaciones del Senado Académico y la Junta Administrativa en español o inglés, aun sin conocer el título o el número del documento."
+    },
+    "details": {
+      "en": "I currently use only the text module of Google’s EmbeddingGemma 2 to match searches to certifications with similar meaning, even when the wording differs.",
+      "es": "Por ahora, uso solo el módulo de texto de EmbeddingGemma 2 de Google para encontrar certificaciones relacionadas con la consulta, aunque usen palabras distintas."
+    }
+  },
+  {
+    "id": "cultura",
+    "category": "data",
+    "title": "Cultura de Datos",
+    "role": {
+      "en": "UPR Medical Sciences · Software Engineer · 2025–present",
+      "es": "UPR Ciencias Médicas · Ingeniero de software · 2025–presente"
+    },
+    "stack": [
+      "Django",
+      "REST",
+      "Docker"
+    ],
+    "description": {
+      "en": "I’m building a system where campus staff can collect accreditation data and use it to prepare reports in one place.",
+      "es": "Desarrollo un sistema para que el personal del recinto recopile datos de acreditación y prepare informes en un solo lugar."
+    },
+    "details": {
+      "en": "I design the database, build the Django REST API and create the forms staff use to enter data. I also manage deployments on Linux with Docker Compose.",
+      "es": "Diseño la base de datos, desarrollo la API REST con Django y creo los formularios que usa el personal. También gestiono los despliegues en Linux con Docker Compose."
+    }
+  },
+  {
+    "id": "decep",
+    "category": "web",
+    "title": {
+      "en": "DECEP course enrollment",
+      "es": "Matrícula de cursos de la DECEP"
+    },
+    "role": {
+      "en": "UPR Río Piedras · Software Engineer · 2023–2024",
+      "es": "UPR Río Piedras · Ingeniero de software · 2023–2024"
+    },
+    "stack": [
+      "Django",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    "description": {
+      "en": "I simplified how students enroll in continuing education courses and added Stripe payments to the university’s registration platform.",
+      "es": "Simplifiqué la matrícula en los cursos de educación continua e integré los pagos con Stripe en la plataforma de la universidad."
+    },
+    "details": {
+      "en": "I revised the enrollment interface and connected the payment step to the existing application built with Django and PostgreSQL.",
+      "es": "Rediseñé la interfaz de matrícula y conecté el paso de pago a la aplicación existente, desarrollada con Django y PostgreSQL."
+    }
+  },
+  {
     "id": "azul",
     "category": "apps",
     "featured": "wide",

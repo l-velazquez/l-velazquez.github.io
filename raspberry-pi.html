@@ -29,6 +29,12 @@
     <link rel="stylesheet" href="css/raspberry-pi.css" />
     <script src="site.js"></script>
     <script src="raspberry-pi.js" defer></script>
+    <!-- locales:start -->
+    <link rel="canonical" href="https://l-velazquez.com/raspberry-pi.html" />
+    <meta property="og:url" content="https://l-velazquez.com/raspberry-pi.html" />
+    <link rel="alternate" hreflang="en" href="https://l-velazquez.com/raspberry-pi.html" />
+    <link rel="alternate" hreflang="es" href="https://l-velazquez.com/es/raspberry-pi.html" />
+    <!-- locales:end -->
   </head>
   <body>
     <header>
@@ -140,9 +146,16 @@
           </p>
           <p data-es="A veces lograba recuperar el sistema con unos cuantos comandos. Otras veces se dañaba la partición de arranque y me tocaba rescatar mis archivos con TestDisk y reinstalar el sistema operativo desde cero. Así aprendí buena parte de lo que sé de Linux.">Sometimes I could get the system running again with a few commands. Other times the boot partition got corrupted, and I had to rescue my files with TestDisk and reinstall the operating system from scratch. That’s how I learned a good chunk of what I know about Linux.</p>
           <h2 data-es="¿Cuánto se estaba calentando la Pi?">How hot is too hot?</h2>
-          <p data-es="Empecé a hacerle overclock a la 3B para ver hasta dónde podía llegar. El procesador se calentaba y yo quería saber exactamente cuánto. Así que escribí unos programitas en Python para medir la temperatura.">I started overclocking the 3B to see how far I could push it. The CPU got hot, and I wanted to know exactly how hot. So I wrote little Python scripts to check the temperature.</p>
+          <p>
+            <span data-es="Empecé a hacerle overclock a la 3B para ver hasta dónde podía llegar. El procesador se calentaba y yo quería saber exactamente cuánto. Así que escribí unos">I started overclocking the 3B to see how far I could push it. The CPU got hot, and I wanted to know exactly how hot. So I wrote</span>
+            <a href="https://github.com/l-velazquez/raspberry-pi-cpu-temp" data-es="programitas en Python">little Python scripts</a><span data-es=" para medir la temperatura."> to check the temperature.</span>
+          </p>
           <p data-es="En esa época no tenía un asistente de inteligencia artificial a quien preguntarle. Me tocaba investigar cómo Linux reportaba la temperatura del procesador, averiguar cómo leerla desde Python y probarlo en mi propia computadora. Esa parte me encantaba. Me sentaba con la curiosidad de saber un solo número y terminaba escribiendo un programa para conseguirlo.">This was before I had an AI assistant to ask. I had to look up how Linux reported the CPU temperature, figure out how to read it in Python and try it on my own machine. I loved that part. I’d sit down wanting to know one number and end up writing a program to get it.</p>
           <p data-es="Después descubrí Pi-Apps e instalé varias aplicaciones para monitorear la temperatura. Ya para entonces también estaba probando disipadores y abanicos. Al final le compré a la Pi 3B la carcasa de Flirc, la plateada con detalles en negro. Me encantaba cómo se veía y el aluminio de la carcasa servía de disipador.">Later I discovered Pi-Apps and installed a few temperature monitors. By then I was also trying out heat sinks and fans. I ended up getting the silver and black Flirc case for my Pi 3B. I loved how it looked, and the aluminum body doubled as a heat sink.</p>
+          <p>
+            <span data-es="Años después, el script oficial del Fan HAT de Argon hacía que la Pi se reiniciara cada vez que la ponía a trabajar duro. Usé ese script de código abierto como base y">Years later, the official script for Argon’s fan HAT kept rebooting my Pi whenever I put it under load. I used that open-source script as a starting point and</span>
+            <a href="https://github.com/l-velazquez/ArgonPiHatFan" data-es="lo reescribí en Python">rewrote it in Python</a><span data-es=". Sube la velocidad del abanico a medida que sube la temperatura y no me ha vuelto a dar problemas.">. It raises the fan speed as the temperature climbs, and it hasn’t given me trouble since.</span>
+          </p>
           <h2 data-es="Con la Pi 4, por fin tenía espacio de sobra">The Pi 4 gave me room to breathe</h2>
           <p data-es="Después de vivir con 1 GB de RAM, los 4 GB de la Raspberry Pi 4 me parecían una barbaridad. Claro que a esa también le hice overclock. Era mi computadora principal y ahí hice todos mis proyectos mientras seguía aprendiendo Linux.">After living with 1 GB of RAM, the 4 GB on the Raspberry Pi 4 felt enormous. Of course I overclocked that one too. It was my main computer, and I did every project on it while I kept learning Linux.</p>
           <p data-es="De tanto usar la Pi 4, me encontré con un problema de wifi que resultó ser bastante común. La Pi no se conectaba a mi red y, cuando fui a investigar, vi que el servicio dhcpcd no estaba corriendo. Lo reinicié y usé iwconfig para desactivar el ahorro de energía del adaptador wifi y evitar que se apagara solo.">Using the Pi 4 every day, I ran into what turned out to be a pretty common Wi-Fi problem. My Pi wouldn’t connect to my network, and when I looked into it, I found that the dhcpcd service wasn’t running. I restarted it and used iwconfig to turn off power saving so the Wi-Fi adapter wouldn’t switch itself off.</p>
@@ -153,6 +166,10 @@
           <p data-es="Nunca me gustó cómo se veía el escritorio de Raspberry Pi OS de fábrica. Aprendí a instalar temas y a cambiar de uno a otro con LXAppearance. Descargué los íconos de Papirus y los combiné con distintos temas oscuros. Para cuando Raspberry Pi OS añadió el modo oscuro, yo ya tenía el mío.">I never liked the way Raspberry Pi OS looked out of the box. I learned to install themes and switch between them with LXAppearance. I downloaded the Papirus icons and tried them with different dark themes. By the time Raspberry Pi OS added a built-in dark mode, I already had my own.</p>
           <h2 data-es="La Pi 5 se convirtió en mi computadora de trabajo">The Pi 5 became my work computer</h2>
           <p data-es="Cuando conseguí una Raspberry Pi 5 con 8 GB de RAM, empecé a usarla como mi computadora de trabajo. Con la 3B usaba una Pi porque era lo que tenía a mano. Con la 5, ya era la computadora que quería tener en mi escritorio.">When I got a Raspberry Pi 5 with 8 GB of RAM, I started using it as my work computer. I’d used the 3B because it was the computer I had. By the time I got the 5, a Pi was the computer I wanted on my desk.</p>
+          <p>
+            <span data-es="Cuando salió GIMP 3 para ARM como AppImage, quería que se sintiera como cualquier otra aplicación. Así que">When GIMP 3 came out for ARM as an AppImage, I wanted it to feel like any other app. So I</span>
+            <a href="https://github.com/l-velazquez/GIMP-3-rpi" data-es="escribí una guía">wrote a guide</a><span data-es=" para guardar el AppImage en una carpeta escondida y añadirlo al menú de aplicaciones de Raspberry Pi OS."> to tuck the AppImage into a hidden folder and add it to the Raspberry Pi OS applications menu.</span>
+          </p>
           <div class="pi-photos">
             <figure class="pi-media">
               <img src="images/pi-workspace-edited.jpg" width="1000" height="600" loading="lazy" alt="" />

@@ -216,3 +216,73 @@ details p {
 :root:not([data-theme="dark"]) #flood {
   --backdrop: #daeafa;
 }
+
+.project[hidden] {
+  display: none;
+}
+.campus {
+  border-top: 3px solid var(--accent);
+  padding-top: 20px;
+}
+.campus .role-line {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 650;
+}
+.campus h2 {
+  margin-top: 10px;
+}
+.project-info p + p {
+  margin-top: 12px;
+}
+[data-theme="dark"] .project .preview {
+  background: #172f49;
+}
+[data-theme="dark"] #azul {
+  --backdrop: linear-gradient(115deg, #122d4a, #244b71);
+  --ink: #eff7ff;
+  --body: #bed1e6;
+  --accent: #98daff;
+}
+[data-theme="dark"] .wide .preview {
+  background: transparent;
+}
+[data-theme="dark"] :is(#pele, #subwasm) .preview {
+  background: #292b4c;
+}
+[data-theme="dark"] #flood .preview {
+  background: #143c40;
+}
+.role-line {
+  text-wrap: balance;
+}
+@media (min-width: 801px) {
+  .projects:has(.campus[hidden]) .campus:not([hidden], .public-work) {
+    grid-column: 1 / -1;
+    max-width: 74ch;
+  }
+}
+
+.public-work {
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  border-top: none;
+  padding: 0;
+}
+.public-work .preview {
+  background: #daeee9;
+}
+.public-work h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+@media (min-width: 801px) {
+  .public-work {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .public-work .project-info {
+    grid-area: 1 / 1;
+  }
+}

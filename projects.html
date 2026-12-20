@@ -26,6 +26,12 @@
     <link rel="stylesheet" href="css/projects.css" />
     <script src="site.js"></script>
     <script defer src="https://stats.lvelazquez.cc/script.js" data-website-id="426d0538-5c1c-4896-a1c5-c2cf788f5b0c"></script>
+    <!-- locales:start -->
+    <link rel="canonical" href="https://l-velazquez.com/projects.html" />
+    <meta property="og:url" content="https://l-velazquez.com/projects.html" />
+    <link rel="alternate" hreflang="en" href="https://l-velazquez.com/projects.html" />
+    <link rel="alternate" hreflang="es" href="https://l-velazquez.com/es/projects.html" />
+    <!-- locales:end -->
   </head>
   <body>
     <header>
@@ -108,7 +114,37 @@
         </div>
         <p class="result-count" role="status"></p>
         <div class="projects">
-        <article id="azul" data-category="apps" class="project">
+        <article id="certificaciones" data-category="data" class="project campus public-work">
+          <a class="preview" href="https://certificaciones.rcm.upr.edu/" aria-labelledby="certificaciones-title"><img src="images/projects/certificaciones.png" alt=""></a>
+          <div class="project-info">
+            <p class="role-line"><span data-es="UPR Ciencias Médicas · Ingeniero de software">UPR Medical Sciences · Software Engineer</span></p>
+            <h2 id="certificaciones-title"><span data-es="Buscador de certificaciones del RCM">RCM certification search</span></h2>
+            <p><span data-es="Cualquier persona puede buscar entre más de 4,000 certificaciones del Senado Académico y la Junta Administrativa en español o inglés, aun sin conocer el título o el número del documento.">Anyone can search more than 4,000 certifications from the Academic Senate and Administrative Board in English or Spanish, even without knowing a document’s title or number.</span></p>
+            <p><span data-es="Por ahora, uso solo el módulo de texto de ">I currently use only the text module of Google’s </span><a href="https://huggingface.co/google/embeddinggemma-2">EmbeddingGemma 2</a><span data-es=" de Google para encontrar certificaciones relacionadas con la consulta, aunque usen palabras distintas."> to match searches to certifications with similar meaning, even when the wording differs.</span></p>
+            <div class="actions"><a href="https://certificaciones.rcm.upr.edu/"><span data-es="Buscar certificaciones">Search certifications</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="certificaciones.html"><span data-es="Leer el estudio de caso">Read the case study</span></a></div>
+          </div>
+        </article>
+        <article id="cultura" data-category="data" class="project campus">
+
+          <div class="project-info">
+            <p class="role-line"><span data-es="UPR Ciencias Médicas · Ingeniero de software · 2025–presente">UPR Medical Sciences · Software Engineer · 2025–present</span></p>
+            <h2 id="cultura-title">Cultura de Datos</h2>
+            <p><span data-es="Desarrollo un sistema para que el personal del recinto recopile datos de acreditación y prepare informes en un solo lugar.">I’m building a system where campus staff can collect accreditation data and use it to prepare reports in one place.</span></p>
+            <p><span data-es="Diseño la base de datos, desarrollo la API REST con Django y creo los formularios que usa el personal. También gestiono los despliegues en Linux con Docker Compose.">I design the database, build the Django REST API and create the forms staff use to enter data. I also manage deployments on Linux with Docker Compose.</span></p>
+            <div class="stack">Django &nbsp;·&nbsp; REST &nbsp;·&nbsp; Docker</div>
+          </div>
+        </article>
+        <article id="decep" data-category="web" class="project campus">
+
+          <div class="project-info">
+            <p class="role-line"><span data-es="UPR Río Piedras · Ingeniero de software · 2023–2024">UPR Río Piedras · Software Engineer · 2023–2024</span></p>
+            <h2 id="decep-title"><span data-es="Matrícula de cursos de la DECEP">DECEP course enrollment</span></h2>
+            <p><span data-es="Simplifiqué la matrícula en los cursos de educación continua e integré los pagos con Stripe en la plataforma de la universidad.">I simplified how students enroll in continuing education courses and added Stripe payments to the university’s registration platform.</span></p>
+            <p><span data-es="Rediseñé la interfaz de matrícula y conecté el paso de pago a la aplicación existente, desarrollada con Django y PostgreSQL.">I revised the enrollment interface and connected the payment step to the existing application built with Django and PostgreSQL.</span></p>
+            <div class="stack">Django &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; Stripe</div>
+          </div>
+        </article>
+        <article id="azul" data-category="apps" class="project wide">
           <a class="preview" href="https://github.com/l-velazquez/ai-codeing-stats" aria-labelledby="azul-title">
             <img src="images/projects/azul.webp" loading="lazy" alt="">
           </a>
@@ -116,7 +152,7 @@
             <h2 id="azul-title">azul-code</h2>
             <p><span data-es="Consulta cuánto usas Codex, Claude Code y OpenCode, a qué ritmo consumes tu cuota y cuánto te queda. Tu historial se guarda en tu Mac.">See how much you use Codex, Claude Code, and OpenCode, how fast you’re using your allowance, and what’s left. Your usage history stays on your Mac.</span></p>
             <div class="stack">macOS &nbsp;·&nbsp; Electron &nbsp;·&nbsp; TypeScript</div>
-            <details><summary><span data-es="Cómo funciona">How it works</span></summary><p><span data-es="Ordena los modelos por gasto, tokens o sesiones y explora cada proyecto y sesión. Contribuciones muestra tus commits de GitHub junto al gasto diario en IA, y la barra de menús mantiene tu cuota disponible a la vista mientras programas.">Rank models by spend, tokens, or sessions, and drill into projects and individual sessions. Contributions puts your GitHub commits beside each day’s AI spend, and the menu bar keeps your remaining allowance in sight while you code.</span></p></details>
+            <p><span data-es="Ordena los modelos por gasto, tokens o sesiones y explora cada proyecto y sesión. Contribuciones muestra tus commits de GitHub junto al gasto diario en IA, y la barra de menús mantiene tu cuota disponible a la vista mientras programas.">Rank models by spend, tokens, or sessions, and drill into projects and individual sessions. Contributions puts your GitHub commits beside each day’s AI spend, and the menu bar keeps your remaining allowance in sight while you code.</span></p>
             <div class="actions">
 
               <a href="https://github.com/l-velazquez/ai-codeing-stats"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -183,7 +219,7 @@
             </div>
           </div>
         </article>
-        <article id="chaic" data-category="web" class="project">
+        <article id="chaic" data-category="web" class="project wide">
           <a class="preview" href="https://www.chaicpr.com/" aria-labelledby="chaic-title">
             <img src="images/projects/chaic.webp" loading="lazy" alt="">
           </a>
@@ -191,7 +227,7 @@
             <h2 id="chaic-title">Caribbean Health AI Congress</h2>
             <p><span data-es="Diseñé y desarrollé la web del congreso de 2026 junto al Advanced Medical Research Center para que los asistentes pudieran consultar los ponentes, los talleres y el programa de dos días en San Juan.">I designed and built the 2026 congress website with the Advanced Medical Research Center so attendees could explore speakers, workshops, and the two-day program in San Juan.</span></p>
             <div class="stack">HTML &nbsp;·&nbsp; CSS &nbsp;·&nbsp; JavaScript</div>
-            <details><summary><span data-es="Cómo funciona">How it works</span></summary><p><span data-es="La agenda interactiva calcula los totales de sesiones a partir del programa publicado para que el resumen diario refleje cada cambio.">The interactive agenda calculates session totals from the published schedule, keeping the daily summaries in sync when the program changes.</span></p></details>
+            <p><span data-es="La agenda interactiva calcula los totales de sesiones a partir del programa publicado para que el resumen diario refleje cada cambio.">The interactive agenda calculates session totals from the published schedule, keeping the daily summaries in sync when the program changes.</span></p>
             <div class="actions">
               <a href="https://www.chaicpr.com/"><span data-es="Ver sitio">Visit site</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
               <a href="https://github.com/l-velazquez/CHAIC"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
