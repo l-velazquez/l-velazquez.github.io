@@ -115,6 +115,10 @@ a,
 button {
   width: fit-content;
 }
+p a,
+li a {
+  display: inline;
+}
 button {
   border: 0;
   cursor: pointer;

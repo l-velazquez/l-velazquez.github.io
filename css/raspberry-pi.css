@@ -84,3 +84,6 @@
   margin-bottom: 8px;
   border-radius: 15px;
 }
+.pi-server-map figcaption a {
+  display: inline;
+}

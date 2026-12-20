@@ -192,3 +192,9 @@ li::marker {
     margin-top: 20px;
   }
 }
+.col-main section + section {
+  margin-top: 48px;
+}
+.publication p + p {
+  margin-top: 12px;
+}
