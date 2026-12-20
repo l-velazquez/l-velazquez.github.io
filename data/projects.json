@@ -81,8 +81,8 @@
       "es": "Consulta cuánto usas Codex, Claude Code y OpenCode, a qué ritmo consumes tu cuota y cuánto te queda. Tu historial se guarda en tu Mac."
     },
     "details": {
-      "en": "Compare token usage by model, project, or session. A menu bar summary keeps your remaining allowance in sight while you code.",
-      "es": "Compara el consumo de tokens por modelo, proyecto o sesión. La barra de menús muestra tu cuota disponible mientras programas."
+      "en": "Rank models by spend, tokens, or sessions, and drill into projects and individual sessions. Contributions puts your GitHub commits beside each day’s AI spend, and the menu bar keeps your remaining allowance in sight while you code.",
+      "es": "Ordena los modelos por gasto, tokens o sesiones y explora cada proyecto y sesión. Contribuciones muestra tus commits de GitHub junto al gasto diario en IA, y la barra de menús mantiene tu cuota disponible a la vista mientras programas."
     }
   },
   {

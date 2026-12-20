@@ -7,7 +7,7 @@ Edit `projects.json` and run `node scripts/build-projects.mjs` from the reposito
 - Set `featured` to `wide` or `standard` for the homepage. Omit it for catalog-only projects.
 - Use the GitHub repository name under l-velazquez for `repo`. Add an optional HTTPS `live` URL for a demo.
 - Supply English and Spanish descriptions and details. Titles can be a single product name or a pair of translations.
-- Store new previews in `images/projects/`. A landscape WebP around 1360 × 884 works well. The azul-code preview comes from its public README. The clock and API previews are illustrations.
+- Store new previews in `images/projects/`. A landscape WebP around 1360 × 884 works well. The azul-code preview is a demo-data screenshot of the app, framed as a macOS window. The clock and API previews are illustrations.
 
 For a university case study, provide a bilingual `role` line with campus, role and dates instead of an image and repository. These entries appear in the catalog only. Wide projects show their technical details directly in the catalog.
 
