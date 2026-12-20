@@ -19,7 +19,7 @@ for (const project of projects) {
     ids.has(id) ||
     !Object.hasOwn(categories, category) ||
     category === "all" ||
-    !existsSync(image) ||
+    (project.role ? (!project.role.en || !project.role.es || (project.live && !existsSync(image))) : !existsSync(image) || !project.repo) ||
     ![undefined, "standard", "wide"].includes(featured)
   ) {
     throw Error("Invalid project, duplicate ID or missing image: " + id);
@@ -53,14 +53,26 @@ const filters = Object.entries(categories)
   )
   .join("\n");
 function card(p, home) {
+  if (p.role) {
+    return `<article id="${p.id}" data-category="${p.category}" class="project campus${p.live ? " public-work" : ""}">
+  ${p.live ? `<a class="preview" href="${escape(p.live)}" aria-labelledby="${p.id}-title"><img src="${escape(p.image)}" alt=""></a>` : ""}
+  <div class="project-info">
+    <p class="role-line">${localize(p.role)}</p>
+    <h2 id="${p.id}-title">${localize(p.title)}</h2>
+    <p>${localize(p.description)}</p>
+    <p>${localize(p.details)}</p>
+    ${p.live ? `<div class="actions"><a href="${escape(p.live)}">${label("Search certifications", "Buscar certificaciones")}${arrow}</a></div>` : `<div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>`}
+  </div>
+</article>`;
+  }
   const repo = "https://github.com/l-velazquez/" + p.repo;
-  const wide = home && p.featured === "wide";
+  const wide = p.featured === "wide";
   const tag = home ? "h3" : "h2";
-  const destination = home ? "projects.html#" + p.id : p.live || repo;
+  const destination = p.live || repo;
   const actions =
     home && !p.live
       ? '<a href="' +
-        destination +
+        "projects.html#" + p.id +
         '">' +
         label("Explore project", "Ver proyecto") +
         arrow +
@@ -85,7 +97,7 @@ function card(p, home) {
     <${tag} id="${p.id}-title">${localize(p.title)}</${tag}>
     <p>${localize(p.description)}</p>
     <div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>
-    ${home ? "" : "<details><summary>" + label("How it works", "Cómo funciona") + "</summary><p>" + localize(p.details) + "</p></details>"}
+    ${home ? "" : wide ? "<p>" + localize(p.details) + "</p>" : "<details><summary>" + label("How it works", "Cómo funciona") + "</summary><p>" + localize(p.details) + "</p></details>"}
     <div class="actions">
       ${actions}
       <a href="${escape(repo)}">${label("Source code", "Código fuente")}${arrow}</a>
@@ -127,3 +139,6 @@ ${list.map((p) => card(p, home)).join("\n")}
     ),
   );
 }
+
+// Produce static translations after refreshing all catalog regions.
+await import("./build-locales.mjs");

@@ -90,12 +90,24 @@
           ? "Luis-Velazquez-Sosa-ES.pdf"
           : "Luis-Velazquez-Sosa.pdf";
     }
-    translate(read("lang") === "es");
+    const alternate = document.querySelector(
+      'link[hreflang="' + (root.lang === "es" ? "en" : "es") + '"]',
+    );
+    if (alternate) {
+      filterProjects();
+      language.onclick = () => {
+        const file = location.pathname.split("/").pop() || "index.html";
+        const prefix = root.lang === "es" ? "../" : "es/";
+        location.assign(prefix + file + location.search + location.hash);
+      };
+    } else {
+      translate(read("lang") === "es");
+      language.onclick = () => {
+        translate(root.lang !== "es");
+        save("lang", root.lang);
+      };
+    }
     applyTheme(root.dataset.theme === "dark");
-    language.onclick = () => {
-      translate(root.lang !== "es");
-      save("lang", root.lang);
-    };
     theme.onclick = () => {
       applyTheme(root.dataset.theme !== "dark");
       save("theme", root.dataset.theme);
