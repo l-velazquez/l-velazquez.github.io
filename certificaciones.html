@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Searching 4,000 campus certifications — Luis Velázquez</title>
+    <meta
+      name="description"
+      content="How we combined PostgreSQL, pgvector and EmbeddingGemma 2 for bilingual search at UPR Medical Sciences."
+    />
+    <meta
+      property="og:title"
+      content="Searching 4,000 campus certifications — Luis Velázquez"
+    />
+    <meta
+      property="og:description"
+      content="How we combined PostgreSQL, pgvector and EmbeddingGemma 2 for bilingual search at UPR Medical Sciences."
+    />
+    <meta
+      property="og:image"
+      content="https://l-velazquez.com/images/projects/certificaciones.png"
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/ico/LV.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="images/ico/LV.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="images/ico/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/certificaciones.css" />
+    <script src="site.js"></script>
+    <!-- locales:start -->
+    <link rel="canonical" href="https://l-velazquez.com/certificaciones.html" />
+    <meta property="og:url" content="https://l-velazquez.com/certificaciones.html" />
+    <link rel="alternate" hreflang="en" href="https://l-velazquez.com/certificaciones.html" />
+    <link rel="alternate" hreflang="es" href="https://l-velazquez.com/es/certificaciones.html" />
+    <!-- locales:end -->
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><img src="images/ico/LV.svg" width="36" height="36" alt="" />Luis Velázquez</a
+        >
+        <nav>
+          <a href="index.html"
+            ><span data-es="Inicio">Home</span></a
+          ><a href="projects.html"><span data-es="Proyectos">Projects</span></a
+          ><a href="stories.html" aria-current="location"><span data-es="Historias">Stories</span></a
+          ><a href="resume.html"><span data-es="Currículum">Résumé</span></a
+          ><a href="#contact"><span data-es="Contacto">Contact</span></a>
+        </nav>
+        <div class="settings">
+          <button id="language" aria-label="Cambiar a español">
+            <svg
+              class="globe"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2Q3 12 12 22Q21 12 12 2Z"
+              /></svg
+            ><span>ES</span></button
+          ><button id="theme" aria-label="Toggle color theme">
+            <svg
+              class="moon"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
+            ><svg
+              class="sun"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap study">
+      <article>
+        <header class="intro">
+          <div>
+            <a href="stories.html">← <span data-es="Historias">Stories</span></a>
+            <h1 data-es="Cómo buscar entre 4,000 certificaciones">Searching 4,000 campus certifications</h1>
+            <p data-es="En el Recinto de Ciencias Médicas de la Universidad de Puerto Rico ayudé a crear un catálogo público del Senado Académico y la Junta Administrativa. El reto más difícil fue lograr que la gente pudiera preguntar en sus propias palabras.">At the University of Puerto Rico’s Medical Sciences Campus, I helped build a public catalog for the Academic Senate and Administrative Board. The hardest part was letting people ask a question in their own words.</p>
+            <a class="primary" href="https://certificaciones.rcm.upr.edu/"><span data-es="Buscar en el catálogo">Search the catalog</span> ↗</a>
+          </div>
+          <figure class="example">
+            <fieldset>
+              <legend><span data-es="Prueba tres formas de preguntar">Try three ways to ask</span></legend>
+              <input type="radio" name="query" id="q0" ><label for="q0"><span data-es="Término exacto">Exact term</span></label>
+              <div class="match">
+                <div class="query" lang="es"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg> &nbsp;ausencias en clase</div>
+                <div class="sheet" lang="es">Política sobre <mark>ausencias en clase</mark></div>
+                <p data-es="La frase aparece en el documento. Una búsqueda literal puede encontrarla.">The document contains the phrase. A literal search can find it.</p>
+              </div>
+              <input type="radio" name="query" id="q1" checked><label for="q1"><span data-es="Sinónimo">Synonym</span></label>
+              <div class="match">
+                <div class="query" lang="es"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg> &nbsp;faltas a clase</div>
+                <div class="sheet" lang="es">Política sobre <mark>ausencias en clase</mark></div>
+                <p data-es="La política dice «ausencias» donde la persona escribió «faltas». Las dos frases pueden tener un significado parecido.">The policy uses “ausencias” where the reader wrote “faltas”. The two phrases can be close in meaning.</p>
+              </div>
+              <input type="radio" name="query" id="q2" ><label for="q2"><span data-es="Inglés">English</span></label>
+              <div class="match">
+                <div class="query" lang="en"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg> &nbsp;class attendance</div>
+                <div class="sheet" lang="es">Política sobre <mark>ausencias en clase</mark></div>
+                <p data-es="La consulta y el título en español no comparten una frase completa. El modelo multilingüe compara su significado.">The query and the Spanish heading share no complete phrase. The multilingual model compares their meaning.</p>
+              </div>
+            </fieldset>
+            <figcaption><span data-es="Ejemplo ilustrativo · sin consulta en vivo">Illustrative example · no live search</span></figcaption>
+          </figure>
+        </header>
+        <div class="chapter">
+<h2 data-es="La primera versión funcionaba si sabías qué escribir">The first version worked if you knew what to type</h2>
+          <p data-es="La primera meta era poder buscar en cada certificación. Una certificación recoge una decisión de uno de los dos cuerpos del recinto. La decisión puede ocupar una página y el reglamento que aprueba puede estar en un anejo. Si solo indexábamos el título, gran parte de ese contenido quedaba fuera.">Our first goal was to make every certification searchable. A certification records a decision by one of the two campus bodies. The decision might fit on one page, while the regulation it approves fills an attachment. Indexing the title alone would leave most of that material out.</p>
+          <p data-es="Extraímos el texto de los PDF y usamos reconocimiento óptico de caracteres (OCR) en las páginas escaneadas. PostgreSQL ya ofrecía búsqueda de texto completo. Su índice en español permitía encontrar términos aunque alguien omitiera una tilde. Publicamos opciones para exigir todos los términos o aceptar cualquiera de ellos.">We extracted text from the PDFs and used optical character recognition (OCR) for scanned pages. PostgreSQL already had full-text search. Its Spanish index let us match terms even when someone omitted an accent. We shipped controls to require all the terms or accept any of them.</p>
+          <p data-es="Pensemos en alguien que escribe «¿Cuántas veces puedo faltar a clase?». El buscador original trataba una pregunta sin comas como un solo término. Hasta una transcripción perfecta de la política de asistencia difícilmente contendría esa frase. Y al ordenar por año, la coincidencia más reciente aparecía primero aunque otra fuera más pertinente.">Then consider a student who types “How many classes can I miss?” Our original search treated a question without commas as one term. Even a perfect transcription of a Spanish attendance policy was unlikely to contain that English sentence. Sorting by year put the newest match first, regardless of how well it answered the question.</p>
+          <h2 data-es="Cómo añadimos vectores sin perder el catálogo">Adding vectors without losing the catalog</h2>
+          <p><span data-es="Cuando encontré ">When I found Google’s </span><a href="https://huggingface.co/google/embeddinggemma-2">EmbeddingGemma 2</a><span data-es=" de Google, quise ver si una pregunta en inglés podía llevarnos a un pasaje en español. Ejecutamos el módulo de texto localmente con Ollama. Representa cada pasaje mediante una lista de 768 números, un vector. Podemos comparar dos vectores aunque los textos originales usen palabras distintas.">, I wanted to see whether a question in English could lead to a passage in Spanish. We run its text module locally through Ollama. It represents a passage as a list of 768 numbers, called a vector. We can compare two vectors even when the original texts use different words.</span></p>
+          <p data-es="La migración me preocupaba más que la demostración. Ya teníamos los documentos, sus datos y un índice que funcionaba. Habilitamos pgvector en PostgreSQL y añadimos una tabla de pasajes. Cada fila apunta a la certificación original y guarda página, posición, texto y vector. Ese enlace también nos indica adónde dirigir al lector para verificar un resultado.">The migration worried me more than the demo. We already had the documents, their metadata and a working search index. We enabled pgvector in PostgreSQL and added a table for passages. Each row points back to the original certification and stores the page, position, text and vector. That link also tells us where to send a reader to check a result.</p>
+          </div>
+        <figure class="flow">
+          <figcaption><span data-es="Un documento, dos formas de encontrarlo">One document, two ways to find it</span></figcaption>
+          <div class="branch"><span data-es="PDF → texto consultable">PDF → searchable text</span></div>
+          <div class="paths"><div><strong>PostgreSQL</strong><p data-es="¿Qué palabras aparecen en el documento?">Which words occur in the document?</p>
+          </div>
+          <div><strong>EmbeddingGemma 2 + pgvector</strong><p data-es="¿Qué pasaje tiene el significado más cercano?">Which passage is closest in meaning?</p>
+          </div></div>
+          <div class="branch"><span data-es="Certificaciones ordenadas por pertinencia con extractos">Ranked certifications with excerpts</span></div>
+        </figure>
+        <div class="chapter">
+<p data-es="Corregir un PDF no debería obligarnos a procesar todo el archivo otra vez. Comparamos una huella digital del título, los pasajes y el modelo con el valor guardado. Si algo cambió, calculamos primero los vectores nuevos. Luego reemplazamos los pasajes y actualizamos la huella en una sola transacción. Si falla la escritura, los pasajes anteriores siguen disponibles.">A correction to one PDF shouldn’t force us to embed the whole archive again. We compare a checksum of the title, passages and model with the stored value. For a changed record we calculate the new vectors first, then replace its passages and update the checksum in one database transaction. If the write fails, the old passages remain available.</p>
+          <h2 data-es="Por qué un anejo largo podía quedar primero">Why a long attachment could win</h2>
+          <p data-es="Muchas primeras páginas empiezan y terminan con las mismas fórmulas. Quitamos ese texto repetido antes de generar los vectores. En las páginas siguientes usamos pasajes de unos 1,400 caracteres que comparten 200 caracteres con el pasaje vecino para conservar el contexto en los cortes.">Many first pages begin and end with the same formal language. We strip out that repeated wording before embedding. On later pages we use passages of about 1,400 characters with 200 characters of overlap, so a sentence split at a boundary still has context.</p>
+          <p data-es="Comparamos el vector de la consulta con cada pasaje mediante la distancia coseno. Cuanto menor sea la distancia, mayor es la similitud. El mejor pasaje representa a su certificación. Así, un anejo largo tenía decenas de oportunidades de superar una decisión de una página sobre el tema exacto. Sumamos 0.02 a la distancia de los pasajes posteriores a la primera página. Una coincidencia clara en un anejo todavía puede quedar primera.">We compare the query vector with each passage using cosine distance. A smaller distance means a closer match. The best passage represents its certification. That gave a lengthy attachment dozens of chances to beat a one-page decision about the exact topic. We added 0.02 to the distance of passages after page one. A strong match in an attachment can still win.</p>
+          <h2 data-es="Cómo combinamos los resultados">How the two rankings work together</h2>
+          <p data-es="Tras aplicar filtros como el año y el cuerpo emisor, tomamos hasta 100 candidatos de cada búsqueda. La fusión de rangos recíprocos asigna puntos a cada documento según su posición en cada lista. Así combinamos las coincidencias de palabras y de vectores aunque sus puntuaciones originales usen escalas distintas.">After applying filters such as year and issuing body, we take up to 100 candidates from each search. Reciprocal rank fusion gives a document credit for its position in each list. This lets us combine a word match and a vector match without pretending their raw scores use the same scale.</p>
+          <p data-es="Para consultas en español, la lista literal recibe la mitad del peso de la semántica. Eso ayuda a conservar los nombres exactos. En inglés, las coincidencias accidentales con palabras en español desplazaban resultados pertinentes. Por eso les damos peso cero en la puntuación combinada. Si el modelo no responde, el catálogo todavía puede ordenar resultados por palabras.">For Spanish queries, the literal list gets half the weight of the semantic list. That helps preserve exact names. For English questions, incidental matches in Spanish pushed good results down, so we give those literal matches no weight in the combined score. If the model is unavailable, the catalog can still rank results by words.</p>
+          <p data-es="Todavía uso los modos literales cuando necesito todas las apariciones de un término. La búsqueda inteligente limita los candidatos a propósito. Las sugerencias de categorías se generan aparte, al cotejar el texto con términos aprobados por el recinto.">I still use the literal modes when I need every occurrence of a term. Smart search deliberately limits its candidates. Category suggestions are a separate process that checks the text against terms approved by the campus.</p>
+          <h2 data-es="¿Podíamos recuperar el documento original?">Could we find the original document?</h2>
+          <p data-es="Seleccionamos 150 certificaciones al azar. Para cada documento, un modelo local generó una pregunta y una consulta breve de palabras clave en cada idioma. En cada una de las 600 búsquedas verificamos si la certificación de origen aparecía entre los primeros diez resultados.">We randomly selected 150 certifications. A local model generated a question and a short keyword query in each language for every document. For each of the 600 searches, we checked whether the source certification appeared in the first ten results.</p>
+          </div>
+        <figure class="chart">
+          <figcaption><span data-es="Documento de origen entre los primeros diez">Source document in the top ten</span></figcaption><div class="pair"><strong><span data-es="Preguntas en español">Spanish questions</span></strong><div><span data-es="Literal">Literal</span><div aria-hidden="true"><i style="width:17%"></i></div><b>17%</b></div><div><span data-es="Híbrida">Hybrid</span><div aria-hidden="true"><i style="width:86%"></i></div><b>86%</b></div></div>
+<div class="pair"><strong><span data-es="Preguntas en inglés">English questions</span></strong><div><span data-es="Literal">Literal</span><div aria-hidden="true"><i style="width:1%"></i></div><b>1%</b></div><div><span data-es="Híbrida">Hybrid</span><div aria-hidden="true"><i style="width:85%"></i></div><b>85%</b></div></div>
+<div class="pair"><strong><span data-es="Palabras clave en español">Spanish keywords</span></strong><div><span data-es="Literal">Literal</span><div aria-hidden="true"><i style="width:73%"></i></div><b>73%</b></div><div><span data-es="Híbrida">Hybrid</span><div aria-hidden="true"><i style="width:92%"></i></div><b>92%</b></div></div>
+<div class="pair"><strong><span data-es="Palabras clave en inglés">English keywords</span></strong><div><span data-es="Literal">Literal</span><div aria-hidden="true"><i style="width:3%"></i></div><b>3%</b></div><div><span data-es="Híbrida">Hybrid</span><div aria-hidden="true"><i style="width:84%"></i></div><b>84%</b></div></div>
+        </figure>
+        <div class="chapter"><p data-es="En las preguntas en inglés, la proporción pasó de 1% a 85%. La comparación incluye tanto el método nuevo como el cambio de orden cronológico a orden por pertinencia. Cada consulta generada tenía un documento esperado. Una pregunta real puede tener varias respuestas útiles, así que me gustaría que el personal evaluara resultados de búsquedas reales.">For English questions the top-ten rate rose from 1% to 85%. The comparison includes both the new matching method and the change from date order to relevance. These were generated queries with one expected document each. A real question may have several useful answers, so I’d like campus staff to judge results for real searches next.</p>
+          <h2 data-es="Lo próximo que probaría">What I’d try next</h2>
+          <p data-es="Hoy solo generamos vectores de texto. Hasta una página escaneada pasa primero por OCR. Empezaría el próximo experimento con una tabla que pierde su estructura al extraer el texto. Compararía los resultados obtenidos con la imagen de la página y con su transcripción. Para grabaciones, probaría segmentos de audio o fotogramas de video y enlazaría cada resultado al momento preciso, igual que hoy enlazamos un pasaje a su página.">The catalog currently embeds text only. Even a scanned page goes through OCR first. I’d start the next experiment with a table that loses its structure during text extraction and compare retrieval from the page image with retrieval from the transcript. For recordings, I’d test audio segments or selected video frames and link each result to a timestamp, the way we link a passage to a page today.</p>
+          <a class="primary" href="https://certificaciones.rcm.upr.edu/"><span data-es="Probar el buscador público">Try the public search</span> ↗</a>
+        </div>
+      </article>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div>
+          <h2><span data-es="Contacto">Get in touch</span></h2>
+          <a href="mailto:luisfj.velazquez@gmail.com"
+            >luisfj.velazquez@gmail.com
+            <svg
+              class="out"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/l-velazquez"
+            ><img src="images/logo/github.webp" alt="" />GitHub</a
+          ><a href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
+            ><img src="images/logo/linkedin.webp" alt="" />LinkedIn</a
+          ><a href="mailto:luisfj.velazquez@gmail.com"
+            ><svg
+              class="mail"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M2 5h20v14H2z M2 6l10 8L22 6" /></svg
+            ><span data-es="Correo">Email</span></a
+          >
+        </div>
+      </div>
+      <div class="wrap fine">
+        © 2026 Luis Fernando Javier Velázquez-Sosa
+        <a href="history/"><span data-es="Historia del portafolio">Portfolio history</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

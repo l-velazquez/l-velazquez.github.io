@@ -1,6 +1,7 @@
 [
   {
     "id": "certificaciones",
+    "caseStudy": "certificaciones.html",
     "detailLink": { "text": "EmbeddingGemma 2", "url": "https://huggingface.co/google/embeddinggemma-2" },
     "category": "data",
     "title": { "en": "RCM certification search", "es": "Buscador de certificaciones del RCM" },
@@ -16,8 +17,8 @@
       "es": "Cualquier persona puede buscar entre más de 4,000 certificaciones del Senado Académico y la Junta Administrativa en español o inglés, aun sin conocer el título o el número del documento."
     },
     "details": {
-      "en": "I currently use only the text module of Google’s EmbeddingGemma 2 to classify documents by topic and match searches to certifications with similar meaning, even when the wording differs.",
-      "es": "Por ahora, uso solo el módulo de texto de EmbeddingGemma 2 de Google para clasificar los documentos por tema y encontrar certificaciones relacionadas con la consulta, aunque usen palabras distintas."
+      "en": "I currently use only the text module of Google’s EmbeddingGemma 2 to match searches to certifications with similar meaning, even when the wording differs.",
+      "es": "Por ahora, uso solo el módulo de texto de EmbeddingGemma 2 de Google para encontrar certificaciones relacionadas con la consulta, aunque usen palabras distintas."
     }
   },
   {

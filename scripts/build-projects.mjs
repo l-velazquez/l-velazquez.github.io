@@ -72,7 +72,7 @@ function card(p, home) {
     <h2 id="${p.id}-title">${localize(p.title)}</h2>
     <p>${localize(p.description)}</p>
     <p>${projectDetails(p)}</p>
-    ${p.live ? `<div class="actions"><a href="${escape(p.live)}">${label("Search certifications", "Buscar certificaciones")}${arrow}</a></div>` : `<div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>`}
+    ${p.live ? `<div class="actions"><a href="${escape(p.live)}">${label("Search certifications", "Buscar certificaciones")}${arrow}</a>${p.caseStudy ? `<a href="${escape(p.caseStudy)}">${label("Read the case study", "Leer el estudio de caso")}</a>` : ""}</div>` : `<div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>`}
   </div>
 </article>`;
   }
