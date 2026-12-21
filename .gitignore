@@ -1,0 +1,7 @@
+# Impeccable design tool settings and cache
+.impeccable/
+
+# Original Raspberry Pi photos (the site uses the -edited versions)
+images/pi-4.jpg
+images/pi-desktop.jpg
+images/pi-workspace.jpg
