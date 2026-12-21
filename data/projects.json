@@ -4,6 +4,7 @@
     "caseStudy": "certificaciones.html",
     "detailLink": { "text": "EmbeddingGemma 2", "url": "https://huggingface.co/google/embeddinggemma-2" },
     "category": "data",
+    "year": 2026,
     "title": { "en": "RCM certification search", "es": "Buscador de certificaciones del RCM" },
     "role": {
       "en": "UPR Medical Sciences · Software Engineer",
@@ -22,55 +23,9 @@
     }
   },
   {
-    "id": "cultura",
-    "category": "data",
-    "title": "Cultura de Datos",
-    "role": {
-      "en": "UPR Medical Sciences · Software Engineer · 2025–present",
-      "es": "UPR Ciencias Médicas · Ingeniero de software · 2025–presente"
-    },
-    "stack": [
-      "Django",
-      "REST",
-      "Docker"
-    ],
-    "description": {
-      "en": "I’m building a system where campus staff can collect accreditation data and use it to prepare reports in one place.",
-      "es": "Desarrollo un sistema para que el personal del recinto recopile datos de acreditación y prepare informes en un solo lugar."
-    },
-    "details": {
-      "en": "I design the database, build the Django REST API and create the forms staff use to enter data. I also manage deployments on Linux with Docker Compose.",
-      "es": "Diseño la base de datos, desarrollo la API REST con Django y creo los formularios que usa el personal. También gestiono los despliegues en Linux con Docker Compose."
-    }
-  },
-  {
-    "id": "decep",
-    "category": "web",
-    "title": {
-      "en": "DECEP course enrollment",
-      "es": "Matrícula de cursos de la DECEP"
-    },
-    "role": {
-      "en": "UPR Río Piedras · Software Engineer · 2023–2024",
-      "es": "UPR Río Piedras · Ingeniero de software · 2023–2024"
-    },
-    "stack": [
-      "Django",
-      "PostgreSQL",
-      "Stripe"
-    ],
-    "description": {
-      "en": "I simplified how students enroll in continuing education courses and added Stripe payments to the university’s registration platform.",
-      "es": "Simplifiqué la matrícula en los cursos de educación continua e integré los pagos con Stripe en la plataforma de la universidad."
-    },
-    "details": {
-      "en": "I revised the enrollment interface and connected the payment step to the existing application built with Django and PostgreSQL.",
-      "es": "Rediseñé la interfaz de matrícula y conecté el paso de pago a la aplicación existente, desarrollada con Django y PostgreSQL."
-    }
-  },
-  {
     "id": "azul",
     "category": "apps",
+    "year": 2026,
     "featured": "wide",
     "title": "azul-code",
     "image": "images/projects/azul.webp",
@@ -88,6 +43,7 @@
   {
     "id": "pele",
     "category": "apps",
+    "year": 2026,
     "featured": "standard",
     "title": "Pele Studio",
     "image": "images/projects/pele.webp",
@@ -104,8 +60,27 @@
     }
   },
   {
+    "id": "apple",
+    "category": "apps",
+    "year": 2026,
+    "title": "Apple Intelligence Report Explorer",
+    "image": "images/projects/apple.webp",
+    "repo": "Apple-Inteligence-Report-Deserialization",
+    "live": "https://apple-inteligence-report.lvelazquez.cc/",
+    "stack": ["JavaScript", "JSON"],
+    "description": {
+      "en": "Inspect model requests and Private Cloud Compute activity from an Apple Intelligence report without uploading it.",
+      "es": "Examina las solicitudes a modelos y la actividad de Private Cloud Compute sin subir tu informe de Apple Intelligence."
+    },
+    "details": {
+      "en": "The browser parses a JSON export in memory. Replay each request’s path across device, model and cloud nodes, list outbound tool calls, and inspect the report structure locally.",
+      "es": "El navegador procesa el archivo JSON en memoria. Reproduce el recorrido de cada solicitud entre el dispositivo, el modelo y los nodos en la nube, revisa las llamadas a herramientas y explora la estructura del informe localmente."
+    }
+  },
+  {
     "id": "subwasm",
     "category": "apps",
+    "year": 2026,
     "featured": "standard",
     "title": "Subwasm",
     "image": "images/projects/subwasm.webp",
@@ -122,29 +97,70 @@
     }
   },
   {
-    "id": "health",
+    "id": "rcm",
     "category": "data",
-    "featured": "standard",
-    "title": {
-      "en": "SDOH Health Risk Dashboard",
-      "es": "Riesgo de salud y determinantes sociales"
-    },
-    "image": "images/health.webp",
-    "repo": "Dashboard-SDOH",
-    "live": "https://sdoh-rcmi.rcm.upr.edu/",
-    "stack": ["MapLibre GL", "Chart.js", "JavaScript", "Docker"],
+    "year": 2026,
+    "title": { "en": "RCM Organization Chart", "es": "Organigrama del RCM" },
+    "image": "images/projects/rcm.webp",
+    "repo": "Organigrama-RCM",
+    "live": "https://l-velazquez.com/Organigrama-RCM/",
+    "stack": ["HTML", "CSS", "JavaScript"],
     "description": {
-      "en": "Compare cardiometabolic risk with social factors across Puerto Rico’s municipalities and ZIP codes.",
-      "es": "Compara el riesgo cardiometabólico con factores sociales por municipio y código postal en Puerto Rico."
+      "en": "Explore the academic and administrative structure of the University of Puerto Rico’s Medical Sciences Campus.",
+      "es": "Explora la estructura académica y administrativa del Recinto de Ciencias Médicas de la Universidad de Puerto Rico."
     },
     "details": {
-      "en": "The dashboard combines Abartys Health laboratory data with the U.S. Census American Community Survey. Circles show health risk over a map of the selected demographic factor.",
-      "es": "El panel combina datos de laboratorio de Abartys Health con la Encuesta sobre la Comunidad Estadounidense del Censo. Los círculos indican el riesgo sobre un mapa del factor demográfico seleccionado."
+      "en": "Expand branches of the bilingual chart to trace how offices and departments connect to the campus leadership.",
+      "es": "Expande las ramas del organigrama bilingüe para ver cómo se relacionan las oficinas y departamentos con la rectoría."
+    }
+  },
+  {
+    "id": "chaic",
+    "category": "web",
+    "year": 2026,
+    "featured": "wide",
+    "title": "Caribbean Health AI Congress",
+    "image": "images/projects/chaic.webp",
+    "repo": "CHAIC",
+    "live": "https://www.chaicpr.com/",
+    "stack": ["HTML", "CSS", "JavaScript"],
+    "description": {
+      "en": "I designed and built the 2026 congress website with the Advanced Medical Research Center so attendees could explore speakers, workshops, and the two-day program in San Juan.",
+      "es": "Diseñé y desarrollé la web del congreso de 2026 junto al Advanced Medical Research Center para que los asistentes pudieran consultar los ponentes, los talleres y el programa de dos días en San Juan."
+    },
+    "details": {
+      "en": "The interactive agenda calculates session totals from the published schedule, keeping the daily summaries in sync when the program changes.",
+      "es": "La agenda interactiva calcula los totales de sesiones a partir del programa publicado para que el resumen diario refleje cada cambio."
+    }
+  },
+  {
+    "id": "cultura",
+    "category": "data",
+    "year": 2025,
+    "until": "present",
+    "title": "Cultura de Datos",
+    "role": {
+      "en": "UPR Medical Sciences · Software Engineer",
+      "es": "UPR Ciencias Médicas · Ingeniero de software"
+    },
+    "stack": [
+      "Django",
+      "REST",
+      "Docker"
+    ],
+    "description": {
+      "en": "I’m building a system where campus staff can collect accreditation data and use it to prepare reports in one place.",
+      "es": "Desarrollo un sistema para que el personal del recinto recopile datos de acreditación y prepare informes en un solo lugar."
+    },
+    "details": {
+      "en": "I design the database, build the Django REST API and create the forms staff use to enter data. I also manage deployments on Linux with Docker Compose.",
+      "es": "Diseño la base de datos, desarrollo la API REST con Django y creo los formularios que usa el personal. También gestiono los despliegues en Linux con Docker Compose."
     }
   },
   {
     "id": "flood",
     "category": "data",
+    "year": 2025,
     "featured": "standard",
     "title": {
       "en": "Puerto Rico Flood Hazard Map",
@@ -164,76 +180,9 @@
     }
   },
   {
-    "id": "chaic",
-    "category": "web",
-    "featured": "wide",
-    "title": "Caribbean Health AI Congress",
-    "image": "images/projects/chaic.webp",
-    "repo": "CHAIC",
-    "live": "https://www.chaicpr.com/",
-    "stack": ["HTML", "CSS", "JavaScript"],
-    "description": {
-      "en": "I designed and built the 2026 congress website with the Advanced Medical Research Center so attendees could explore speakers, workshops, and the two-day program in San Juan.",
-      "es": "Diseñé y desarrollé la web del congreso de 2026 junto al Advanced Medical Research Center para que los asistentes pudieran consultar los ponentes, los talleres y el programa de dos días en San Juan."
-    },
-    "details": {
-      "en": "The interactive agenda calculates session totals from the published schedule, keeping the daily summaries in sync when the program changes.",
-      "es": "La agenda interactiva calcula los totales de sesiones a partir del programa publicado para que el resumen diario refleje cada cambio."
-    }
-  },
-  {
-    "id": "apple",
-    "category": "apps",
-    "title": "Apple Intelligence Report Explorer",
-    "image": "images/projects/apple.webp",
-    "repo": "Apple-Inteligence-Report-Deserialization",
-    "live": "https://apple-inteligence-report.lvelazquez.cc/",
-    "stack": ["JavaScript", "JSON"],
-    "description": {
-      "en": "Inspect model requests and Private Cloud Compute activity from an Apple Intelligence report without uploading it.",
-      "es": "Examina las solicitudes a modelos y la actividad de Private Cloud Compute sin subir tu informe de Apple Intelligence."
-    },
-    "details": {
-      "en": "The browser parses a JSON export in memory so you can follow request IDs and explore the report structure locally.",
-      "es": "El navegador procesa el archivo JSON en memoria para que puedas seguir los identificadores de solicitudes y explorar el informe localmente."
-    }
-  },
-  {
-    "id": "rcm",
-    "category": "data",
-    "title": { "en": "RCM Organization Chart", "es": "Organigrama del RCM" },
-    "image": "images/projects/rcm.webp",
-    "repo": "Organigrama-RCM",
-    "live": "https://l-velazquez.com/Organigrama-RCM/",
-    "stack": ["HTML", "CSS", "JavaScript"],
-    "description": {
-      "en": "Explore the academic and administrative structure of the University of Puerto Rico’s Medical Sciences Campus.",
-      "es": "Explora la estructura académica y administrativa del Recinto de Ciencias Médicas de la Universidad de Puerto Rico."
-    },
-    "details": {
-      "en": "Expand branches of the bilingual chart to trace how offices and departments connect to the campus leadership.",
-      "es": "Expande las ramas del organigrama bilingüe para ver cómo se relacionan las oficinas y departamentos con la rectoría."
-    }
-  },
-  {
-    "id": "unifood",
-    "category": "systems",
-    "title": "UniFood API",
-    "image": "images/projects/unifood.svg",
-    "repo": "UniFood_API",
-    "stack": ["C#", ".NET 7", "REST"],
-    "description": {
-      "en": "A campus dining API that brings together universities, dining locations, menus, and personal favorites.",
-      "es": "Una API que reúne universidades, establecimientos de comida, menús y favoritos personales."
-    },
-    "details": {
-      "en": "Separate controllers handle campus data, menus, and user accounts for the UniFood client.",
-      "es": "Controladores independientes gestionan los datos universitarios, los menús y las cuentas de usuario para el cliente de UniFood."
-    }
-  },
-  {
     "id": "clock",
     "category": "hardware",
+    "year": 2025,
     "title": { "en": "LED Matrix Clock", "es": "Reloj de matriz LED" },
     "image": "images/projects/clock.svg",
     "repo": "clock-led-matrix",
@@ -248,8 +197,92 @@
     }
   },
   {
+    "id": "health",
+    "category": "data",
+    "year": 2024,
+    "featured": "standard",
+    "title": {
+      "en": "SDOH Health Risk Dashboard",
+      "es": "Riesgo de salud y determinantes sociales"
+    },
+    "image": "images/health.webp",
+    "repo": "Dashboard-SDOH",
+    "live": "https://sdoh-rcmi.rcm.upr.edu/",
+    "stack": ["MapLibre GL", "Chart.js", "JavaScript", "Docker"],
+    "description": {
+      "en": "Compare cardiometabolic risk with social factors across Puerto Rico’s municipalities and ZIP codes.",
+      "es": "Compara el riesgo cardiometabólico con factores sociales por municipio y código postal en Puerto Rico."
+    },
+    "details": {
+      "en": "The dashboard combines Abartys Health laboratory data with the U.S. Census American Community Survey. Circles show health risk over a map of the selected demographic factor.",
+      "es": "El panel combina datos de laboratorio de Abartys Health con la Encuesta sobre la Comunidad Estadounidense del Censo. Los círculos indican el riesgo sobre un mapa del factor demográfico seleccionado."
+    }
+  },
+  {
+    "id": "unifood",
+    "category": "systems",
+    "year": 2024,
+    "title": "UniFood API",
+    "image": "images/projects/unifood.svg",
+    "repo": "UniFood_API",
+    "stack": ["C#", ".NET 7", "REST"],
+    "description": {
+      "en": "A campus dining API that brings together universities, dining locations, menus, and personal favorites.",
+      "es": "Una API que reúne universidades, establecimientos de comida, menús y favoritos personales."
+    },
+    "details": {
+      "en": "Separate controllers handle campus data, menus, and user accounts for the UniFood client.",
+      "es": "Controladores independientes gestionan los datos universitarios, los menús y las cuentas de usuario para el cliente de UniFood."
+    }
+  },
+  {
+    "id": "decep",
+    "category": "web",
+    "year": 2023,
+    "until": 2024,
+    "title": {
+      "en": "DECEP course enrollment",
+      "es": "Matrícula de cursos de la DECEP"
+    },
+    "role": {
+      "en": "UPR Río Piedras · Software Engineer",
+      "es": "UPR Río Piedras · Ingeniero de software"
+    },
+    "stack": [
+      "Django",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    "description": {
+      "en": "I simplified how students enroll in continuing education courses and added Stripe payments to the university’s registration platform.",
+      "es": "Simplifiqué la matrícula en los cursos de educación continua e integré los pagos con Stripe en la plataforma de la universidad."
+    },
+    "details": {
+      "en": "I revised the enrollment interface and connected the payment step to the existing application built with Django and PostgreSQL.",
+      "es": "Rediseñé la interfaz de matrícula y conecté el paso de pago a la aplicación existente, desarrollada con Django y PostgreSQL."
+    }
+  },
+  {
+    "id": "packet",
+    "category": "systems",
+    "year": 2022,
+    "title": { "en": "Packet Sniffer", "es": "Analizador de paquetes" },
+    "image": "images/packet.svg",
+    "repo": "Packet_sniffer",
+    "stack": ["Python", "Raw sockets"],
+    "description": {
+      "en": "A Python utility that identifies protocols across network layers.",
+      "es": "Una herramienta de Python que identifica protocolos en distintas capas de red."
+    },
+    "details": {
+      "en": "The classifier distinguishes ARP, IP, TCP, and UDP and recognizes application protocols such as HTTP and DNS.",
+      "es": "El clasificador distingue ARP, IP, TCP y UDP y reconoce protocolos de aplicación como HTTP y DNS."
+    }
+  },
+  {
     "id": "transport",
     "category": "systems",
+    "year": 2022,
     "title": {
       "en": "Reliable Transport Layer",
       "es": "Capa de transporte confiable"
@@ -264,22 +297,6 @@
     "details": {
       "en": "Custom headers track delivery, modeling how TCP provides reliability over an unreliable channel.",
       "es": "Los encabezados personalizados permiten rastrear la entrega y simular cómo TCP garantiza la fiabilidad en un canal no confiable."
-    }
-  },
-  {
-    "id": "packet",
-    "category": "systems",
-    "title": { "en": "Packet Sniffer", "es": "Analizador de paquetes" },
-    "image": "images/packet.svg",
-    "repo": "Packet_sniffer",
-    "stack": ["Python", "Raw sockets"],
-    "description": {
-      "en": "A Python utility that identifies protocols across network layers.",
-      "es": "Una herramienta de Python que identifica protocolos en distintas capas de red."
-    },
-    "details": {
-      "en": "The classifier distinguishes ARP, IP, TCP, and UDP and recognizes application protocols such as HTTP and DNS.",
-      "es": "El clasificador distingue ARP, IP, TCP y UDP y reconoce protocolos de aplicación como HTTP y DNS."
     }
   }
 ]

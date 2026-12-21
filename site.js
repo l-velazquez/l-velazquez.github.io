@@ -50,6 +50,8 @@
           card.dataset.category !== selected.dataset.filter;
         if (!card.hidden) count++;
       }
+      for (const group of document.querySelectorAll(".year-group"))
+        group.hidden = !group.querySelector(".project:not([hidden])");
       const noun = root.lang === "es" ? "proyecto" : "project";
       document.querySelector(".result-count").textContent =
         selected.textContent +
