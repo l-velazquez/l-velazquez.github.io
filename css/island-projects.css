@@ -18,6 +18,7 @@
   flex: 1.28;
   position: relative;
   min-width: 290px;
+  max-width: 545px;
   background:
     linear-gradient(
       90deg,
@@ -84,6 +85,7 @@
 .pr .tabs button {
   padding: 6px 0;
   border-bottom: 2px solid transparent;
+  font-size: 18px;
 }
 .pr .tabs [aria-pressed="true"] {
   border-color: currentColor;
@@ -91,12 +93,6 @@
   font-weight: 650;
 }
 
-.pr .map {
-  max-width: 545px;
-}
-.pr .tabs button {
-  font-size: 18px;
-}
 .pr .list a {
   width: 100%;
   display: flex;
@@ -122,6 +118,9 @@ footer .fine {
   flex-wrap: wrap;
   gap: 18px;
 }
+footer .fine .clock {
+  margin-left: auto;
+}
 @media (max-width: 700px) {
   .pr .locations {
     display: block;
@@ -136,9 +135,9 @@ footer .fine {
   .pr .tabs button {
     font-size: 16px;
   }
-}
-footer .fine .clock {
-  margin-left: auto;
+  footer .fine .clock {
+    margin-left: 0;
+  }
 }
 
 .pr .map button:first-child {
@@ -147,7 +146,15 @@ footer .fine .clock {
   padding: 0;
 }
 .pr .marker[aria-pressed="false"] {
-  opacity: 0.55;
+  opacity: 0.7;
+}
+.pr .map button:first-child img {
+  transition: filter 0.2s ease;
+}
+.pr .map button[aria-pressed="false"]:hover img,
+.pr .map button[aria-pressed="false"]:focus-visible img {
+  filter: hue-rotate(38deg) saturate(1.15) brightness(1.12)
+    drop-shadow(0 5px 6px #1279bf55);
 }
 .pr .map button[aria-pressed="true"] img {
   filter: var(--map-filter) drop-shadow(0 4px 5px #1279bf99);
