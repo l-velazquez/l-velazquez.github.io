@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="../css/styles.css" />
     <link rel="stylesheet" href="../css/certificaciones.css" />
     <script src="../site.js"></script>
+    <script src="../certificaciones.js" defer></script>
     <!-- locales:start -->
     <link rel="canonical" href="https://l-velazquez.com/es/certificaciones.html" />
     <meta property="og:url" content="https://l-velazquez.com/es/certificaciones.html" />
@@ -106,76 +107,93 @@
       <article>
         <header class="intro">
           <div>
-            <a href="stories.html">← <span>Historias</span></a>
-            <h1>Cómo buscar entre 4,000 certificaciones</h1>
-            <p>En el Recinto de Ciencias Médicas de la Universidad de Puerto Rico ayudé a crear un catálogo público del Senado Académico y la Junta Administrativa. El reto más difícil fue lograr que la gente pudiera preguntar en sus propias palabras.</p>
-            <a class="primary" href="https://certificaciones.rcm.upr.edu/"><span>Buscar en el catálogo</span> ↗</a>
+            <a href="stories.html"><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span>Historias</span></a>
+            <h1>Una pregunta entre 4,000 certificaciones</h1>
+            <p>¿Cómo encuentras una política sin saber su título? En la UPR Ciencias Médicas ayudé a crear un buscador que acepta preguntas en español o inglés, aunque el documento use otras palabras.</p>
+            <div class="study-links">
+              <a class="primary" href="#catalog"><span>Leer la historia</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+              <a href="https://certificaciones.rcm.upr.edu/"><span>Buscar en el catálogo</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
           </div>
           <figure class="example">
             <fieldset>
-              <legend><span>Prueba tres formas de preguntar</span></legend>
+              <legend><span>Tres búsquedas, una política</span></legend>
               <input type="radio" name="query" id="q0" ><label for="q0"><span>Término exacto</span></label>
               <div class="match">
                 <div class="query" lang="es"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg> &nbsp;ausencias en clase</div>
-                <div class="sheet" lang="es">Política sobre <mark>ausencias en clase</mark></div>
+                <div class="sheet" lang="es"><small>Recinto de Ciencias Médicas</small>Política sobre <mark>ausencias en clase</mark></div>
                 <p>La frase aparece en el documento. Una búsqueda literal puede encontrarla.</p>
               </div>
               <input type="radio" name="query" id="q1" checked><label for="q1"><span>Sinónimo</span></label>
               <div class="match">
                 <div class="query" lang="es"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg> &nbsp;faltas a clase</div>
-                <div class="sheet" lang="es">Política sobre <mark>ausencias en clase</mark></div>
+                <div class="sheet" lang="es"><small>Recinto de Ciencias Médicas</small>Política sobre <mark>ausencias en clase</mark></div>
                 <p>La política dice «ausencias» donde la persona escribió «faltas». Las dos frases pueden tener un significado parecido.</p>
               </div>
               <input type="radio" name="query" id="q2" ><label for="q2"><span>Inglés</span></label>
               <div class="match">
                 <div class="query" lang="en"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg> &nbsp;class attendance</div>
-                <div class="sheet" lang="es">Política sobre <mark>ausencias en clase</mark></div>
+                <div class="sheet" lang="es"><small>Recinto de Ciencias Médicas</small>Política sobre <mark>ausencias en clase</mark></div>
                 <p>La consulta y el título en español no comparten una frase completa. El modelo multilingüe compara su significado.</p>
               </div>
             </fieldset>
             <figcaption><span>Ejemplo ilustrativo · sin consulta en vivo</span></figcaption>
           </figure>
         </header>
+        <div class="reading">
+          <aside>
+            <strong>En esta historia</strong>
+            <a href="#catalog">El buscador original</a>
+            <a href="#vectors">Los vectores</a>
+            <a href="#annex">Los anejos</a>
+            <a href="#ranking">El orden de los resultados</a>
+            <a href="#results">Las pruebas</a>
+            <a href="#future">Próximos pasos</a>
+          </aside>
+          <div class="prose">
         <div class="chapter">
-<h2>La primera versión funcionaba si sabías qué escribir</h2>
-          <p>La primera meta era poder buscar en cada certificación. Una certificación recoge una decisión de uno de los dos cuerpos del recinto. La decisión puede ocupar una página y el reglamento que aprueba puede estar en un anejo. Si solo indexábamos el título, gran parte de ese contenido quedaba fuera.</p>
+<h2 id="catalog">Cuando las palabras tenían que coincidir</h2>
+          <p>La primera meta era poder buscar en cada certificación del Senado Académico y la Junta Administrativa. Una certificación recoge una decisión de uno de los dos cuerpos del recinto. La decisión puede ocupar una página y el reglamento que aprueba puede estar en un anejo. Si solo indexábamos el título, gran parte de ese contenido quedaba fuera.</p>
           <p>Extraímos el texto de los PDF y usamos reconocimiento óptico de caracteres (OCR) en las páginas escaneadas. PostgreSQL ya ofrecía búsqueda de texto completo. Su índice en español permitía encontrar términos aunque alguien omitiera una tilde. Publicamos opciones para exigir todos los términos o aceptar cualquiera de ellos.</p>
           <p>Pensemos en alguien que escribe «¿Cuántas veces puedo faltar a clase?». El buscador original trataba una pregunta sin comas como un solo término. Hasta una transcripción perfecta de la política de asistencia difícilmente contendría esa frase. Y al ordenar por año, la coincidencia más reciente aparecía primero aunque otra fuera más pertinente.</p>
-          <h2>Cómo añadimos vectores sin perder el catálogo</h2>
+          <h2 id="vectors">Cómo añadimos vectores sin perder el catálogo</h2>
           <p><span>Cuando encontré </span><a href="https://huggingface.co/google/embeddinggemma-2">EmbeddingGemma 2</a><span> de Google, quise ver si una pregunta en inglés podía llevarnos a un pasaje en español. Ejecutamos el módulo de texto localmente con Ollama. Representa cada pasaje mediante una lista de 768 números, un vector. Podemos comparar dos vectores aunque los textos originales usen palabras distintas.</span></p>
           <p>La migración me preocupaba más que la demostración. Ya teníamos los documentos, sus datos y un índice que funcionaba. Habilitamos pgvector en PostgreSQL y añadimos una tabla de pasajes. Cada fila apunta a la certificación original y guarda página, posición, texto y vector. Ese enlace también nos indica adónde dirigir al lector para verificar un resultado.</p>
           </div>
         <figure class="flow">
           <figcaption><span>Un documento, dos formas de encontrarlo</span></figcaption>
-          <div class="branch"><span>PDF → texto consultable</span></div>
+          <div class="branch">PDF <svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span class="arrow-word">a</span> <span>texto consultable</span><svg class="flow-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></div>
           <div class="paths"><div><strong>PostgreSQL</strong><p>¿Qué palabras aparecen en el documento?</p>
           </div>
           <div><strong>EmbeddingGemma 2 + pgvector</strong><p>¿Qué pasaje tiene el significado más cercano?</p>
           </div></div>
-          <div class="branch"><span>Certificaciones ordenadas por pertinencia con extractos</span></div>
+          <div class="branch"><svg class="flow-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg><span>Certificaciones ordenadas por pertinencia con extractos</span></div>
         </figure>
         <div class="chapter">
 <p>Corregir un PDF no debería obligarnos a procesar todo el archivo otra vez. Comparamos una huella digital del título, los pasajes y el modelo con el valor guardado. Si algo cambió, calculamos primero los vectores nuevos. Luego reemplazamos los pasajes y actualizamos la huella en una sola transacción. Si falla la escritura, los pasajes anteriores siguen disponibles.</p>
-          <h2>Por qué un anejo largo podía quedar primero</h2>
+          <h2 id="annex">Por qué un anejo largo podía quedar primero</h2>
           <p>Muchas primeras páginas empiezan y terminan con las mismas fórmulas. Quitamos ese texto repetido antes de generar los vectores. En las páginas siguientes usamos pasajes de unos 1,400 caracteres que comparten 200 caracteres con el pasaje vecino para conservar el contexto en los cortes.</p>
           <p>Comparamos el vector de la consulta con cada pasaje mediante la distancia coseno. Cuanto menor sea la distancia, mayor es la similitud. El mejor pasaje representa a su certificación. Así, un anejo largo tenía decenas de oportunidades de superar una decisión de una página sobre el tema exacto. Sumamos 0.02 a la distancia de los pasajes posteriores a la primera página. Una coincidencia clara en un anejo todavía puede quedar primera.</p>
-          <h2>Cómo combinamos los resultados</h2>
+          <h2 id="ranking">Cómo combinamos los resultados</h2>
           <p>Tras aplicar filtros como el año y el cuerpo emisor, tomamos hasta 100 candidatos de cada búsqueda. La fusión de rangos recíprocos asigna puntos a cada documento según su posición en cada lista. Así combinamos las coincidencias de palabras y de vectores aunque sus puntuaciones originales usen escalas distintas.</p>
           <p>Para consultas en español, la lista literal recibe la mitad del peso de la semántica. Eso ayuda a conservar los nombres exactos. En inglés, las coincidencias accidentales con palabras en español desplazaban resultados pertinentes. Por eso les damos peso cero en la puntuación combinada. Si el modelo no responde, el catálogo todavía puede ordenar resultados por palabras.</p>
           <p>Todavía uso los modos literales cuando necesito todas las apariciones de un término. La búsqueda inteligente limita los candidatos a propósito. Las sugerencias de categorías se generan aparte, al cotejar el texto con términos aprobados por el recinto.</p>
-          <h2>¿Podíamos recuperar el documento original?</h2>
+          <h2 id="results">¿Podíamos recuperar el documento original?</h2>
           <p>Seleccionamos 150 certificaciones al azar. Para cada documento, un modelo local generó una pregunta y una consulta breve de palabras clave en cada idioma. En cada una de las 600 búsquedas verificamos si la certificación de origen aparecía entre los primeros diez resultados.</p>
           </div>
         <figure class="chart">
-          <figcaption><span>Documento de origen entre los primeros diez</span></figcaption><div class="pair"><strong><span>Preguntas en español</span></strong><div><span>Literal</span><div aria-hidden="true"><i style="width:17%"></i></div><b>17%</b></div><div><span>Híbrida</span><div aria-hidden="true"><i style="width:86%"></i></div><b>86%</b></div></div>
+          <figcaption class="finding"><strong>1% <svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span class="arrow-word">a</span> 85%</strong><span>Preguntas en inglés que recuperaron el documento de origen entre los primeros diez resultados.</span></figcaption>
+          <p>150 consultas por grupo · Documento entre los primeros diez</p><div class="pair"><strong><span>Preguntas en español</span></strong><div><span>Literal</span><div aria-hidden="true"><i style="width:17%"></i></div><b>17%</b></div><div><span>Híbrida</span><div aria-hidden="true"><i style="width:86%"></i></div><b>86%</b></div></div>
 <div class="pair"><strong><span>Preguntas en inglés</span></strong><div><span>Literal</span><div aria-hidden="true"><i style="width:1%"></i></div><b>1%</b></div><div><span>Híbrida</span><div aria-hidden="true"><i style="width:85%"></i></div><b>85%</b></div></div>
 <div class="pair"><strong><span>Palabras clave en español</span></strong><div><span>Literal</span><div aria-hidden="true"><i style="width:73%"></i></div><b>73%</b></div><div><span>Híbrida</span><div aria-hidden="true"><i style="width:92%"></i></div><b>92%</b></div></div>
 <div class="pair"><strong><span>Palabras clave en inglés</span></strong><div><span>Literal</span><div aria-hidden="true"><i style="width:3%"></i></div><b>3%</b></div><div><span>Híbrida</span><div aria-hidden="true"><i style="width:84%"></i></div><b>84%</b></div></div>
         </figure>
-        <div class="chapter"><p>En las preguntas en inglés, la proporción pasó de 1% a 85%. La comparación incluye tanto el método nuevo como el cambio de orden cronológico a orden por pertinencia. Cada consulta generada tenía un documento esperado. Una pregunta real puede tener varias respuestas útiles, así que me gustaría que el personal evaluara resultados de búsquedas reales.</p>
-          <h2>Lo próximo que probaría</h2>
+        <div class="chapter"><p>La comparación incluye tanto el método nuevo como el cambio de orden cronológico a orden por pertinencia. Cada consulta generada tenía un documento esperado. Una pregunta real puede tener varias respuestas útiles, así que me gustaría que el personal evaluara resultados de búsquedas reales.</p>
+          <h2 id="future">Lo próximo que probaría</h2>
           <p>Hoy solo generamos vectores de texto. Hasta una página escaneada pasa primero por OCR. Empezaría el próximo experimento con una tabla que pierde su estructura al extraer el texto. Compararía los resultados obtenidos con la imagen de la página y con su transcripción. Para grabaciones, probaría segmentos de audio o fotogramas de video y enlazaría cada resultado al momento preciso, igual que hoy enlazamos un pasaje a su página.</p>
-          <a class="primary" href="https://certificaciones.rcm.upr.edu/"><span>Probar el buscador público</span> ↗</a>
+          <a class="primary" href="https://certificaciones.rcm.upr.edu/"><span>Probar el buscador público</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+          </div>
         </div>
       </article>
     </main>
