@@ -144,6 +144,7 @@ footer .wrap {
 .brand {
   font-size: 21px;
   gap: 12px;
+  white-space: nowrap;
 }
 nav a[aria-current],
 nav a:hover,
@@ -255,6 +256,7 @@ html:not([data-theme]) .settings,
   background: var(--paper);
 }
 .primary:hover {
+  color: white;
   background: color-mix(in srgb, var(--button) 80%, black);
 }
 .secondary:hover {
@@ -388,10 +390,7 @@ footer h2 {
   font-size: 15px;
   color: var(--body);
 }
-@media (max-width: 1000px) {
-  .wrap {
-    width: 91%;
-  }
+@media (max-width: 1100px) {
   .bar {
     font-size: 16px;
   }
@@ -399,14 +398,24 @@ footer h2 {
     gap: 12px;
   }
   nav {
-    margin-right: 2vw;
-    gap: 14px;
+    margin-right: 0;
+    gap: clamp(9px, 1.4vw, 15px);
+  }
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: 91%;
   }
   .bio {
     max-width: 90%;
   }
   .projects {
     gap: 24px;
+  }
+}
+@media (max-width: 900px) {
+  .bar {
+    font-size: 15px;
   }
 }
 @media (max-width: 800px) {
@@ -506,8 +515,12 @@ footer h2 {
   }
 }
 @media (max-width: 520px) {
+  /* The brand already links home, which leaves room for one row. */
+  nav a:first-child {
+    display: none;
+  }
   nav {
-    font-size: clamp(13px, 3.8vw, 16px);
+    font-size: clamp(13px, 3.6vw, 16px);
   }
   .wrap {
     width: 89%;

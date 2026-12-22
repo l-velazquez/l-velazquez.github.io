@@ -5,6 +5,7 @@ const pages = {
   certificaciones: ["Cómo buscar entre 4,000 certificaciones — Luis Velázquez", "Cómo combinamos PostgreSQL, pgvector y EmbeddingGemma 2 para buscar en español e inglés en el Recinto de Ciencias Médicas."],
   contact: ["Contacto — Luis Velázquez-Sosa", "Ingeniero de software en San Juan, Puerto Rico. Guarda mi contacto, escríbeme o visita mi portafolio."],
   index: ["Luis Fernando Javier Velázquez-Sosa — Ingeniero de software", "Ingeniero de software en San Juan, Puerto Rico. Desarrollo aplicaciones, herramientas de programación y mapas interactivos."],
+  "lets-work": ["Trabajemos juntos — Luis Velázquez-Sosa", "Sitios web, bases de datos, integraciones de API y mapas interactivos, diseñados y desarrollados en San Juan, Puerto Rico. Cuéntame tu proyecto."],
   projects: ["Proyectos — Luis Velázquez-Sosa", "Proyectos de Luis Velázquez-Sosa en la UPR, aplicaciones de escritorio, mapas interactivos, redes y hardware."],
   resume: ["Currículum — Luis Velázquez-Sosa", "Experiencia en ingeniería de software, ciencia de datos e informática biomédica en la Universidad de Puerto Rico."],
   stories: ["Historias — Luis Velázquez", "Historias sobre cómo aprendí a programar y las computadoras y los proyectos que me enseñaron."],
