@@ -32,7 +32,7 @@
     "featured": "wide",
     "homeOrder": 4,
     "title": "Facturando",
-    "image": "images/projects/facturando.webp",
+    "image": "images/projects/facturando-card.webp",
     "stack": ["Django", "Typst", "PostgreSQL", "Neon"],
     "description": {
       "en": "Add your tasks and hours to a calendar and get a finished invoice. I built it for my coworkers and me after one too many fights with Microsoft Word.",

@@ -49,6 +49,10 @@
 #facturando {
   --backdrop: linear-gradient(115deg, #fdf1ec, #f3c6bb);
 }
+#facturando img {
+  box-shadow: none;
+  width: 94%;
+}
 #azul {
   --backdrop: linear-gradient(115deg, #eaf3ff, #aecdf8);
 }

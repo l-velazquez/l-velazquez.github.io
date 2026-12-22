@@ -13,6 +13,9 @@
   height: auto;
   border-radius: 15px;
 }
+.story-entry .facturando-card {
+  background: linear-gradient(115deg, #fdf1ec, #f3c6bb);
+}
 .story-entry time {
   color: var(--body);
 }
