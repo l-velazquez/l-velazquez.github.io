@@ -330,7 +330,7 @@ nav a:hover {
   font-weight: 600;
 }
 .pin {
-  left: 62%;
+  left: 66%;
   bottom: 82%;
   transform: translateX(-50%);
   font-size: 16px;
@@ -389,6 +389,13 @@ footer h2 {
   padding: 22px 0;
   font-size: 15px;
   color: var(--body);
+}
+/* Keep Mona clear of the intro text and Culebra on screen. */
+@media (min-width: 701px) and (max-width: 1150px) {
+  .atlas {
+    left: 52.5%;
+    width: 52%;
+  }
 }
 @media (max-width: 1100px) {
   .bar {
