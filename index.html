@@ -88,7 +88,7 @@
           ><a href="projects.html"><span data-es="Proyectos">Projects</span></a
           ><a href="stories.html"><span data-es="Historias">Stories</span></a
           ><a href="resume.html"><span data-es="Currículum">Résumé</span></a
-          ><a href="#contact"><span data-es="Contacto">Contact</span></a>
+          ><a href="contact.html"><span data-es="Contacto">Contact</span></a>
         </nav>
         <div class="settings">
           <button id="language" aria-label="Cambiar a español">
@@ -196,25 +196,41 @@
               >
             </div>
           </div>
-          <div class="atlas" aria-hidden="true">
-            <div class="grid"></div>
-            <img class="waves" src="images/waves.webp" alt="" /><img
-              class="island"
-              src="images/island.webp"
-              alt=""
-            />
-            <div class="pin">San Juan</div>
-            <svg class="compass" viewBox="0 0 64 88" fill="currentColor">
-              <text x="32" y="13" font-size="14" text-anchor="middle">N</text>
-              <g stroke="currentColor" fill="none">
-                <circle cx="32" cy="53" r="21" />
-                <path d="M32 22l4 27 26 4-26 4-4 26-4-26-26-4 26-4Z" />
-              </g>
-              <path
-                d="M32 22v31l-4-4ZM32 53l4 4-4 26ZM2 53h30l-4 4Zm30 0 4-4 26 4Z"
-              />
-            </svg>
-            <div class="coords">18°28′ N &nbsp; 66°06′ W</div>
+          <div class="explorer" id="island-projects">
+            <div class="atlas">
+              <div class="grid"></div>
+              <img class="waves" src="images/waves.webp" alt="" /><button class="island-area" data-area="island" aria-pressed="false" aria-controls="island-links">
+                <img class="island" src="images/island.webp" alt="Puerto Rico" />
+              </button>
+              <button class="pin" data-area="city" aria-pressed="true" aria-controls="city-links">San Juan</button>
+              <svg class="compass" aria-hidden="true" viewBox="0 0 64 88" fill="currentColor">
+                <text x="32" y="13" font-size="14" text-anchor="middle">N</text>
+                <g stroke="currentColor" fill="none">
+                  <circle cx="32" cy="53" r="21" />
+                  <path d="M32 22l4 27 26 4-26 4-4 26-4-26-26-4 26-4Z" />
+                </g>
+                <path
+                  d="M32 22v31l-4-4ZM32 53l4 4-4 26ZM2 53h30l-4 4Zm30 0 4-4 26 4Z"
+                />
+              </svg>
+              <div class="coords" aria-hidden="true">18°28′ N &nbsp; 66°06′ W</div>
+            </div>
+            <div class="map-projects">
+              <h2 data-es="Proyectos en Puerto Rico">Projects in Puerto Rico</h2>
+              <div class="tabs">
+                <button data-area="city" aria-pressed="true" aria-controls="city-links">San Juan</button>
+                <button data-area="island" aria-pressed="false" aria-controls="island-links" data-es="Toda la isla">Island-wide</button>
+              </div>
+              <div class="map-links" id="city-links">
+                <a href="projects.html#certificaciones"><span data-es="Buscador de certificaciones del RCM">RCM certification search</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+                <a href="projects.html#rcm"><span data-es="Organigrama del RCM">RCM organization chart</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+                <a href="projects.html#decep"><span data-es="Matrícula de cursos de la DECEP">DECEP course enrollment</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+              </div>
+              <div class="map-links" id="island-links" hidden>
+                <a href="projects.html#health"><span data-es="Riesgo de salud y determinantes sociales">SDOH health risk dashboard</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+                <a href="projects.html#flood"><span data-es="Mapa de inundaciones">Flood hazard map</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -242,8 +258,56 @@
         <!-- Generated by scripts/build-projects.mjs from data/projects.json -->
 
         <div class="projects">
+        <article id="certificaciones" data-category="data" class="project wide">
+          <a class="preview" href="https://certificaciones.rcm.upr.edu/" aria-labelledby="certificaciones-title">
+            <img src="images/projects/certificaciones.png" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+            <p class="role-line"><span data-es="UPR Ciencias Médicas · Ingeniero de software">UPR Medical Sciences · Software Engineer</span> · <time datetime="2026">2026</time></p>
+            <h3 id="certificaciones-title"><span data-es="Buscador de certificaciones del RCM">RCM certification search</span></h3>
+            <p><span data-es="Cualquier persona puede buscar entre más de 4,000 certificaciones del Senado Académico y la Junta Administrativa en español o inglés, aun sin conocer el título o el número del documento.">Anyone can search more than 4,000 certifications from the Academic Senate and Administrative Board in English or Spanish, even without knowing a document’s title or number.</span></p>
+            <div class="stack">PostgreSQL &nbsp;·&nbsp; pgvector &nbsp;·&nbsp; EmbeddingGemma 2</div>
+
+            <div class="actions">
+              <a href="https://certificaciones.rcm.upr.edu/"><span data-es="Buscar certificaciones">Search certifications</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="certificaciones.html"><span data-es="Leer el estudio de caso">Read the case study</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article id="health" data-category="data" class="project">
+          <a class="preview" href="https://sdoh-rcmi.rcm.upr.edu/" aria-labelledby="health-title">
+            <img src="images/health.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+            <p class="project-year"><time datetime="2024">2024</time></p>
+            <h3 id="health-title"><span data-es="Riesgo de salud y determinantes sociales">SDOH Health Risk Dashboard</span></h3>
+            <p><span data-es="Compara el riesgo cardiometabólico con factores sociales por municipio y código postal en Puerto Rico.">Compare cardiometabolic risk with social factors across Puerto Rico’s municipalities and ZIP codes.</span></p>
+            <div class="stack">MapLibre GL &nbsp;·&nbsp; Chart.js &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Docker</div>
+
+            <div class="actions">
+              <a href="https://sdoh-rcmi.rcm.upr.edu/"><span data-es="Abrir mapa">Open map</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/l-velazquez/Dashboard-SDOH"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article id="flood" data-category="data" class="project">
+          <a class="preview" href="https://l-velazquez.com/inundacionespr/" aria-labelledby="flood-title">
+            <img src="images/flood.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+            <p class="project-year"><time datetime="2025">2025</time></p>
+            <h3 id="flood-title"><span data-es="Mapa de inundaciones de Puerto Rico">Puerto Rico Flood Hazard Map</span></h3>
+            <p><span data-es="Busca una dirección en Puerto Rico y explora las zonas inundables cercanas con datos de FEMA.">Search for an address in Puerto Rico and explore nearby flood hazard zones using FEMA data.</span></p>
+            <div class="stack">MapLibre &nbsp;·&nbsp; PMTiles &nbsp;·&nbsp; JavaScript</div>
+
+            <div class="actions">
+              <a href="https://l-velazquez.com/inundacionespr/"><span data-es="Abrir mapa">Open map</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/l-velazquez/inundacionespr"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </article>
         <article id="azul" data-category="apps" class="project wide">
-          <a class="preview" href="https://github.com/l-velazquez/ai-codeing-stats" aria-labelledby="azul-title">
+          <a class="preview" href="projects.html#azul" aria-labelledby="azul-title">
             <img src="images/projects/azul.webp" loading="lazy" alt="">
           </a>
           <div class="project-info">
@@ -253,7 +317,7 @@
             <div class="stack">macOS &nbsp;·&nbsp; Electron &nbsp;·&nbsp; TypeScript</div>
 
             <div class="actions">
-              <a href="projects.html#azul"><span data-es="Ver proyecto">Explore project</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="projects.html#azul"><span data-es="Ver proyecto">Explore project</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
               <a href="https://github.com/l-velazquez/ai-codeing-stats"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
@@ -306,78 +370,25 @@
             </div>
           </div>
         </article>
-        <article id="flood" data-category="data" class="project">
-          <a class="preview" href="https://l-velazquez.com/inundacionespr/" aria-labelledby="flood-title">
-            <img src="images/flood.webp" loading="lazy" alt="">
-          </a>
-          <div class="project-info">
-            <p class="project-year"><time datetime="2025">2025</time></p>
-            <h3 id="flood-title"><span data-es="Mapa de inundaciones de Puerto Rico">Puerto Rico Flood Hazard Map</span></h3>
-            <p><span data-es="Busca una dirección en Puerto Rico y explora las zonas inundables cercanas con datos de FEMA.">Search for an address in Puerto Rico and explore nearby flood hazard zones using FEMA data.</span></p>
-            <div class="stack">MapLibre &nbsp;·&nbsp; PMTiles &nbsp;·&nbsp; JavaScript</div>
-
-            <div class="actions">
-              <a href="https://l-velazquez.com/inundacionespr/"><span data-es="Abrir mapa">Open map</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://github.com/l-velazquez/inundacionespr"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article id="health" data-category="data" class="project">
-          <a class="preview" href="https://sdoh-rcmi.rcm.upr.edu/" aria-labelledby="health-title">
-            <img src="images/health.webp" loading="lazy" alt="">
-          </a>
-          <div class="project-info">
-            <p class="project-year"><time datetime="2024">2024</time></p>
-            <h3 id="health-title"><span data-es="Riesgo de salud y determinantes sociales">SDOH Health Risk Dashboard</span></h3>
-            <p><span data-es="Compara el riesgo cardiometabólico con factores sociales por municipio y código postal en Puerto Rico.">Compare cardiometabolic risk with social factors across Puerto Rico’s municipalities and ZIP codes.</span></p>
-            <div class="stack">MapLibre GL &nbsp;·&nbsp; Chart.js &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Docker</div>
-
-            <div class="actions">
-              <a href="https://sdoh-rcmi.rcm.upr.edu/"><span data-es="Abrir mapa">Open map</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://github.com/l-velazquez/Dashboard-SDOH"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            </div>
-          </div>
-        </article>
         </div>
         <!-- catalog:end -->
       </section>
-      <section class="pr wrap" id="island-projects">
-        <h2 data-es="Proyectos en Puerto Rico">Projects in Puerto Rico</h2>
-        <div class="locations">
-          <div class="map">
-            <button data-area="island" aria-controls="island-links">
-              <img alt="Puerto Rico" src="images/island.webp" />
-            </button>
-            <button data-area="city" class="marker" aria-controls="city-links">San Juan</button>
+      <section class="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <div class="about-me">
+            <img src="images/profile_picture/profile_medium.webp" width="132" height="132" loading="lazy" alt="Luis Velázquez" />
+            <div>
+              <h2 id="about-title" data-es="Sobre mí">About me</h2>
+              <p data-es="Soy ingeniero de software en el Recinto de Ciencias Médicas de la Universidad de Puerto Rico. Ahora desarrollo Cultura de Datos, un sistema que reúne los datos de acreditación en un solo lugar.">I’m a software engineer at the University of Puerto Rico’s Medical Sciences Campus. Right now I’m building Cultura de Datos, a system that brings accreditation data into one place.</p>
+              <a href="resume.html"><span data-es="Ver currículum">View résumé</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+            </div>
           </div>
-          <div class="list">
-            <div class="tabs">
-              <button data-area="city" aria-controls="city-links">San Juan</button>
-              <button data-area="island" aria-controls="island-links" data-es="Toda la isla">Island-wide</button>
-            </div>
-            <div id="city-links">
-              <a href="projects.html#certificaciones">
-                <span data-es="Buscador de certificaciones del RCM">RCM certification search</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg>
-              </a>
-              <a href="projects.html#rcm">
-                <span data-es="Organigrama del RCM">RCM organization chart</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg>
-              </a>
-              <a href="projects.html#decep">
-                <span data-es="Matrícula de cursos de la DECEP">DECEP course enrollment</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg>
-              </a>
-            </div>
-            <div id="island-links">
-              <a href="projects.html#health">
-                <span data-es="Riesgo de salud y determinantes sociales">SDOH health risk dashboard</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg>
-              </a>
-              <a href="projects.html#flood">
-                <span data-es="Mapa de inundaciones">Flood hazard map</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg>
-              </a>
+          <div class="about-story">
+            <img src="images/pi-4-edited.jpg" width="1000" height="800" loading="lazy" alt="" />
+            <div>
+              <h3 data-es="Mi historia con la Raspberry Pi">My Raspberry Pi story</h3>
+              <p data-es="Aprendí Linux con 1 GB de RAM y sin monitor, porque mi hermano necesitaba la única laptop de casa.">I learned Linux with 1 GB of RAM and no monitor, because my brother needed our only laptop.</p>
+              <a href="raspberry-pi.html"><span data-es="Leer la historia">Read the story</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
             </div>
           </div>
         </div>

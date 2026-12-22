@@ -64,7 +64,7 @@ h4,
 .brand {
   font-family: Manrope, sans-serif;
   line-height: 1.15;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   font-weight: 800;
 }
 h1 {
@@ -215,7 +215,6 @@ html:not([data-theme]) .settings,
 }
 
 .copy h1 {
-  letter-spacing: -0.055em;
   line-height: 1.11;
 }
 .role {

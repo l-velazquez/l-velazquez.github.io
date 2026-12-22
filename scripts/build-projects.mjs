@@ -1,6 +1,7 @@
 // Run from the repository root with node scripts/build-projects.mjs.
 // Keep all project copy in data/projects.json. Projects are listed newest first
 // by "year" (the year work started); array order breaks ties within a year.
+// The homepage lists featured projects by "homeOrder" instead.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const projects = JSON.parse(readFileSync("data/projects.json", "utf8")).sort(
@@ -16,7 +17,7 @@ const categories = {
 };
 const ids = new Set();
 for (const project of projects) {
-  const { id, category, image, featured, year, until } = project;
+  const { id, category, image, featured, homeOrder, year, until } = project;
   if (
     !/^[a-z][a-z0-9-]*$/.test(id) ||
     ids.has(id) ||
@@ -24,6 +25,7 @@ for (const project of projects) {
     category === "all" ||
     (project.role ? (!project.role.en || !project.role.es || (project.live && !existsSync(image))) : !existsSync(image) || !project.repo) ||
     ![undefined, "standard", "wide"].includes(featured) ||
+    Boolean(featured) !== Number.isInteger(homeOrder) ||
     !Number.isInteger(year) ||
     ![undefined, "present"].includes(until) && !(Number.isInteger(until) && until > year)
   ) {
@@ -60,6 +62,8 @@ function projectDetails({ details, detailLink }) {
 }
 const arrow =
   '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg>';
+// ↗ leaves the site; → stays on it.
+const internalArrow = arrow.replace("M5 19 19 5M6 5h13v13", "M4 12h16m-6-6 6 6-6 6");
 const filters = Object.entries(categories)
   .map(
     ([key, names]) =>
@@ -72,58 +76,88 @@ const filters = Object.entries(categories)
       "</button>",
   )
   .join("\n");
+function link(url, text) {
+  const internal = !url.startsWith("https://");
+  return `<a href="${escape(url)}">${text}${internal ? internalArrow : arrow}</a>`;
+}
+function projectLinks(p, home) {
+  const links = [];
+  if (p.role) {
+    if (p.live) links.push(link(p.live, label("Search certifications", "Buscar certificaciones")));
+    if (p.caseStudy) links.push(link(p.caseStudy, label("Read the case study", "Leer el estudio de caso")));
+    return links;
+  }
+  if (p.live) {
+    links.push(
+      link(
+        p.live,
+        p.category === "web"
+          ? label("Visit site", "Ver sitio")
+          : p.category === "data" && p.id !== "rcm"
+            ? label("Open map", "Abrir mapa")
+            : label("Open app", "Abrir aplicación"),
+      ),
+    );
+  } else if (home) {
+    links.push(link("projects.html#" + p.id, label("Explore project", "Ver proyecto")));
+  }
+  links.push(link("https://github.com/l-velazquez/" + p.repo, label("Source code", "Código fuente")));
+  return links;
+}
 // Grouped cards sit under a year heading, so they only repeat multi-year ranges.
 function card(p, home, grouped) {
   const tag = grouped || home ? "h3" : "h2";
-  if (p.role) {
-    return `<article id="${p.id}" data-category="${p.category}" class="project campus${p.live ? " public-work" : ""}">
-  ${p.live ? `<a class="preview" href="${escape(p.live)}" aria-labelledby="${p.id}-title"><img src="${escape(p.image)}" alt=""></a>` : ""}
-  <div class="project-info">
-    <p class="role-line">${localize(p.role)}${grouped && !p.until ? "" : " · " + years(p)}</p>
-    <${tag} id="${p.id}-title">${localize(p.title)}</${tag}>
+  const title = `<${tag} id="${p.id}-title">${localize(p.title)}</${tag}>`;
+  const role = p.role
+    ? `<p class="role-line">${localize(p.role)}${grouped && !p.until ? "" : " · " + years(p)}</p>`
+    : "";
+  const stack = `<div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>`;
+  const howItWorks = `<details><summary>${label("How it works", "Cómo funciona")}</summary><p>${projectDetails(p)}</p></details>`;
+  const links = projectLinks(p, home);
+  const actions = links.length ? `<div class="actions">\n      ${links.join("\n      ")}\n    </div>` : "";
+  const attributes = `id="${p.id}" data-category="${p.category}"`;
+
+  // Campus systems without a public site, and older work, take one row each.
+  if (p.compact || (p.role && !p.live)) {
+    return `<article ${attributes} class="project compact">
+  <div>
+    ${role || (grouped ? "" : `<p class="project-year">${years(p)}</p>`)}
+    ${title}
+    ${stack}
+  </div>
+  <div>
     <p>${localize(p.description)}</p>
-    <p>${projectDetails(p)}</p>
-    ${p.live ? `<div class="actions"><a href="${escape(p.live)}">${label("Search certifications", "Buscar certificaciones")}${arrow}</a>${p.caseStudy ? `<a href="${escape(p.caseStudy)}">${label("Read the case study", "Leer el estudio de caso")}</a>` : ""}</div>` : `<div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>`}
+    ${p.role ? `<p>${projectDetails(p)}</p>` : howItWorks}
+    ${actions}
   </div>
 </article>`;
   }
-  const repo = "https://github.com/l-velazquez/" + p.repo;
+  if (p.role && !home) {
+    return `<article ${attributes} class="project public-work">
+  <a class="preview" href="${escape(p.live)}" aria-labelledby="${p.id}-title"><img src="${escape(p.image)}" alt=""></a>
+  <div class="project-info">
+    ${role}
+    ${title}
+    <p>${localize(p.description)}</p>
+    <p>${projectDetails(p)}</p>
+    ${actions}
+  </div>
+</article>`;
+  }
   const wide = p.featured === "wide";
-  const destination = p.live || repo;
-  const actions =
-    home && !p.live
-      ? '<a href="' +
-        "projects.html#" + p.id +
-        '">' +
-        label("Explore project", "Ver proyecto") +
-        arrow +
-        "</a>"
-      : p.live
-        ? '<a href="' +
-          escape(p.live) +
-          '">' +
-          (p.category === "web"
-            ? label("Visit site", "Ver sitio")
-            : p.category === "data" && p.id !== "rcm"
-              ? label("Open map", "Abrir mapa")
-              : label("Open app", "Abrir aplicación")) +
-          arrow +
-          "</a>"
-        : "";
-  return `<article id="${p.id}" data-category="${p.category}" class="project${wide ? " wide" : ""}">
+  const destination =
+    p.live || (home ? "projects.html#" + p.id : "https://github.com/l-velazquez/" + p.repo);
+  return `<article ${attributes} class="project${wide ? " wide" : ""}">
   <a class="preview" href="${escape(destination)}" aria-labelledby="${p.id}-title">
     <img src="${escape(p.image)}" loading="lazy" alt="">
   </a>
   <div class="project-info">
-    ${grouped ? "" : `<p class="project-year">${years(p)}</p>`}
-    <${tag} id="${p.id}-title">${localize(p.title)}</${tag}>
+    ${role || (grouped ? "" : `<p class="project-year">${years(p)}</p>`)}
+    ${title}
     <p>${localize(p.description)}</p>
-    <div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>
-    ${home ? "" : wide ? "<p>" + projectDetails(p) + "</p>" : "<details><summary>" + label("How it works", "Cómo funciona") + "</summary><p>" + projectDetails(p) + "</p></details>"}
-    <div class="actions">
-      ${actions}
-      <a href="${escape(repo)}">${label("Source code", "Código fuente")}${arrow}</a>
-    </div>
+    ${stack}
+    ${home ? "" : wide ? `<p>${projectDetails(p)}</p>` : howItWorks}
+    ${actions}
   </div>
 </article>`;
 }
@@ -150,6 +184,7 @@ for (const file of ["index.html", "projects.html", "styleguide.html"]) {
         ? ["health", "packet"].includes(p.id)
         : true,
   );
+  if (home) list.sort((a, b) => a.homeOrder - b.homeOrder);
   const grouped = file === "projects.html";
   const controls =
     file === "projects.html"

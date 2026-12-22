@@ -11,8 +11,6 @@
   for (const button of buttons) {
     button.addEventListener("click", () => choose(button.dataset.area));
   }
-  choose("city");
-  section.classList.add("interactive");
 
   const canvas = document.querySelector(".clock canvas");
   const ctx = canvas.getContext("2d");
