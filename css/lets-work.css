@@ -1,0 +1,138 @@
+/* The email comes first; the work below gives people a reason to send it. */
+.pitch {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  gap: 40px 8%;
+  align-items: center;
+  padding: clamp(48px, 5vw, 76px) 0;
+}
+.pitch > .grid {
+  position: absolute;
+  pointer-events: none;
+}
+.pitch-copy,
+.letter {
+  position: relative;
+}
+.pitch h1 {
+  font-size: clamp(42px, 5.6vw, 78px);
+  line-height: 1.04;
+  margin-bottom: 26px;
+  text-wrap: balance;
+}
+.pitch .bio + .bio {
+  margin-top: 16px;
+}
+.see {
+  margin-top: 24px;
+  min-height: 44px;
+}
+.letter {
+  scroll-margin-top: 24px;
+  padding: clamp(22px, 2.6vw, 36px);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 18px 44px #0000001a;
+}
+.letter h2 {
+  font-size: 28px;
+}
+.to {
+  margin: 8px 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 17px;
+}
+.to a {
+  overflow-wrap: anywhere;
+}
+.letter label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+}
+.letter :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  caret-color: var(--accent);
+  font: inherit;
+}
+.letter textarea {
+  resize: vertical;
+  min-height: 116px;
+}
+.letter :is(input, select, textarea):hover {
+  border-color: var(--accent);
+}
+.letter :is(input, select, textarea):focus-visible {
+  outline-offset: 1px;
+}
+.select {
+  position: relative;
+}
+.letter select {
+  appearance: none;
+  padding-right: 42px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.select svg {
+  position: absolute;
+  right: 14px;
+  top: 15px;
+  pointer-events: none;
+  color: var(--accent);
+}
+.hint {
+  margin-top: 8px;
+  font-size: 16px;
+}
+.letter .buttons {
+  margin: 20px 0 12px;
+  flex-wrap: wrap;
+}
+.letter .buttons button {
+  flex: 1 1 auto;
+}
+.letter .buttons [hidden] {
+  display: none;
+}
+
+#services > h2 {
+  margin-top: 0;
+  font-size: clamp(30px, 2.75vw, 40px);
+}
+#services {
+  scroll-margin-top: 12px;
+}
+#databases {
+  --backdrop: #daeee9;
+}
+#services #databases .preview img {
+  object-position: 28% 100%;
+}
+@media (max-width: 1000px) {
+  .pitch {
+    gap: 36px 5%;
+  }
+}
+@media (max-width: 800px) {
+  .pitch {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 36px 0 44px;
+  }
+  .pitch h1 {
+    margin-bottom: 18px;
+  }
+  .see {
+    margin-top: 12px;
+  }
+}
