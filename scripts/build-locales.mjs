@@ -40,6 +40,7 @@ for (const [name, [title, description]] of Object.entries(pages)) {
       (_, start, text, end) => start + end + text)
     .replace(/(src|poster|href)="(?![a-z]+:|#|\/|[\w-]+\.html)/g, '$1="../')
     .replace("Luis-Velazquez-Sosa.pdf", "Luis-Velazquez-Sosa-ES.pdf")
+    .replaceAll("images/share.jpg", "images/share-es.jpg")
     .replace("Cambiar a español", "Switch to English")
     .replace("Toggle color theme", "Modo oscuro")
     .replace("<span>ES</span>", "<span>EN</span>")
