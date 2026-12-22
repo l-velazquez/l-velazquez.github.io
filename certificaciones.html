@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="css/certificaciones.css" />
     <script src="site.js"></script>
     <script src="certificaciones.js" defer></script>
+    <script src="certification-map.js" defer></script>
     <!-- locales:start -->
     <link rel="canonical" href="https://l-velazquez.com/certificaciones.html" />
     <meta property="og:url" content="https://l-velazquez.com/certificaciones.html" />
@@ -144,6 +145,7 @@
             <strong data-es="En esta historia">In this story</strong>
             <a href="#catalog" data-es="El buscador original">The original search</a>
             <a href="#vectors" data-es="Los vectores">Adding vectors</a>
+            <a href="#map" data-es="Un mapa en 3D">A map in 3D</a>
             <a href="#annex" data-es="Los anejos">Long attachments</a>
             <a href="#ranking" data-es="El orden de los resultados">Ranking results</a>
             <a href="#results" data-es="Las pruebas">Testing the search</a>
@@ -170,12 +172,72 @@
         </figure>
         <div class="chapter">
 <p data-es="Corregir un PDF no debería obligarnos a procesar todo el archivo otra vez. Comparamos una huella digital del título, los pasajes y el modelo con el valor guardado. Si algo cambió, calculamos primero los vectores nuevos. Luego reemplazamos los pasajes y actualizamos la huella en una sola transacción. Si falla la escritura, los pasajes anteriores siguen disponibles.">A correction to one PDF shouldn’t force us to embed the whole archive again. We compare a checksum of the title, passages and model with the stored value. For a changed record we calculate the new vectors first, then replace its passages and update the checksum in one database transaction. If the write fails, the old passages remain available.</p>
+          <p data-es="El archivo se convirtió en unos 14,600 pasajes que ocupan 74 MB en la base de datos. Con ese tamaño, PostgreSQL puede comparar una búsqueda con todos los pasajes en milisegundos. No necesitamos un índice aproximado que podría pasar por alto una buena coincidencia. El modelo corre en el mismo servidor, así que ni los documentos ni las búsquedas salen a un servicio externo.">The archive became about 14,600 passages, which take up 74 MB in the database. At that size PostgreSQL can compare a search with every passage in milliseconds. We don’t need an approximate index that might skip a good match. The model runs on the same server, so documents and searches never go to an outside service.</p>
+          <h2 id="map" data-es="De 768 dimensiones a tres">Turning 768 dimensions into three</h2>
+          <p data-es="Una lista de 768 números también es una posición en un espacio de 768 dimensiones. Los textos con significados parecidos quedan cerca. No puedo dibujar ese espacio, así que hice una versión de tres. Tomé la primera página de cada certificación y calculé su vector con el mismo modelo. Después, un algoritmo llamado UMAP colocó los 4,120 puntos en tres dimensiones tratando de mantener juntos a los vecinos.">A list of 768 numbers is also a position in a space with 768 dimensions. Texts with similar meanings end up near each other. I can’t draw that space, so I made a version with three. I took the first page of each certification and calculated its vector with the same model. Then an algorithm called UMAP placed the 4,120 points in three dimensions while trying to keep neighbors together.</p>
+        </div>
+        <figure class="space">
+          <figcaption data-es="4,120 certificaciones, ordenadas por significado">4,120 certifications, arranged by meaning</figcaption>
+          <fieldset class="space-queries" hidden>
+            <legend class="arrow-word" data-es="Elige una búsqueda para ver sus certificaciones más cercanas">Choose a search to see its nearest certifications</legend>
+            <label><input type="radio" name="space-query" value="-1" checked><span data-es="Todos los temas">All topics</span></label>
+            <label><input type="radio" name="space-query" value="0"><span data-es="Asistencia a clases">Class attendance</span></label>
+            <label><input type="radio" name="space-query" value="1"><span data-es="Programa nuevo">New degree program</span></label>
+            <label><input type="radio" name="space-query" value="2"><span data-es="Inicio del semestre">Start of the semester</span></label>
+          </fieldset>
+          <div class="space-stage">
+            <canvas tabindex="0" role="img" aria-labelledby="space-label"></canvas>
+            <p id="space-label" class="arrow-word" data-es="Mapa tridimensional de las certificaciones. Arrástralo o usa las flechas para girarlo. La tabla de abajo enumera los temas.">Three-dimensional map of the certifications. Drag it or use the arrow keys to turn it. The table below lists the topics.</p>
+            <div class="space-tip" hidden><strong></strong><span></span></div>
+            <p class="space-status" role="status" data-es="Cargando el mapa…">Loading the map…</p>
+            <p class="space-error" role="alert" hidden data-es="No se pudo cargar el mapa. Vuelve a cargar la página para intentarlo.">The map could not load. Reload the page to try again.</p>
+          </div>
+          <div class="space-tools" hidden>
+            <div class="space-legend">
+            <button type="button" data-family="a" aria-pressed="false"><span data-es="Decisiones de personal">Personnel decisions</span></button>
+            <button type="button" data-family="b" aria-pressed="false"><span data-es="Comités y reconocimientos">Committees and honors</span></button>
+            <button type="button" data-family="c" aria-pressed="false"><span data-es="Programas y política">Programs and policy</span></button>
+            </div>
+            <div class="space-view">
+              <button type="button" data-view="spin"><span data-es="Pausar">Pause</span><span hidden data-es="Girar">Rotate</span></button>
+              <button type="button" data-view="out"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg><span class="arrow-word" data-es="Alejar">Zoom out</span></button>
+              <button type="button" data-view="in"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg><span class="arrow-word" data-es="Acercar">Zoom in</span></button>
+              <button type="button" data-view="reset"><span data-es="Restablecer">Reset</span></button>
+            </div>
+          </div>
+          <div class="space-result" aria-live="polite" hidden>
+            <p class="space-pair"><span lang="es"></span><span lang="en"></span></p>
+            <p><b></b> <span data-es="de las diez certificaciones más cercanas son las mismas en ambas búsquedas:">of the ten nearest certifications are the same for both searches:</span></p>
+            <ul></ul>
+          </div>
+          <details>
+            <summary><span data-es="Temas y cantidad de certificaciones">Topics and number of certifications</span></summary>
+            <table>
+              <thead><tr><th scope="col" data-es="Tema">Topic</th><th scope="col" data-es="Certificaciones">Certifications</th></tr></thead>
+              <tbody>
+                <tr data-family="a"><th scope="row" data-es="Rangos académicos">Faculty ranks</th><td>880</td></tr>
+                <tr data-family="a"><th scope="row" data-es="Ascensos en rango">Promotions</th><td>441</td></tr>
+                <tr data-family="a"><th scope="row" data-es="Permanencias">Tenure</th><td>170</td></tr>
+                <tr data-family="a"><th scope="row" data-es="Licencias, viajes y ayudas">Leave, travel and study aid</th><td>251</td></tr>
+                <tr data-family="b"><th scope="row" data-es="Comités y elecciones">Committees and elections</th><td>390</td></tr>
+                <tr data-family="b"><th scope="row" data-es="Reconocimientos">Honors</th><td>143</td></tr>
+                <tr data-family="c"><th scope="row" data-es="Programas académicos">Academic programs</th><td>138</td></tr>
+                <tr data-family="c"><th scope="row" data-es="Acuerdos del Senado">Senate agreements</th><td>1,245</td></tr>
+                <tr data-family="c"><th scope="row" data-es="Procedimientos de la Junta">Board procedures</th><td>462</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </figure>
+        <div class="chapter">
+          <p data-es="Nadie le dio al modelo una lista de temas. Aun así, las permanencias, las licencias y las elecciones de comités formaron sus propias regiones. Usé otro algoritmo, k-means, para encontrar grupos en los vectores originales y les puse nombre después de leer ejemplos de cada uno.">Nobody gave the model a list of topics. Tenure decisions, leaves and committee elections still formed their own regions. I used another algorithm, k-means, to find groups in the original vectors and named them after reading examples from each one.</p>
+          <p data-es="Cada búsqueda del mapa aparece una vez en español y otra en inglés. Las líneas llevan a sus diez certificaciones más cercanas en las 768 dimensiones. Para la asistencia a clases, seis de las diez coinciden en ambos idiomas. Algunas de esas seis tratan sobre senadores que faltan a reuniones. El modelo encontró ausencias, pero un documento cercano todavía puede ser la respuesta equivocada.">Each search in the map appears once in Spanish and once in English. The lines lead to its ten nearest certifications in the full 768 dimensions. For class attendance, six of the ten are the same in both languages. Some of those six are about senators missing meetings. The model found absences, but a nearby document can still be the wrong answer.</p>
+          <p data-es="Tres dimensiones también pierden detalle. En promedio, el 38% de los diez vecinos más cercanos de una certificación siguen entre los diez más cercanos en el mapa. Mira los grupos como vecindarios y no midas la distancia entre ellos. El catálogo nunca usa este mapa. Compara los vectores originales, incluidos los de los anejos.">Three dimensions also lose detail. On average, 38% of a certification’s ten nearest neighbors remain among its ten nearest on the map. Read the clusters as neighborhoods and don’t measure the distance between them. The catalog never uses this map. It compares the original vectors, including those from attachments.</p>
           <h2 id="annex" data-es="Por qué un anejo largo podía quedar primero">Why a long attachment could win</h2>
           <p data-es="Muchas primeras páginas empiezan y terminan con las mismas fórmulas. Quitamos ese texto repetido antes de generar los vectores. En las páginas siguientes usamos pasajes de unos 1,400 caracteres que comparten 200 caracteres con el pasaje vecino para conservar el contexto en los cortes.">Many first pages begin and end with the same formal language. We strip out that repeated wording before embedding. On later pages we use passages of about 1,400 characters with 200 characters of overlap, so a sentence split at a boundary still has context.</p>
           <p data-es="Comparamos el vector de la consulta con cada pasaje mediante la distancia coseno. Cuanto menor sea la distancia, mayor es la similitud. El mejor pasaje representa a su certificación. Así, un anejo largo tenía decenas de oportunidades de superar una decisión de una página sobre el tema exacto. Sumamos 0.02 a la distancia de los pasajes posteriores a la primera página. Una coincidencia clara en un anejo todavía puede quedar primera.">We compare the query vector with each passage using cosine distance. A smaller distance means a closer match. The best passage represents its certification. That gave a lengthy attachment dozens of chances to beat a one-page decision about the exact topic. We added 0.02 to the distance of passages after page one. A strong match in an attachment can still win.</p>
           <h2 id="ranking" data-es="Cómo combinamos los resultados">How the two rankings work together</h2>
-          <p data-es="Tras aplicar filtros como el año y el cuerpo emisor, tomamos hasta 100 candidatos de cada búsqueda. La fusión de rangos recíprocos asigna puntos a cada documento según su posición en cada lista. Así combinamos las coincidencias de palabras y de vectores aunque sus puntuaciones originales usen escalas distintas.">After applying filters such as year and issuing body, we take up to 100 candidates from each search. Reciprocal rank fusion gives a document credit for its position in each list. This lets us combine a word match and a vector match without pretending their raw scores use the same scale.</p>
-          <p data-es="Para consultas en español, la lista literal recibe la mitad del peso de la semántica. Eso ayuda a conservar los nombres exactos. En inglés, las coincidencias accidentales con palabras en español desplazaban resultados pertinentes. Por eso les damos peso cero en la puntuación combinada. Si el modelo no responde, el catálogo todavía puede ordenar resultados por palabras.">For Spanish queries, the literal list gets half the weight of the semantic list. That helps preserve exact names. For English questions, incidental matches in Spanish pushed good results down, so we give those literal matches no weight in the combined score. If the model is unavailable, the catalog can still rank results by words.</p>
+          <p data-es="Tras aplicar filtros como el año y el cuerpo emisor, tomamos hasta 100 candidatos de cada búsqueda. La fusión de rangos recíprocos asigna puntos a cada documento según su posición en cada lista. El primer lugar en la lista de vectores vale 1/61 de punto y el décimo vale 1/70. Así combinamos las coincidencias de palabras y de vectores aunque sus puntuaciones originales usen escalas distintas.">After applying filters such as year and issuing body, we take up to 100 candidates from each search. Reciprocal rank fusion gives a document credit for its position in each list. First place in the vector list is worth 1/61 of a point and tenth place is worth 1/70. This lets us combine a word match and a vector match without pretending their raw scores use the same scale.</p>
+          <p data-es="Para consultas en español, la lista literal recibe la mitad del peso de la semántica. Eso ayuda a conservar los nombres exactos. En inglés, las coincidencias accidentales con palabras en español desplazaban resultados pertinentes. Por eso les damos peso cero en la puntuación combinada. Si el modelo no responde en cinco segundos, el catálogo ordena los resultados solo por palabras.">For Spanish queries, the literal list gets half the weight of the semantic list. That helps preserve exact names. For English questions, incidental matches in Spanish pushed good results down, so we give those literal matches no weight in the combined score. If the model doesn’t answer within five seconds, the catalog ranks results by words alone.</p>
           <p data-es="Todavía uso los modos literales cuando necesito todas las apariciones de un término. La búsqueda inteligente limita los candidatos a propósito. Las sugerencias de categorías se generan aparte, al cotejar el texto con términos aprobados por el recinto.">I still use the literal modes when I need every occurrence of a term. Smart search deliberately limits its candidates. Category suggestions are a separate process that checks the text against terms approved by the campus.</p>
           <h2 id="results" data-es="¿Podíamos recuperar el documento original?">Could we find the original document?</h2>
           <p data-es="Seleccionamos 150 certificaciones al azar. Para cada documento, un modelo local generó una pregunta y una consulta breve de palabras clave en cada idioma. En cada una de las 600 búsquedas verificamos si la certificación de origen aparecía entre los primeros diez resultados.">We randomly selected 150 certifications. A local model generated a question and a short keyword query in each language for every document. For each of the 600 searches, we checked whether the source certification appeared in the first ten results.</p>
