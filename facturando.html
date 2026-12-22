@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Facturando began — Luis Velázquez</title>
+    <meta
+      name="description"
+      content="Why I turned my Typst invoice template into a calendar app my coworkers could use, built with Django and Postgres on Neon."
+    />
+    <meta
+      property="og:title"
+      content="How Facturando began — Luis Velázquez"
+    />
+    <meta
+      property="og:description"
+      content="Why I turned my Typst invoice template into a calendar app my coworkers could use, built with Django and Postgres on Neon."
+    />
+    <meta
+      property="og:image"
+      content="https://l-velazquez.com/images/projects/facturando.webp"
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/ico/LV.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="images/ico/LV.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="images/ico/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/certificaciones.css" />
+    <link rel="stylesheet" href="css/facturando.css" />
+    <script src="site.js"></script>
+    <script src="certificaciones.js" defer></script>
+    <!-- locales:start -->
+    <link rel="canonical" href="https://l-velazquez.com/facturando.html" />
+    <meta property="og:url" content="https://l-velazquez.com/facturando.html" />
+    <link rel="alternate" hreflang="en" href="https://l-velazquez.com/facturando.html" />
+    <link rel="alternate" hreflang="es" href="https://l-velazquez.com/es/facturando.html" />
+    <!-- locales:end -->
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><img src="images/ico/LV.svg" width="36" height="36" alt="" />Luis Velázquez</a
+        >
+        <nav>
+          <a href="index.html"
+            ><span data-es="Inicio">Home</span></a
+          ><a href="projects.html"><span data-es="Proyectos">Projects</span></a
+          ><a href="stories.html" aria-current="location"><span data-es="Historias">Stories</span></a
+          ><a href="resume.html"><span data-es="Currículum">Résumé</span></a
+          ><a href="lets-work.html"><span data-es="Trabajemos">Let’s Work</span></a
+          ><a href="contact.html"><span data-es="Contacto">Contact</span></a>
+        </nav>
+        <div class="settings">
+          <button id="language" aria-label="Cambiar a español">
+            <svg
+              class="globe"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2Q3 12 12 22Q21 12 12 2Z"
+              /></svg
+            ><span>ES</span></button
+          ><button id="theme" aria-label="Toggle color theme">
+            <svg
+              class="moon"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
+            ><svg
+              class="sun"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap study facturando">
+      <article>
+        <header class="intro">
+          <div>
+            <a href="stories.html"><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-es="Historias">Stories</span></a>
+            <h1 data-es="Mis compañeros no querían programar sus facturas">My coworkers didn’t want to code their invoices</h1>
+            <p data-es="Yo había dejado Word por una plantilla hecha en código. Para que ellos también pudieran usarla, creé Facturando. Anotas tu trabajo en un calendario y te da la factura lista.">I’d replaced Word with a template written in code. To make it something they’d use too, I built Facturando. You add your work to a calendar, and it gives you a finished invoice.</p>
+            <div class="study-links">
+              <a class="primary" href="#word"><span data-es="Leer la historia">Read the story</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+            </div>
+          </div>
+          <figure class="shot">
+            <img src="images/projects/facturando.webp" width="1600" height="1178" alt="" />
+            <figcaption data-es="Un mes en Facturando, con los feriados marcados con una estrella.">A month in Facturando, with holidays marked by a star.</figcaption>
+          </figure>
+        </header>
+        <div class="reading">
+          <aside>
+            <strong data-es="En esta historia">In this story</strong>
+            <a href="#word" data-es="La pelea con Word">Fighting with Word</a>
+            <a href="#typst" data-es="Facturas en código">Invoices as code</a>
+            <a href="#calendar" data-es="Empezar por el calendario">Starting with a calendar</a>
+            <a href="#invoice" data-es="De los días al PDF">From days to a PDF</a>
+            <a href="#django" data-es="Cuentas con Django">Accounts with Django</a>
+            <a href="#neon" data-es="Cuando se va la luz">When the power goes out</a>
+            <a href="#name" data-es="Por qué «Facturando»">Why “Facturando”</a>
+          </aside>
+          <div class="prose chapter">
+            <h2 id="word" data-es="Cada factura era una pelea con Word">Every invoice was a fight with Word</h2>
+            <p data-es="Mis compañeros de trabajo y yo hacíamos las facturas en Microsoft Word. Cada una llevaba los días trabajados, las tareas y las horas. Y de momento editabas una línea y se dañaba el formato en otra parte.">My coworkers and I did our invoices in Microsoft Word. Each one listed the days we worked, what we did and how many hours it took. Then you’d edit one line and the formatting would go off somewhere else.</p>
+            <p data-es="Yo quería anotar mi trabajo y que la factura saliera igual todas las veces.">I wanted to fill in my work and have the invoice come out the same way every time.</p>
+            <h2 id="typst" data-es="Así que escribí mis facturas en código">So I wrote my invoices as code</h2>
+            <p>
+              <span data-es="Empecé a usar">I started using</span>
+              <a href="https://typst.app/">Typst</a><span data-es=", un lenguaje para crear documentos que se escribe de forma parecida a Markdown. Hice una plantilla con mis datos arriba y una lista de días debajo. Typst se encargaba del formato.">, a language for making documents that you write a bit like Markdown. I made a template with my details at the top and a list of days below. Typst took care of the layout.</span>
+            </p>
+            <figure class="code">
+              <pre tabindex="0"><code>#let entries = (
+  (6, [
+    - Weekly planning meeting
+      - Notes and next steps
+  ], 7.5),
+  (7, [
+    - Build the reports page
+  ], 8),
+)</code></pre>
+              <figcaption data-es="Dos días de trabajo en Typst. La plantilla los convierte en filas y suma las horas.">Two workdays in Typst. The template turns them into rows and adds up the hours.</figcaption>
+            </figure>
+            <p data-es="Me funcionó tan bien que traté de convencer a mis compañeros de que se cambiaran. Las facturas siempre tenían la misma estructura y se veían igual. Pero había que abrir un archivo de código y escribir cada entrada, y ellos no querían programar una factura. Los entiendo.">It worked so well for me that I tried to convince my coworkers to switch. The invoices always had the same structure and always looked the same. But they’d have to open a code file and type out every entry, and they didn’t want to program an invoice. Fair enough.</p>
+            <h2 id="calendar" data-es="¿Y si empezabas por un calendario?">What if you started with a calendar?</h2>
+            <p data-es="La plantilla estaba bien. Lo difícil era llenarla. Así que me quedé con Typst y le hice una aplicación alrededor. Escoges un día en el calendario, añades tus tareas y pones las horas.">The template was fine. Filling it out was the hard part. So I kept Typst and built an app around it where you pick a day on a calendar, add your tasks and set the hours.</p>
+            <figure class="shot">
+              <img src="images/projects/facturando-day.webp" width="1400" height="1031" loading="lazy" alt="" />
+              <figcaption data-es="Así se anota un día de trabajo. Los datos de estas capturas son ficticios.">Adding a day’s work. The data in these screenshots is made up.</figcaption>
+            </figure>
+            <p data-es="También puse los días feriados en el calendario. Si trabajas por contrato y ves que el jueves es feriado, sabes que probablemente no tienes que anotar horas ese día. Las horas y el total del mes se quedan arriba, así que sabes cómo vas antes de hacer la factura.">I also put holidays on the calendar. If you’re a contractor and you see that Thursday is a holiday, you know you probably don’t need to add hours that day. The month’s hours and total stay at the top, so you can see where you stand before you make the invoice.</p>
+            <h2 id="invoice" data-es="El código sigue ahí, pero no tienes que escribirlo">The code is still there. You just don’t have to write it.</h2>
+            <p data-es="Cuando abres la factura, Django toma los días que guardaste y llena la plantilla de Typst. Typst la convierte en PDF. ¿Hay que corregir algo? Cambias el día en el calendario y la factura se actualiza.">When you open the invoice, Django takes the days you saved and fills in the Typst template. Typst turns it into a PDF. Need to fix something? Change the day on the calendar and the invoice updates with it.</p>
+            <figure class="shot page">
+              <img src="images/projects/facturando-invoice.webp" width="1100" height="1424" loading="lazy" alt="" />
+              <figcaption data-es="El mismo mes, ya convertido en factura.">The same month as a finished invoice.</figcaption>
+            </figure>
+            <p data-es="Al principio, cada factura se generaba con los datos más recientes. Eso quería decir que, si cambiabas tu tarifa, también podía cambiar una factura de hace meses. Ahora, al emitirla, se guarda una copia de la tarifa, las tareas y los totales, y esos días quedan bloqueados. Si te equivocaste, puedes reabrirla mientras no esté marcada como pagada.">At first I rebuilt every invoice from the latest data. That meant changing your rate could also change an invoice from months ago. Now issuing an invoice saves a copy of its rate, tasks and totals, and locks those days. You can reopen it if you made a mistake, as long as it hasn’t been marked as paid.</p>
+            <h2 id="django" data-es="Django me adelantó el trabajo">Django gave me a head start</h2>
+            <p data-es="Si otras personas la iban a usar, hacían falta cuentas y había que mantener separadas las facturas de cada quien. Django ya traía autenticación, manejo de usuarios y una forma de trabajar con la base de datos. Partí de ahí y le dediqué el tiempo al calendario y a las facturas.">Once other people were going to use it, I needed accounts, and everyone’s invoices had to stay separate. Django already had authentication, user management and a way to work with the database. I could build on that and spend my time on the calendar and the invoices.</p>
+            <h2 id="neon" data-es="Y entonces se fue la luz">Then the power went out</h2>
+            <p data-es="En Puerto Rico se va la luz. Cuando pasaba, la página se caía y después me tocaba levantarla. No quería que las facturas de todos dependieran de una sola computadora.">In Puerto Rico, the power goes out. When it did, the website went down with it, and I had to bring it back up later. I didn’t want everyone’s invoices to depend on one computer.</p>
+            <p>
+              <span data-es="Por eso uso">That’s why I use</span>
+              <a href="https://neon.com/">Neon</a><span data-es=" para la base de datos de Postgres. Los datos viven fuera de la computadora que corre la aplicación. Si esa computadora se apaga, otra puede correr Facturando y conectarse a los mismos datos."> for the Postgres database. The data lives outside the computer running the app. If that computer goes down, another one can run Facturando and connect to the same data.</span>
+            </p>
+            <p data-es="Mover la base de datos tuvo un costo en el que no había pensado. Cada consulta tenía que viajar por la red, y abrir el calendario requería nueve. Empecé a guardar los datos del mes en un caché al lado de la aplicación y, al volver a abrirlo, bastaba con una consulta. También tuve que hacer que Django verificara si una conexión seguía viva antes de reutilizarla, porque una inactiva podía cerrarse y dejarte con una página de error.">Moving the database away had a cost I hadn’t thought about. Every query now had to travel over the network, and opening the calendar took nine of them. I started keeping the month’s data in a cache next to the app, which brought a repeat visit down to one query. I also had to make Django check that a connection was still alive before reusing it, because an idle one could close and leave you with an error page.</p>
+            <h2 id="name" data-es="¿Y por qué «Facturando»?">So, why “Facturando”?</h2>
+            <p data-es="Facturar es hacer facturas, claro. Pero en Puerto Rico, cuando decimos que estamos facturando, también queremos decir que estamos haciendo chavos. Me dio gracia. Estamos haciendo facturas y estamos haciendo chavos, así que le puse así.">Facturando literally means “invoicing.” In Puerto Rico, it’s also a way of saying we’re making money. I thought it was funny. We’re making invoices and we’re making money, so let’s just call it that.</p>
+            <p data-es="Empecé tratando de que mis compañeros usaran Typst. Con Facturando pueden usarlo sin ver el código.">I started out trying to get my coworkers to use Typst. With Facturando, they can use it without ever seeing the code.</p>
+            <a class="primary" href="projects.html"><span data-es="Ver más proyectos">See more projects</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div>
+          <h2><span data-es="Contacto">Get in touch</span></h2>
+          <a href="mailto:luisfj.velazquez@gmail.com"
+            >luisfj.velazquez@gmail.com
+            <svg
+              class="out"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/l-velazquez"
+            ><img src="images/logo/github.webp" alt="" />GitHub</a
+          ><a href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
+            ><img src="images/logo/linkedin.webp" alt="" />LinkedIn</a
+          ><a href="mailto:luisfj.velazquez@gmail.com"
+            ><svg
+              class="mail"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M2 5h20v14H2z M2 6l10 8L22 6" /></svg
+            ><span data-es="Correo">Email</span></a
+          >
+        </div>
+      </div>
+      <div class="wrap fine">
+        © 2026 Luis Fernando Javier Velázquez-Sosa
+        <a href="history/"><span data-es="Historia del portafolio">Portfolio history</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

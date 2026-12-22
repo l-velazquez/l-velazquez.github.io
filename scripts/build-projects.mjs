@@ -23,7 +23,7 @@ for (const project of projects) {
     ids.has(id) ||
     !Object.hasOwn(categories, category) ||
     category === "all" ||
-    (project.role ? (!project.role.en || !project.role.es || (project.live && !existsSync(image))) : !existsSync(image) || !project.repo) ||
+    (project.role ? (!project.role.en || !project.role.es || (project.live && !existsSync(image))) : !existsSync(image) || !(project.repo || project.caseStudy)) ||
     ![undefined, "standard", "wide"].includes(featured) ||
     Boolean(featured) !== Number.isInteger(homeOrder) ||
     !Number.isInteger(year) ||
@@ -98,10 +98,11 @@ function projectLinks(p, home) {
             : label("Open app", "Abrir aplicación"),
       ),
     );
-  } else if (home) {
+  } else if (home && !p.caseStudy) {
     links.push(link("projects.html#" + p.id, label("Explore project", "Ver proyecto")));
   }
-  links.push(link("https://github.com/l-velazquez/" + p.repo, label("Source code", "Código fuente")));
+  if (p.caseStudy) links.push(link(p.caseStudy, label("Read the story", "Leer la historia")));
+  if (p.repo) links.push(link("https://github.com/l-velazquez/" + p.repo, label("Source code", "Código fuente")));
   return links;
 }
 // Grouped cards sit under a year heading, so they only repeat multi-year ranges.
@@ -146,7 +147,7 @@ function card(p, home, grouped) {
   }
   const wide = p.featured === "wide";
   const destination =
-    p.live || (home ? "projects.html#" + p.id : "https://github.com/l-velazquez/" + p.repo);
+    p.live || p.caseStudy || (home ? "projects.html#" + p.id : "https://github.com/l-velazquez/" + p.repo);
   return `<article ${attributes} class="project${wide ? " wide" : ""}">
   <a class="preview" href="${escape(destination)}" aria-labelledby="${p.id}-title">
     <img src="${escape(p.image)}" loading="lazy" alt="">

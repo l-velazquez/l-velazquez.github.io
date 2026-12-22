@@ -46,6 +46,9 @@
 #certificaciones {
   --backdrop: linear-gradient(115deg, #eaf6f2, #b9ddd3);
 }
+#facturando {
+  --backdrop: linear-gradient(115deg, #fdf1ec, #f3c6bb);
+}
 #azul {
   --backdrop: linear-gradient(115deg, #eaf3ff, #aecdf8);
 }

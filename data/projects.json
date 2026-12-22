@@ -25,11 +25,30 @@
     }
   },
   {
-    "id": "azul",
+    "id": "facturando",
+    "caseStudy": "facturando.html",
     "category": "apps",
     "year": 2026,
     "featured": "wide",
     "homeOrder": 4,
+    "title": "Facturando",
+    "image": "images/projects/facturando.webp",
+    "stack": ["Django", "Typst", "PostgreSQL", "Neon"],
+    "description": {
+      "en": "Add your tasks and hours to a calendar and get a finished invoice. I built it for my coworkers and me after one too many fights with Microsoft Word.",
+      "es": "Anota tus tareas y horas en un calendario y obtén la factura lista. La hice para mis compañeros de trabajo y para mí, cansado de pelear con Microsoft Word."
+    },
+    "details": {
+      "en": "Django handles accounts and fills in a Typst template that becomes the PDF. The Postgres database runs on Neon, so the data doesn’t depend on the computer running the app.",
+      "es": "Django maneja las cuentas y llena una plantilla de Typst que se convierte en el PDF. La base de datos de Postgres está en Neon, así que los datos no dependen de la computadora que corre la aplicación."
+    }
+  },
+  {
+    "id": "azul",
+    "category": "apps",
+    "year": 2026,
+    "featured": "wide",
+    "homeOrder": 5,
     "title": "azul-code",
     "image": "images/projects/azul.webp",
     "repo": "ai-codeing-stats",
@@ -48,7 +67,7 @@
     "category": "apps",
     "year": 2026,
     "featured": "standard",
-    "homeOrder": 5,
+    "homeOrder": 6,
     "title": "Pele Studio",
     "image": "images/projects/pele.webp",
     "repo": "pele-studio",
@@ -86,7 +105,7 @@
     "category": "apps",
     "year": 2026,
     "featured": "standard",
-    "homeOrder": 6,
+    "homeOrder": 7,
     "title": "Subwasm",
     "image": "images/projects/subwasm.webp",
     "repo": "subwasm",
@@ -124,7 +143,7 @@
     "category": "web",
     "year": 2026,
     "featured": "wide",
-    "homeOrder": 7,
+    "homeOrder": 8,
     "title": "Caribbean Health AI Congress",
     "image": "images/projects/chaic.webp",
     "repo": "CHAIC",
