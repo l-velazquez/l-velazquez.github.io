@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const origin = "https://l-velazquez.com/";
 const pages = {
   certificaciones: ["Cómo buscar entre 4,000 certificaciones — Luis Velázquez", "Cómo combinamos PostgreSQL, pgvector y EmbeddingGemma 2 para buscar en español e inglés en el Recinto de Ciencias Médicas."],
+  contact: ["Contacto — Luis Velázquez-Sosa", "Ingeniero de software en San Juan, Puerto Rico. Guarda mi contacto, escríbeme o visita mi portafolio."],
   index: ["Luis Fernando Javier Velázquez-Sosa — Ingeniero de software", "Ingeniero de software en San Juan, Puerto Rico. Desarrollo aplicaciones, herramientas de programación y mapas interactivos."],
   projects: ["Proyectos — Luis Velázquez-Sosa", "Proyectos de Luis Velázquez-Sosa en la UPR, aplicaciones de escritorio, mapas interactivos, redes y hardware."],
   resume: ["Currículum — Luis Velázquez-Sosa", "Experiencia en ingeniería de software, ciencia de datos e informática biomédica en la Universidad de Puerto Rico."],
