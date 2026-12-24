@@ -364,3 +364,236 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+/* 3D map of the vectors. The panel stays dark in both themes, like .example. */
+.study .space {
+  --teal: #9ce5d6;
+  --family-a: #d9822b;
+  --family-b: #9a8cf0;
+  --family-c: #28ad95;
+  max-width: 80ch;
+  margin: 2em auto;
+  --inset: clamp(18px, 3vw, 32px);
+  padding: var(--inset);
+  border-radius: 16px;
+  background: #0c2f3a;
+  color: #fff;
+  font-size: 17px;
+}
+.space [hidden] {
+  display: none;
+}
+/* Keep room for the controls so the page doesn't jump when the data arrives. */
+.space :is(.space-queries, .space-tools)[hidden] {
+  display: flex;
+  visibility: hidden;
+}
+.space :is(p, summary, th, td) {
+  color: #e2f1f1;
+}
+.space-queries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.space-queries label {
+  position: relative;
+  padding: 6px 12px;
+  border: 1px solid var(--teal);
+  border-radius: 24px;
+  color: var(--teal);
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.space-queries input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.space-queries label:has(:checked) {
+  background: var(--teal);
+  color: #0c2f3a;
+}
+.space-queries label:has(:focus-visible),
+.space :is(button, a, summary):focus-visible {
+  outline: 3px solid #f0a35e;
+  outline-offset: 3px;
+}
+.space-stage {
+  position: relative;
+  height: clamp(340px, 62vh, 520px);
+  margin: 14px calc(var(--inset) * -1);
+  overflow: hidden;
+}
+.space canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  cursor: grab;
+  outline: none;
+  touch-action: pan-y;
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+.space-stage:has(canvas:focus-visible) {
+  outline: 3px solid #f0a35e;
+  outline-offset: -3px;
+}
+.space canvas:active {
+  cursor: grabbing;
+}
+.space-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: calc(100% - 16px);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: #10243a;
+  font-size: 16px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.space-tip > * {
+  display: block;
+}
+.space-status,
+.space-error {
+  position: absolute;
+  inset: 45% 0 auto;
+  text-align: center;
+}
+.space-tools,
+.space-legend,
+.space-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.space-tools {
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.space button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 5px 11px;
+  border: 1px solid #54808a;
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  font: 600 16px/1.2 Source, sans-serif;
+  cursor: pointer;
+}
+.space button:hover,
+.space button[aria-pressed="true"] {
+  border-color: #fff;
+  background: #1b4a57;
+}
+.space-legend button::before,
+.space tbody th::before {
+  content: "";
+  flex-shrink: 0;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--family);
+}
+.space [data-family="a"] {
+  --family: var(--family-a);
+}
+.space [data-family="b"] {
+  --family: var(--family-b);
+}
+.space [data-family="c"] {
+  --family: var(--family-c);
+}
+.space-result {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #54808a;
+}
+.space-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-bottom: 8px;
+  font-weight: 650;
+}
+.space-pair span::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  margin-right: 9px;
+  vertical-align: middle;
+  border-top: 2px solid #fff;
+}
+.space-pair span + span::before {
+  border-top-style: dashed;
+}
+.space-result ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 4px 24px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.space-result a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.space details {
+  margin-top: 18px;
+}
+.space summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.space table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+.space :is(th, td) {
+  padding: 6px 0;
+  border-bottom: 1px solid #2b5561;
+  text-align: left;
+  font-weight: 450;
+}
+.space thead th {
+  font-weight: 700;
+}
+.space tbody th::before {
+  margin-right: 10px;
+}
+.space :is(td, th + th) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .space-stage {
+    height: 360px;
+  }
+  .space-queries label {
+    padding: 5px 9px;
+  }
+  .space-legend button {
+    padding: 5px 9px;
+  }
+}
