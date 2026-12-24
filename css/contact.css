@@ -1,0 +1,238 @@
+/* A full-screen digital business card, designed for phones first. */
+.contact-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: linear-gradient(165deg, var(--paper), var(--sea) 80%);
+}
+.contact-page header {
+  border: 0;
+  position: relative;
+  z-index: 1;
+}
+.contact-page .bar {
+  flex-wrap: nowrap;
+  height: auto;
+  padding: 12px 0;
+}
+.contact-page main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Full width, so the map contours are clipped at the screen edge. */
+  width: 100%;
+  overflow-x: clip;
+  padding: 0 max(5.5%, (100% - 1200px) / 2) 24px;
+}
+.contact-page .atlas {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: min(100%, 420px);
+  margin: 14px 0 0;
+}
+.contact-page > .grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+}
+.portrait {
+  display: block;
+  width: 108px;
+  height: 108px;
+  margin: -34px auto 12px;
+  border-radius: 50%;
+  border: 4px solid var(--paper);
+  background: #dcebfa;
+  box-shadow: 0 6px 18px #0000002e;
+}
+.card h1 {
+  font-size: clamp(27px, 8.2vw, 36px);
+}
+.card .role {
+  font-size: 21px;
+  margin: 5px 0 2px;
+}
+.place {
+  font-size: 16px;
+}
+.card .buttons {
+  margin: 18px 0 14px;
+  gap: 10px;
+}
+.card .buttons a {
+  flex: 1;
+  min-height: 50px;
+  padding: 10px 12px;
+  gap: 9px;
+}
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  border-radius: 15px;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  overflow: hidden;
+}
+.links li + li {
+  border-top: 1px solid var(--edge);
+}
+.links a {
+  display: flex;
+  width: 100%;
+  min-height: 60px;
+  padding: 7px 16px;
+  gap: 15px;
+  color: var(--ink);
+}
+.links a:hover {
+  background: var(--sea);
+  text-decoration: none;
+}
+.links a:focus-visible {
+  outline-offset: -4px;
+}
+.links a > :first-child {
+  flex: 0 0 26px;
+  object-fit: contain;
+}
+.links img:not(.logo) {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(22%) saturate(1351%)
+    hue-rotate(171deg);
+}
+[data-theme="dark"] .links img:not(.logo) {
+  filter: brightness(0) invert(1);
+}
+.where {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.where small {
+  display: block;
+  color: var(--body);
+  font-size: 15px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.links .go {
+  flex: none;
+  width: 18px;
+  color: var(--accent);
+}
+.scan {
+  display: none;
+}
+
+#qr {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: #fff;
+  color: #10243a;
+}
+#qr form {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#qr-name {
+  font: 800 27px/1.2 Manrope, sans-serif;
+  letter-spacing: -0.035em;
+  color: inherit;
+}
+#qr img {
+  display: block;
+  width: min(100%, 420px, 62vh);
+  height: auto;
+}
+#qr .address {
+  color: #405669;
+  font-weight: 600;
+}
+#qr button {
+  color: #fff;
+  background: #1767ad;
+  margin-top: 26px;
+  min-width: 150px;
+}
+
+@media (min-width: 801px) {
+  .contact-page .bar {
+    padding: 20px 0;
+  }
+  .contact-page main {
+    display: grid;
+    grid-template: auto auto / minmax(0, 430px) minmax(0, 560px);
+    justify-content: space-between;
+    align-content: center;
+    column-gap: 6%;
+    padding: 0 max(4.5%, (100% - 1200px) / 2) 60px;
+  }
+  .card {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+    text-align: left;
+  }
+  .portrait {
+    width: 124px;
+    height: 124px;
+    margin: 0 0 18px;
+  }
+  .card h1 {
+    font-size: 40px;
+    white-space: nowrap;
+  }
+  .contact-page .atlas {
+    grid-area: 1 / 2;
+    width: 100%;
+    margin: 50px 0 0;
+  }
+  .scan {
+    grid-area: 2 / 2;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .scan img {
+    width: 216px;
+    height: auto;
+    border-radius: 15px;
+    border: 1px solid var(--edge);
+  }
+  #show-qr {
+    display: none;
+  }
+  .card .buttons .primary {
+    flex: none;
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 1001px) {
+  .contact-page main {
+    padding-inline: max(7%, (100% - 1200px) / 2);
+  }
+}

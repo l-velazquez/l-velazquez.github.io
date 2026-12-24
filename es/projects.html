@@ -16,7 +16,7 @@
     />
     <meta
       property="og:image"
-      content="https://l-velazquez.com/images/share.jpg"
+      content="https://l-velazquez.com/images/share-es.jpg"
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -46,7 +46,8 @@
             ><span>Proyectos</span></a
           ><a href="stories.html"><span>Historias</span></a
           ><a href="resume.html"><span>Currículum</span></a
-          ><a href="#contact"><span>Contacto</span></a>
+          ><a href="lets-work.html"><span>Trabajemos</span></a
+          ><a href="contact.html"><span>Contacto</span></a>
         </nav>
         <div class="settings">
           <button id="language" aria-label="Switch to English">
@@ -117,14 +118,32 @@
         <section class="year-group" aria-labelledby="year-2026">
         <h2 class="year-heading" id="year-2026">2026</h2>
         <div class="projects">
-        <article id="certificaciones" data-category="data" class="project campus public-work">
+        <article id="certificaciones" data-category="data" class="project public-work">
           <a class="preview" href="https://certificaciones.rcm.upr.edu/" aria-labelledby="certificaciones-title"><img src="../images/projects/certificaciones.png" alt=""></a>
           <div class="project-info">
             <p class="role-line"><span>UPR Ciencias Médicas · Ingeniero de software</span></p>
             <h3 id="certificaciones-title"><span>Buscador de certificaciones del RCM</span></h3>
             <p><span>Cualquier persona puede buscar entre más de 4,000 certificaciones del Senado Académico y la Junta Administrativa en español o inglés, aun sin conocer el título o el número del documento.</span></p>
             <p><span>Por ahora, uso solo el módulo de texto de </span><a href="https://huggingface.co/google/embeddinggemma-2">EmbeddingGemma 2</a><span> de Google para encontrar certificaciones relacionadas con la consulta, aunque usen palabras distintas.</span></p>
-            <div class="actions"><a href="https://certificaciones.rcm.upr.edu/"><span>Buscar certificaciones</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="certificaciones.html"><span>Leer el estudio de caso</span></a></div>
+            <div class="actions">
+              <a href="https://certificaciones.rcm.upr.edu/"><span>Buscar certificaciones</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="certificaciones.html"><span>Leer el estudio de caso</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article id="facturando" data-category="apps" class="project wide">
+          <a class="preview" href="facturando.html" aria-labelledby="facturando-title">
+            <img src="../images/projects/facturando-card.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+
+            <h3 id="facturando-title">Facturando</h3>
+            <p><span>Anota tus tareas y horas en un calendario y obtén la factura lista. La hice para mis compañeros de trabajo y para mí, cansado de pelear con Microsoft Word.</span></p>
+            <div class="stack">Django &nbsp;·&nbsp; Typst &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; Neon</div>
+            <p><span>Django maneja las cuentas y llena una plantilla de Typst que se convierte en el PDF. La base de datos de Postgres está en Neon, así que los datos no dependen de la computadora que corre la aplicación.</span></p>
+            <div class="actions">
+              <a href="facturando.html"><span>Leer la historia</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            </div>
           </div>
         </article>
         <article id="azul" data-category="apps" class="project wide">
@@ -138,7 +157,6 @@
             <div class="stack">macOS &nbsp;·&nbsp; Electron &nbsp;·&nbsp; TypeScript</div>
             <p><span>Ordena los modelos por gasto, tokens o sesiones y explora cada proyecto y sesión. Contribuciones muestra tus commits de GitHub junto al gasto diario en IA, y la barra de menús mantiene tu cuota disponible a la vista mientras programas.</span></p>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/ai-codeing-stats"><span>Código fuente</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
@@ -228,14 +246,16 @@
         <section class="year-group" aria-labelledby="year-2025">
         <h2 class="year-heading" id="year-2025">2025</h2>
         <div class="projects">
-        <article id="cultura" data-category="data" class="project campus">
-
-          <div class="project-info">
+        <article id="cultura" data-category="data" class="project compact">
+          <div>
             <p class="role-line"><span>UPR Ciencias Médicas · Ingeniero de software</span> · <time datetime="2025"><span>2025–presente</span></time></p>
             <h3 id="cultura-title">Cultura de Datos</h3>
+            <div class="stack">Django &nbsp;·&nbsp; REST &nbsp;·&nbsp; Docker</div>
+          </div>
+          <div>
             <p><span>Desarrollo un sistema para que el personal del recinto recopile datos de acreditación y prepare informes en un solo lugar.</span></p>
             <p><span>Diseño la base de datos, desarrollo la API REST con Django y creo los formularios que usa el personal. También gestiono los despliegues en Linux con Docker Compose.</span></p>
-            <div class="stack">Django &nbsp;·&nbsp; REST &nbsp;·&nbsp; Docker</div>
+
           </div>
         </article>
         <article id="flood" data-category="data" class="project">
@@ -265,7 +285,6 @@
             <div class="stack">Python &nbsp;·&nbsp; Raspberry Pi Zero 2 W &nbsp;·&nbsp; OpenWeatherMap</div>
             <details><summary><span>Cómo funciona</span></summary><p><span>Programé los LED para que se pongan anaranjados a las 7 a. m., blancos a las 8 a. m. y anaranjados otra vez a las 5 p. m. A las 9 p. m. cambian a rojo. De 11 p. m. a 5 a. m. bajan a un rojo tenue porque quería mantener el cuarto oscuro y evitar que la luz interrumpiera mi ciclo de sueño. La temperatura se actualiza cada diez minutos.</span></p></details>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/clock-led-matrix"><span>Código fuente</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
@@ -302,7 +321,6 @@
             <div class="stack">C# &nbsp;·&nbsp; .NET 7 &nbsp;·&nbsp; REST</div>
             <details><summary><span>Cómo funciona</span></summary><p><span>Controladores independientes gestionan los datos universitarios, los menús y las cuentas de usuario para el cliente de UniFood.</span></p></details>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/UniFood_API"><span>Código fuente</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
@@ -312,14 +330,16 @@
         <section class="year-group" aria-labelledby="year-2023">
         <h2 class="year-heading" id="year-2023">2023</h2>
         <div class="projects">
-        <article id="decep" data-category="web" class="project campus">
-
-          <div class="project-info">
+        <article id="decep" data-category="web" class="project compact">
+          <div>
             <p class="role-line"><span>UPR Río Piedras · Ingeniero de software</span> · <time datetime="2023">2023–2024</time></p>
             <h3 id="decep-title"><span>Matrícula de cursos de la DECEP</span></h3>
+            <div class="stack">Django &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; Stripe</div>
+          </div>
+          <div>
             <p><span>Simplifiqué la matrícula en los cursos de educación continua e integré los pagos con Stripe en la plataforma de la universidad.</span></p>
             <p><span>Rediseñé la interfaz de matrícula y conecté el paso de pago a la aplicación existente, desarrollada con Django y PostgreSQL.</span></p>
-            <div class="stack">Django &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; Stripe</div>
+
           </div>
         </article>
         </div>
@@ -327,34 +347,30 @@
         <section class="year-group" aria-labelledby="year-2022">
         <h2 class="year-heading" id="year-2022">2022</h2>
         <div class="projects">
-        <article id="packet" data-category="systems" class="project">
-          <a class="preview" href="https://github.com/l-velazquez/Packet_sniffer" aria-labelledby="packet-title">
-            <img src="../images/packet.svg" loading="lazy" alt="">
-          </a>
-          <div class="project-info">
+        <article id="packet" data-category="systems" class="project compact">
+          <div>
 
             <h3 id="packet-title"><span>Analizador de paquetes</span></h3>
-            <p><span>Una herramienta de Python que identifica protocolos en distintas capas de red.</span></p>
             <div class="stack">Python &nbsp;·&nbsp; Raw sockets</div>
+          </div>
+          <div>
+            <p><span>Una herramienta de Python que identifica protocolos en distintas capas de red.</span></p>
             <details><summary><span>Cómo funciona</span></summary><p><span>El clasificador distingue ARP, IP, TCP y UDP y reconoce protocolos de aplicación como HTTP y DNS.</span></p></details>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/Packet_sniffer"><span>Código fuente</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
         </article>
-        <article id="transport" data-category="systems" class="project">
-          <a class="preview" href="https://github.com/l-velazquez/Transport-layer-proyecto" aria-labelledby="transport-title">
-            <img src="../images/transport.svg" loading="lazy" alt="">
-          </a>
-          <div class="project-info">
+        <article id="transport" data-category="systems" class="project compact">
+          <div>
 
             <h3 id="transport-title"><span>Capa de transporte confiable</span></h3>
-            <p><span>Un protocolo que implementa la entrega unidireccional confiable sobre UDP.</span></p>
             <div class="stack">Python &nbsp;·&nbsp; UDP</div>
+          </div>
+          <div>
+            <p><span>Un protocolo que implementa la entrega unidireccional confiable sobre UDP.</span></p>
             <details><summary><span>Cómo funciona</span></summary><p><span>Los encabezados personalizados permiten rastrear la entrega y simular cómo TCP garantiza la fiabilidad en un canal no confiable.</span></p></details>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/Transport-layer-proyecto"><span>Código fuente</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>

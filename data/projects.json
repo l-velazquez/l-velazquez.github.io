@@ -5,6 +5,8 @@
     "detailLink": { "text": "EmbeddingGemma 2", "url": "https://huggingface.co/google/embeddinggemma-2" },
     "category": "data",
     "year": 2026,
+    "featured": "wide",
+    "homeOrder": 1,
     "title": { "en": "RCM certification search", "es": "Buscador de certificaciones del RCM" },
     "role": {
       "en": "UPR Medical Sciences · Software Engineer",
@@ -12,7 +14,7 @@
     },
     "image": "images/projects/certificaciones.png",
     "live": "https://certificaciones.rcm.upr.edu/",
-    "stack": ["Google EmbeddingGemma 2 (text)"],
+    "stack": ["PostgreSQL", "pgvector", "EmbeddingGemma 2"],
     "description": {
       "en": "Anyone can search more than 4,000 certifications from the Academic Senate and Administrative Board in English or Spanish, even without knowing a document’s title or number.",
       "es": "Cualquier persona puede buscar entre más de 4,000 certificaciones del Senado Académico y la Junta Administrativa en español o inglés, aun sin conocer el título o el número del documento."
@@ -23,10 +25,30 @@
     }
   },
   {
+    "id": "facturando",
+    "caseStudy": "facturando.html",
+    "category": "apps",
+    "year": 2026,
+    "featured": "wide",
+    "homeOrder": 4,
+    "title": "Facturando",
+    "image": "images/projects/facturando-card.webp",
+    "stack": ["Django", "Typst", "PostgreSQL", "Neon"],
+    "description": {
+      "en": "Add your tasks and hours to a calendar and get a finished invoice. I built it for my coworkers and me after one too many fights with Microsoft Word.",
+      "es": "Anota tus tareas y horas en un calendario y obtén la factura lista. La hice para mis compañeros de trabajo y para mí, cansado de pelear con Microsoft Word."
+    },
+    "details": {
+      "en": "Django handles accounts and fills in a Typst template that becomes the PDF. The Postgres database runs on Neon, so the data doesn’t depend on the computer running the app.",
+      "es": "Django maneja las cuentas y llena una plantilla de Typst que se convierte en el PDF. La base de datos de Postgres está en Neon, así que los datos no dependen de la computadora que corre la aplicación."
+    }
+  },
+  {
     "id": "azul",
     "category": "apps",
     "year": 2026,
     "featured": "wide",
+    "homeOrder": 5,
     "title": "azul-code",
     "image": "images/projects/azul.webp",
     "repo": "ai-codeing-stats",
@@ -45,6 +67,7 @@
     "category": "apps",
     "year": 2026,
     "featured": "standard",
+    "homeOrder": 6,
     "title": "Pele Studio",
     "image": "images/projects/pele.webp",
     "repo": "pele-studio",
@@ -82,6 +105,7 @@
     "category": "apps",
     "year": 2026,
     "featured": "standard",
+    "homeOrder": 7,
     "title": "Subwasm",
     "image": "images/projects/subwasm.webp",
     "repo": "subwasm",
@@ -119,6 +143,7 @@
     "category": "web",
     "year": 2026,
     "featured": "wide",
+    "homeOrder": 8,
     "title": "Caribbean Health AI Congress",
     "image": "images/projects/chaic.webp",
     "repo": "CHAIC",
@@ -162,6 +187,7 @@
     "category": "data",
     "year": 2025,
     "featured": "standard",
+    "homeOrder": 3,
     "title": {
       "en": "Puerto Rico Flood Hazard Map",
       "es": "Mapa de inundaciones de Puerto Rico"
@@ -201,6 +227,7 @@
     "category": "data",
     "year": 2024,
     "featured": "standard",
+    "homeOrder": 2,
     "title": {
       "en": "SDOH Health Risk Dashboard",
       "es": "Riesgo de salud y determinantes sociales"
@@ -266,6 +293,7 @@
     "id": "packet",
     "category": "systems",
     "year": 2022,
+    "compact": true,
     "title": { "en": "Packet Sniffer", "es": "Analizador de paquetes" },
     "image": "images/packet.svg",
     "repo": "Packet_sniffer",
@@ -283,6 +311,7 @@
     "id": "transport",
     "category": "systems",
     "year": 2022,
+    "compact": true,
     "title": {
       "en": "Reliable Transport Layer",
       "es": "Capa de transporte confiable"

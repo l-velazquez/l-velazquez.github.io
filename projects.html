@@ -45,7 +45,8 @@
             ><span data-es="Proyectos">Projects</span></a
           ><a href="stories.html"><span data-es="Historias">Stories</span></a
           ><a href="resume.html"><span data-es="Currículum">Résumé</span></a
-          ><a href="#contact"><span data-es="Contacto">Contact</span></a>
+          ><a href="lets-work.html"><span data-es="Trabajemos">Let’s Work</span></a
+          ><a href="contact.html"><span data-es="Contacto">Contact</span></a>
         </nav>
         <div class="settings">
           <button id="language" aria-label="Cambiar a español">
@@ -116,14 +117,32 @@
         <section class="year-group" aria-labelledby="year-2026">
         <h2 class="year-heading" id="year-2026">2026</h2>
         <div class="projects">
-        <article id="certificaciones" data-category="data" class="project campus public-work">
+        <article id="certificaciones" data-category="data" class="project public-work">
           <a class="preview" href="https://certificaciones.rcm.upr.edu/" aria-labelledby="certificaciones-title"><img src="images/projects/certificaciones.png" alt=""></a>
           <div class="project-info">
             <p class="role-line"><span data-es="UPR Ciencias Médicas · Ingeniero de software">UPR Medical Sciences · Software Engineer</span></p>
             <h3 id="certificaciones-title"><span data-es="Buscador de certificaciones del RCM">RCM certification search</span></h3>
             <p><span data-es="Cualquier persona puede buscar entre más de 4,000 certificaciones del Senado Académico y la Junta Administrativa en español o inglés, aun sin conocer el título o el número del documento.">Anyone can search more than 4,000 certifications from the Academic Senate and Administrative Board in English or Spanish, even without knowing a document’s title or number.</span></p>
             <p><span data-es="Por ahora, uso solo el módulo de texto de ">I currently use only the text module of Google’s </span><a href="https://huggingface.co/google/embeddinggemma-2">EmbeddingGemma 2</a><span data-es=" de Google para encontrar certificaciones relacionadas con la consulta, aunque usen palabras distintas."> to match searches to certifications with similar meaning, even when the wording differs.</span></p>
-            <div class="actions"><a href="https://certificaciones.rcm.upr.edu/"><span data-es="Buscar certificaciones">Search certifications</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="certificaciones.html"><span data-es="Leer el estudio de caso">Read the case study</span></a></div>
+            <div class="actions">
+              <a href="https://certificaciones.rcm.upr.edu/"><span data-es="Buscar certificaciones">Search certifications</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="certificaciones.html"><span data-es="Leer el estudio de caso">Read the case study</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article id="facturando" data-category="apps" class="project wide">
+          <a class="preview" href="facturando.html" aria-labelledby="facturando-title">
+            <img src="images/projects/facturando-card.webp" loading="lazy" alt="">
+          </a>
+          <div class="project-info">
+
+            <h3 id="facturando-title">Facturando</h3>
+            <p><span data-es="Anota tus tareas y horas en un calendario y obtén la factura lista. La hice para mis compañeros de trabajo y para mí, cansado de pelear con Microsoft Word.">Add your tasks and hours to a calendar and get a finished invoice. I built it for my coworkers and me after one too many fights with Microsoft Word.</span></p>
+            <div class="stack">Django &nbsp;·&nbsp; Typst &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; Neon</div>
+            <p><span data-es="Django maneja las cuentas y llena una plantilla de Typst que se convierte en el PDF. La base de datos de Postgres está en Neon, así que los datos no dependen de la computadora que corre la aplicación.">Django handles accounts and fills in a Typst template that becomes the PDF. The Postgres database runs on Neon, so the data doesn’t depend on the computer running the app.</span></p>
+            <div class="actions">
+              <a href="facturando.html"><span data-es="Leer la historia">Read the story</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            </div>
           </div>
         </article>
         <article id="azul" data-category="apps" class="project wide">
@@ -137,7 +156,6 @@
             <div class="stack">macOS &nbsp;·&nbsp; Electron &nbsp;·&nbsp; TypeScript</div>
             <p><span data-es="Ordena los modelos por gasto, tokens o sesiones y explora cada proyecto y sesión. Contribuciones muestra tus commits de GitHub junto al gasto diario en IA, y la barra de menús mantiene tu cuota disponible a la vista mientras programas.">Rank models by spend, tokens, or sessions, and drill into projects and individual sessions. Contributions puts your GitHub commits beside each day’s AI spend, and the menu bar keeps your remaining allowance in sight while you code.</span></p>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/ai-codeing-stats"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
@@ -227,14 +245,16 @@
         <section class="year-group" aria-labelledby="year-2025">
         <h2 class="year-heading" id="year-2025">2025</h2>
         <div class="projects">
-        <article id="cultura" data-category="data" class="project campus">
-
-          <div class="project-info">
+        <article id="cultura" data-category="data" class="project compact">
+          <div>
             <p class="role-line"><span data-es="UPR Ciencias Médicas · Ingeniero de software">UPR Medical Sciences · Software Engineer</span> · <time datetime="2025"><span data-es="2025–presente">2025–present</span></time></p>
             <h3 id="cultura-title">Cultura de Datos</h3>
+            <div class="stack">Django &nbsp;·&nbsp; REST &nbsp;·&nbsp; Docker</div>
+          </div>
+          <div>
             <p><span data-es="Desarrollo un sistema para que el personal del recinto recopile datos de acreditación y prepare informes en un solo lugar.">I’m building a system where campus staff can collect accreditation data and use it to prepare reports in one place.</span></p>
             <p><span data-es="Diseño la base de datos, desarrollo la API REST con Django y creo los formularios que usa el personal. También gestiono los despliegues en Linux con Docker Compose.">I design the database, build the Django REST API and create the forms staff use to enter data. I also manage deployments on Linux with Docker Compose.</span></p>
-            <div class="stack">Django &nbsp;·&nbsp; REST &nbsp;·&nbsp; Docker</div>
+
           </div>
         </article>
         <article id="flood" data-category="data" class="project">
@@ -264,7 +284,6 @@
             <div class="stack">Python &nbsp;·&nbsp; Raspberry Pi Zero 2 W &nbsp;·&nbsp; OpenWeatherMap</div>
             <details><summary><span data-es="Cómo funciona">How it works</span></summary><p><span data-es="Programé los LED para que se pongan anaranjados a las 7 a. m., blancos a las 8 a. m. y anaranjados otra vez a las 5 p. m. A las 9 p. m. cambian a rojo. De 11 p. m. a 5 a. m. bajan a un rojo tenue porque quería mantener el cuarto oscuro y evitar que la luz interrumpiera mi ciclo de sueño. La temperatura se actualiza cada diez minutos.">I programmed the LEDs to turn orange at 7 AM, white at 8 AM and orange again at 5 PM. At 9 PM they turn red. From 11 PM to 5 AM they dim to a faint red because I wanted to keep the room dark and avoid disrupting my sleep cycle. The temperature updates every ten minutes.</span></p></details>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/clock-led-matrix"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
@@ -301,7 +320,6 @@
             <div class="stack">C# &nbsp;·&nbsp; .NET 7 &nbsp;·&nbsp; REST</div>
             <details><summary><span data-es="Cómo funciona">How it works</span></summary><p><span data-es="Controladores independientes gestionan los datos universitarios, los menús y las cuentas de usuario para el cliente de UniFood.">Separate controllers handle campus data, menus, and user accounts for the UniFood client.</span></p></details>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/UniFood_API"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
@@ -311,14 +329,16 @@
         <section class="year-group" aria-labelledby="year-2023">
         <h2 class="year-heading" id="year-2023">2023</h2>
         <div class="projects">
-        <article id="decep" data-category="web" class="project campus">
-
-          <div class="project-info">
+        <article id="decep" data-category="web" class="project compact">
+          <div>
             <p class="role-line"><span data-es="UPR Río Piedras · Ingeniero de software">UPR Río Piedras · Software Engineer</span> · <time datetime="2023">2023–2024</time></p>
             <h3 id="decep-title"><span data-es="Matrícula de cursos de la DECEP">DECEP course enrollment</span></h3>
+            <div class="stack">Django &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; Stripe</div>
+          </div>
+          <div>
             <p><span data-es="Simplifiqué la matrícula en los cursos de educación continua e integré los pagos con Stripe en la plataforma de la universidad.">I simplified how students enroll in continuing education courses and added Stripe payments to the university’s registration platform.</span></p>
             <p><span data-es="Rediseñé la interfaz de matrícula y conecté el paso de pago a la aplicación existente, desarrollada con Django y PostgreSQL.">I revised the enrollment interface and connected the payment step to the existing application built with Django and PostgreSQL.</span></p>
-            <div class="stack">Django &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; Stripe</div>
+
           </div>
         </article>
         </div>
@@ -326,34 +346,30 @@
         <section class="year-group" aria-labelledby="year-2022">
         <h2 class="year-heading" id="year-2022">2022</h2>
         <div class="projects">
-        <article id="packet" data-category="systems" class="project">
-          <a class="preview" href="https://github.com/l-velazquez/Packet_sniffer" aria-labelledby="packet-title">
-            <img src="images/packet.svg" loading="lazy" alt="">
-          </a>
-          <div class="project-info">
+        <article id="packet" data-category="systems" class="project compact">
+          <div>
 
             <h3 id="packet-title"><span data-es="Analizador de paquetes">Packet Sniffer</span></h3>
-            <p><span data-es="Una herramienta de Python que identifica protocolos en distintas capas de red.">A Python utility that identifies protocols across network layers.</span></p>
             <div class="stack">Python &nbsp;·&nbsp; Raw sockets</div>
+          </div>
+          <div>
+            <p><span data-es="Una herramienta de Python que identifica protocolos en distintas capas de red.">A Python utility that identifies protocols across network layers.</span></p>
             <details><summary><span data-es="Cómo funciona">How it works</span></summary><p><span data-es="El clasificador distingue ARP, IP, TCP y UDP y reconoce protocolos de aplicación como HTTP y DNS.">The classifier distinguishes ARP, IP, TCP, and UDP and recognizes application protocols such as HTTP and DNS.</span></p></details>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/Packet_sniffer"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
         </article>
-        <article id="transport" data-category="systems" class="project">
-          <a class="preview" href="https://github.com/l-velazquez/Transport-layer-proyecto" aria-labelledby="transport-title">
-            <img src="images/transport.svg" loading="lazy" alt="">
-          </a>
-          <div class="project-info">
+        <article id="transport" data-category="systems" class="project compact">
+          <div>
 
             <h3 id="transport-title"><span data-es="Capa de transporte confiable">Reliable Transport Layer</span></h3>
-            <p><span data-es="Un protocolo que implementa la entrega unidireccional confiable sobre UDP.">A one-way protocol that implements reliable data delivery over UDP.</span></p>
             <div class="stack">Python &nbsp;·&nbsp; UDP</div>
+          </div>
+          <div>
+            <p><span data-es="Un protocolo que implementa la entrega unidireccional confiable sobre UDP.">A one-way protocol that implements reliable data delivery over UDP.</span></p>
             <details><summary><span data-es="Cómo funciona">How it works</span></summary><p><span data-es="Los encabezados personalizados permiten rastrear la entrega y simular cómo TCP garantiza la fiabilidad en un canal no confiable.">Custom headers track delivery, modeling how TCP provides reliability over an unreliable channel.</span></p></details>
             <div class="actions">
-
               <a href="https://github.com/l-velazquez/Transport-layer-proyecto"><span data-es="Código fuente">Source code</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>

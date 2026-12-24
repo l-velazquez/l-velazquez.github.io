@@ -1,0 +1,137 @@
+.hire {
+  background: var(--button);
+}
+.hire > .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  padding: 48px 0;
+}
+.hire :is(h2, p) {
+  color: #fff;
+}
+.hire p {
+  margin-top: 8px;
+  font-size: 20px;
+}
+.hire .secondary {
+  background: #fff;
+  border-color: #fff;
+  color: #10243a;
+}
+.hire .secondary:hover {
+  background: #edf5ff;
+}
+.hire :focus-visible {
+  outline-color: #fff;
+}
+
+.about {
+  border-top: 1px solid var(--edge);
+  padding: 56px 0 64px;
+}
+.about > .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 40px 6%;
+}
+.about-photo {
+  grid-area: 1 / 1 / span 2;
+  margin: 0;
+}
+.about .about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.about-photo figcaption {
+  margin: 12px 0 8px;
+  color: var(--body);
+  font-size: 16px;
+}
+.about-me,
+.about-story {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.about img {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+.about .about-me img {
+  border-radius: 50%;
+  background: var(--sea);
+}
+.about :is(h2, h3) {
+  font-size: 25px;
+  letter-spacing: -0.03em;
+}
+.about p {
+  margin: 10px 0 12px;
+}
+
+.fine .clock {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.clock canvas {
+  width: 105px;
+  height: 36px;
+  border-radius: 6px;
+  background: #061625;
+}
+footer .fine {
+  flex-wrap: wrap;
+  gap: 18px;
+}
+footer .fine .clock {
+  margin-left: auto;
+}
+@media (max-width: 1000px) {
+  .about > .wrap {
+    grid-template-columns: 1fr;
+  }
+  .about-photo {
+    grid-area: auto;
+  }
+}
+@media (max-width: 800px) {
+  .about {
+    padding: 40px 0 46px;
+  }
+}
+@media (max-width: 700px) {
+  footer .fine .clock {
+    margin-left: 0;
+  }
+}
+/* On phones the photo sits beside the heading and the text gets the full width. */
+@media (max-width: 440px) {
+  .about-me,
+  .about-story {
+    grid-template-columns: 64px 1fr;
+    gap: 12px 16px;
+    align-items: center;
+  }
+  .about .wrap > div > div {
+    display: contents;
+  }
+  .about :is(p, a) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .about img {
+    width: 64px;
+    height: 64px;
+  }
+}
+.fine .clock[hidden] {
+  display: none;
+}

@@ -1,0 +1,40 @@
+.facturando {
+  --teal: #a83222;
+}
+[data-theme="dark"] .facturando {
+  --teal: #ffab9b;
+}
+.facturando .prose h2:first-child {
+  margin-top: 0;
+}
+.facturando .prose :is(.shot, .code) {
+  margin: 2em 0;
+}
+.facturando .shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.facturando .page img {
+  max-width: 480px;
+}
+.facturando figcaption {
+  margin: 12px 0 0;
+  color: var(--body);
+  font: 16px/1.5 Source, sans-serif;
+  letter-spacing: normal;
+}
+.facturando pre {
+  margin: 0;
+  padding: clamp(18px, 3vw, 28px);
+  overflow-x: auto;
+  background: var(--sea);
+  border-radius: 12px;
+  color: var(--ink);
+  font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.facturando .prose > .primary {
+  margin-top: 32px;
+}

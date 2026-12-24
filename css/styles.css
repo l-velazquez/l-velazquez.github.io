@@ -64,7 +64,7 @@ h4,
 .brand {
   font-family: Manrope, sans-serif;
   line-height: 1.15;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   font-weight: 800;
 }
 h1 {
@@ -144,6 +144,7 @@ footer .wrap {
 .brand {
   font-size: 21px;
   gap: 12px;
+  white-space: nowrap;
 }
 nav a[aria-current],
 nav a:hover,
@@ -215,7 +216,6 @@ html:not([data-theme]) .settings,
 }
 
 .copy h1 {
-  letter-spacing: -0.055em;
   line-height: 1.11;
 }
 .role {
@@ -256,6 +256,7 @@ html:not([data-theme]) .settings,
   background: var(--paper);
 }
 .primary:hover {
+  color: white;
   background: color-mix(in srgb, var(--button) 80%, black);
 }
 .secondary:hover {
@@ -329,7 +330,7 @@ nav a:hover {
   font-weight: 600;
 }
 .pin {
-  left: 62%;
+  left: 66%;
   bottom: 82%;
   transform: translateX(-50%);
   font-size: 16px;
@@ -389,10 +390,14 @@ footer h2 {
   font-size: 15px;
   color: var(--body);
 }
-@media (max-width: 1000px) {
-  .wrap {
-    width: 91%;
+/* Keep Mona clear of the intro text and Culebra on screen. */
+@media (min-width: 701px) and (max-width: 1150px) {
+  .atlas {
+    left: 52.5%;
+    width: 52%;
   }
+}
+@media (max-width: 1100px) {
   .bar {
     font-size: 16px;
   }
@@ -400,14 +405,24 @@ footer h2 {
     gap: 12px;
   }
   nav {
-    margin-right: 2vw;
-    gap: 14px;
+    margin-right: 0;
+    gap: clamp(9px, 1.4vw, 15px);
+  }
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: 91%;
   }
   .bio {
     max-width: 90%;
   }
   .projects {
     gap: 24px;
+  }
+}
+@media (max-width: 900px) {
+  .bar {
+    font-size: 15px;
   }
 }
 @media (max-width: 800px) {
@@ -507,8 +522,12 @@ footer h2 {
   }
 }
 @media (max-width: 520px) {
+  /* The brand already links home, which leaves room for one row. */
+  nav a:first-child {
+    display: none;
+  }
   nav {
-    font-size: clamp(13px, 3.8vw, 16px);
+    font-size: clamp(13px, 3.6vw, 16px);
   }
   .wrap {
     width: 89%;
@@ -565,6 +584,16 @@ footer h2 {
 
   .social {
     gap: 12px;
+  }
+}
+/* Give links a 44px tap area. The margins keep the spacing unchanged. */
+@media (max-width: 800px), (pointer: coarse) {
+  .social {
+    row-gap: 20px;
+  }
+  .social a {
+    min-height: 44px;
+    margin-block: -10px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

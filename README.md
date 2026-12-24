@@ -34,6 +34,10 @@ GitHub Pages serves the root of `main` at [l-velazquez.com](https://l-velazquez.
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local site](http://127.0.0.1:8000/). The site uses static HTML, CSS and JavaScript. See the [project catalog instructions](data/README.md) when updating projects.
 
+`contact.html` is a digital business card. Its QR code (`images/contact-qr.svg`) opens `https://l-velazquez.com/contact`, so keep that address working. Update `contact.vcf` whenever the contact details change.
+
+`lets-work.html` turns a short form into an email with `lets-work.js`. The visitor sends it from their own email app, so the site needs no server or form service.
+
 To inspect an older design without changing your working directory, extract the desired tag into a fresh folder.
 
 ```sh

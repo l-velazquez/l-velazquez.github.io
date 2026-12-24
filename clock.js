@@ -1,19 +1,4 @@
 (() => {
-  const section = document.querySelector("#island-projects");
-  const buttons = section.querySelectorAll("[data-area]");
-  function choose(area) {
-    for (const button of buttons) {
-      button.setAttribute("aria-pressed", String(button.dataset.area === area));
-    }
-    section.querySelector("#city-links").hidden = area !== "city";
-    section.querySelector("#island-links").hidden = area !== "island";
-  }
-  for (const button of buttons) {
-    button.addEventListener("click", () => choose(button.dataset.area));
-  }
-  choose("city");
-  section.classList.add("interactive");
-
   const canvas = document.querySelector(".clock canvas");
   const ctx = canvas.getContext("2d");
   if (!ctx) return;

@@ -22,6 +22,37 @@
     0 0 0 1px #16284012;
   border-radius: 5px;
 }
+/* Standard cards fill the frame and zoom to the part worth reading. */
+.project:not(.wide, .public-work) .preview {
+  position: relative;
+}
+.project:not(.wide, .public-work) .preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--edge);
+  border-radius: inherit;
+}
+.project:not(.wide, .public-work) .preview img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--focus, center);
+}
+#certificaciones {
+  --backdrop: linear-gradient(115deg, #eaf6f2, #b9ddd3);
+}
+#facturando {
+  --backdrop: linear-gradient(115deg, #fdf1ec, #f3c6bb);
+}
+#facturando img {
+  box-shadow: none;
+  width: 94%;
+}
 #azul {
   --backdrop: linear-gradient(115deg, #eaf3ff, #aecdf8);
 }
@@ -31,9 +62,13 @@
 }
 #pele {
   --backdrop: #e3e4fa;
+  --zoom: 1.55;
+  --focus: 100% 10%;
 }
 #subwasm {
   --backdrop: #e9e5fb;
+  --zoom: 1.85;
+  --focus: 93% 8.7%;
 }
 #health {
   --backdrop: #e4eefa;
@@ -46,9 +81,13 @@
 }
 #rcm {
   --backdrop: #dee9fc;
+  --zoom: 1.6;
+  --focus: 16% 27%;
 }
 #apple {
   --backdrop: #e5e8ef;
+  --zoom: 1.45;
+  --focus: 50% 26%;
 }
 .preview:has(img[src$=".svg"]) {
   background: #112e44;
@@ -65,19 +104,22 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
-.project-year + :is(h2, h3) {
-  margin-top: 4px;
-}
 .project-info h2,
 .project-info h3 {
   margin: 23px 0 10px;
   font-size: clamp(23px, 2vw, 28px);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
+}
+.project-info .project-year + :is(h2, h3) {
+  margin-top: 4px;
 }
 .stack {
   margin: 16px 0 0;
   color: var(--body);
   font-size: 16px;
+}
+.stack + p {
+  margin-top: 16px;
 }
 details {
   margin-top: 14px;
@@ -127,7 +169,7 @@ details p {
 .wide .project-info :is(h2, h3) {
   font-size: clamp(30px, 3.25vw, 46px);
   margin: 0 0 18px;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
 .wide .actions {
@@ -207,6 +249,9 @@ details p {
   .wide .project-info {
     padding: 0 7% 32px;
   }
+  .wide .role-line {
+    margin-top: 22px;
+  }
   .wide .actions {
     margin-top: 18px;
   }
@@ -220,7 +265,7 @@ details p {
 }
 @media (max-width: 440px) {
   .actions {
-    gap: 12px 17px;
+    column-gap: 17px;
     font-size: 16px;
   }
   .actions a {
@@ -235,7 +280,7 @@ details p {
     transition: transform 0.35s;
   }
   .preview:hover img {
-    transform: scale(1.025);
+    transform: scale(calc(var(--zoom, 1) * 1.025));
   }
 }
 :root:not([data-theme="dark"]) #chaic.wide {
@@ -248,23 +293,65 @@ details p {
 .project[hidden] {
   display: none;
 }
-.campus {
-  border-top: 3px solid var(--accent);
-  padding-top: 20px;
-}
-.campus .role-line {
+.role-line {
   color: var(--accent);
   font-size: 16px;
   font-weight: 650;
 }
-.campus :is(h2, h3) {
+.project-info .role-line + :is(h2, h3) {
   margin-top: 10px;
+}
+.compact {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 36px;
+  padding: 26px 0;
+  border-block: 1px solid var(--edge);
+}
+.compact:not([hidden]) + .compact {
+  margin-top: -57px;
+}
+/* The year heading already draws a line above the first row. */
+.year-group .compact:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.compact :is(h2, h3) {
+  font-size: 23px;
+}
+.compact .role-line + :is(h2, h3) {
+  margin-top: 6px;
+}
+.compact .project-year {
+  margin-top: 0;
+}
+.compact .stack {
+  margin-top: 8px;
+}
+.compact p + p {
+  margin-top: 10px;
+}
+.compact .actions {
+  margin-top: 14px;
 }
 .project-info p + p {
   margin-top: 12px;
 }
 [data-theme="dark"] .project .preview {
   background: #172f49;
+}
+[data-theme="dark"] #certificaciones.wide {
+  --backdrop: linear-gradient(115deg, #10332f, #1d5a50);
+  --ink: #eff7ff;
+  --body: #c5dcd8;
+  --accent: #8fe0cf;
+}
+[data-theme="dark"] #facturando {
+  --backdrop: linear-gradient(115deg, #34232b, #583635);
+  --ink: #fff4f0;
+  --body: #e9d1ca;
+  --accent: #ffbdaa;
 }
 [data-theme="dark"] #azul {
   --backdrop: linear-gradient(115deg, #122d4a, #244b71);
@@ -284,10 +371,24 @@ details p {
 .role-line {
   text-wrap: balance;
 }
-@media (min-width: 801px) {
-  .work:has(.campus[hidden]) .campus:not([hidden], .public-work) {
-    grid-column: 1 / -1;
-    max-width: 74ch;
+@media (max-width: 800px) {
+  .compact {
+    grid-template-columns: 1fr;
+    padding: 22px 0;
+  }
+  .compact:not([hidden]) + .compact {
+    margin-top: -43px;
+  }
+}
+
+/* Give links a 44px tap area. The margins keep the spacing unchanged. */
+@media (max-width: 800px), (pointer: coarse) {
+  .actions {
+    row-gap: 20px;
+  }
+  .actions a {
+    min-height: 44px;
+    margin-block: -10px;
   }
 }
 
