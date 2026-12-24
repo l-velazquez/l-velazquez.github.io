@@ -72,13 +72,9 @@
 }
 #health {
   --backdrop: #e4eefa;
-  --zoom: 1.47;
-  --focus: 80% 50%;
 }
 #flood {
   --backdrop: #d9eeed;
-  --zoom: 1.36;
-  --focus: 100% 86%;
 }
 #chaic {
   --backdrop: #134564;
@@ -269,7 +265,7 @@ details p {
 }
 @media (max-width: 440px) {
   .actions {
-    gap: 12px 17px;
+    column-gap: 17px;
     font-size: 16px;
   }
   .actions a {
@@ -351,6 +347,12 @@ details p {
   --body: #c5dcd8;
   --accent: #8fe0cf;
 }
+[data-theme="dark"] #facturando {
+  --backdrop: linear-gradient(115deg, #34232b, #583635);
+  --ink: #fff4f0;
+  --body: #e9d1ca;
+  --accent: #ffbdaa;
+}
 [data-theme="dark"] #azul {
   --backdrop: linear-gradient(115deg, #122d4a, #244b71);
   --ink: #eff7ff;
@@ -376,6 +378,17 @@ details p {
   }
   .compact:not([hidden]) + .compact {
     margin-top: -43px;
+  }
+}
+
+/* Give links a 44px tap area. The margins keep the spacing unchanged. */
+@media (max-width: 800px), (pointer: coarse) {
+  .actions {
+    row-gap: 20px;
+  }
+  .actions a {
+    min-height: 44px;
+    margin-block: -10px;
   }
 }
 
