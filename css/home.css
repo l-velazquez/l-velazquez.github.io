@@ -34,8 +34,23 @@
 }
 .about > .wrap {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
   gap: 40px 6%;
+}
+.about-photo {
+  grid-area: 1 / 1 / span 2;
+  margin: 0;
+}
+.about .about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.about-photo figcaption {
+  margin: 12px 0 8px;
+  color: var(--body);
+  font-size: 16px;
 }
 .about-me,
 .about-story {
@@ -83,6 +98,9 @@ footer .fine .clock {
   .about > .wrap {
     grid-template-columns: 1fr;
   }
+  .about-photo {
+    grid-area: auto;
+  }
 }
 @media (max-width: 800px) {
   .about {
@@ -94,15 +112,24 @@ footer .fine .clock {
     margin-left: 0;
   }
 }
+/* On phones the photo sits beside the heading and the text gets the full width. */
 @media (max-width: 440px) {
   .about-me,
   .about-story {
-    grid-template-columns: 84px 1fr;
-    gap: 18px;
+    grid-template-columns: 64px 1fr;
+    gap: 12px 16px;
+    align-items: center;
+  }
+  .about .wrap > div > div {
+    display: contents;
+  }
+  .about :is(p, a) {
+    grid-column: 1 / -1;
+    margin: 0;
   }
   .about img {
-    width: 84px;
-    height: 84px;
+    width: 64px;
+    height: 64px;
   }
 }
 .fine .clock[hidden] {

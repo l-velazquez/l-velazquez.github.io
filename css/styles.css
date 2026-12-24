@@ -586,6 +586,16 @@ footer h2 {
     gap: 12px;
   }
 }
+/* Give links a 44px tap area. The margins keep the spacing unchanged. */
+@media (max-width: 800px), (pointer: coarse) {
+  .social {
+    row-gap: 20px;
+  }
+  .social a {
+    min-height: 44px;
+    margin-block: -10px;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

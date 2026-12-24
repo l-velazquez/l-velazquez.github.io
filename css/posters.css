@@ -1,0 +1,64 @@
+.posters {
+  padding: clamp(36px, 5vw, 72px) 0 80px;
+}
+.posters-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 32px 6%;
+  border: 0;
+}
+.posters h1 {
+  margin: 20px 0 12px;
+  font-size: clamp(34px, 4vw, 52px);
+  text-wrap: balance;
+}
+.posters time {
+  color: var(--body);
+}
+.posters .lead {
+  margin-top: 20px;
+  font-size: clamp(19px, 1.55vw, 22px);
+}
+.posters .prose {
+  max-width: 68ch;
+  margin: clamp(40px, 6vw, 76px) auto 0;
+  font-size: 19px;
+}
+.posters .prose h2 {
+  margin-top: 1.8em;
+  font-size: clamp(25px, 2.2vw, 30px);
+  text-wrap: balance;
+}
+.posters .prose h2:first-child {
+  margin-top: 0;
+}
+.posters .prose p {
+  margin-top: 1em;
+  text-wrap: pretty;
+}
+.posters figure {
+  margin: 0;
+}
+.posters .prose figure {
+  margin: 2em 0;
+}
+.posters figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+.posters figcaption {
+  margin-top: 12px;
+  color: var(--body);
+  font-size: 16px;
+}
+@media (max-width: 800px) {
+  .posters-intro {
+    grid-template-columns: 1fr;
+  }
+  .posters .prose {
+    font-size: 18px;
+  }
+}
