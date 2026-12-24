@@ -10,6 +10,7 @@ const pages = {
   projects: ["Proyectos — Luis Velázquez-Sosa", "Proyectos de Luis Velázquez-Sosa en la UPR, aplicaciones de escritorio, mapas interactivos, redes y hardware."],
   resume: ["Currículum — Luis Velázquez-Sosa", "Experiencia en ingeniería de software, ciencia de datos e informática biomédica en la Universidad de Puerto Rico."],
   stories: ["Historias — Luis Velázquez", "Historias sobre cómo aprendí a programar y las computadoras y los proyectos que me enseñaron."],
+  "normal-lab-result": ["¿Qué es un resultado normal en Puerto Rico? — Luis Velázquez", "Tres afiches de investigación, de San Juan a Dallas, para saber qué es un resultado de laboratorio normal en Puerto Rico."],
   "raspberry-pi": ["Mi historia con la Raspberry Pi — Luis Velázquez", "Cómo aprendí Linux con una Raspberry Pi 3B de 1 GB de RAM y llegué a usar una Pi 5 para trabajar y administrar servidores."],
 };
 
@@ -39,6 +40,7 @@ for (const [name, [title, description]] of Object.entries(pages)) {
     .replace(/((?:name="description"|property="og:description")\s+content=")[^"]+"/g, `$1${description}"`)
     .replace(/(<\w+[^<>]*?)\s+data-es="([^"]*)"([^<>]*>)[^<]*/g,
       (_, start, text, end) => start + end + text)
+    .replace(/alt="[^"]*" data-es-alt=("[^"]*")/g, "alt=$1")
     .replace(/(src|poster|href)="(?![a-z]+:|#|\/|[\w-]+\.html)/g, '$1="../')
     .replace("Luis-Velazquez-Sosa.pdf", "Luis-Velazquez-Sosa-ES.pdf")
     .replaceAll("images/share.jpg", "images/share-es.jpg")
