@@ -367,16 +367,13 @@
 /* 3D map of the vectors. The panel stays dark in both themes, like .example. */
 .study .space {
   --teal: #9ce5d6;
-  --family-a: #d9822b;
-  --family-b: #9a8cf0;
-  --family-c: #28ad95;
-  max-width: 80ch;
-  margin: 2em auto;
+  margin: 2em 0;
   --inset: clamp(18px, 3vw, 32px);
   padding: var(--inset);
   border-radius: 16px;
   background: #0c2f3a;
   color: #fff;
+  color-scheme: dark;
   font-size: 17px;
 }
 .space [hidden] {
@@ -387,7 +384,7 @@
   display: flex;
   visibility: hidden;
 }
-.space :is(p, summary, th, td) {
+.space p {
   color: #e2f1f1;
 }
 .space-queries {
@@ -421,13 +418,13 @@
   color: #0c2f3a;
 }
 .space-queries label:has(:focus-visible),
-.space :is(button, a, summary):focus-visible {
+.space :is(button, a):focus-visible {
   outline: 3px solid #f0a35e;
   outline-offset: 3px;
 }
 .space-stage {
   position: relative;
-  height: clamp(340px, 62vh, 520px);
+  height: clamp(340px, 66vh, 600px);
   margin: 14px calc(var(--inset) * -1);
   overflow: hidden;
 }
@@ -471,7 +468,6 @@
   text-align: center;
 }
 .space-tools,
-.space-legend,
 .space-view {
   display: flex;
   flex-wrap: wrap;
@@ -502,24 +498,120 @@
   border-color: #fff;
   background: #1b4a57;
 }
-.space-legend button::before,
-.space tbody th::before {
+/* Each family keeps one hue. Its topics differ in lightness and a little in hue. */
+.space [data-topic="0"] { --topic: #e08a2e; }
+.space [data-topic="1"] { --topic: #ffd08a; }
+.space [data-topic="2"] { --topic: #f2643d; }
+.space [data-topic="3"] { --topic: #f5c02c; }
+.space [data-topic="4"] { --topic: #c98a63; }
+.space [data-topic="5"] { --topic: #9d8cf5; }
+.space [data-topic="6"] { --topic: #e59bf0; }
+.space [data-topic="7"] { --topic: #2fc29a; }
+.space [data-topic="8"] { --topic: #c6f08c; }
+.space [data-topic="9"] { --topic: #6fd65f; }
+.space [data-topic="10"] { --topic: #b5b544; }
+.space [data-topic="11"] { --topic: #56b8f5; }
+.space [data-topic="12"] { --topic: #4a86f0; }
+.space [data-topic="13"] { --topic: #a9dcff; }
+.space [data-topic="14"] { --topic: #3fd3e6; }
+.space [data-topic="15"] { --topic: #8fa9c9; }
+.space-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px 28px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #2b5561;
+}
+.space-topics ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.space .space-topics button {
+  width: 100%;
+  justify-content: flex-start;
+  border-color: transparent;
+  text-align: left;
+}
+.space .space-topics button:disabled {
+  cursor: default;
+}
+.space .space-topics .space-family {
+  font-weight: 750;
+}
+.space .space-topics li button {
+  font-weight: 450;
+}
+.space-topics li button::before {
   content: "";
   flex-shrink: 0;
-  display: inline-block;
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: var(--family);
+  background: var(--topic);
 }
-.space [data-family="a"] {
-  --family: var(--family-a);
+.space-topics b {
+  margin-left: auto;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
 }
-.space [data-family="b"] {
-  --family: var(--family-b);
+.space .space-topics button:hover:enabled,
+.space .space-topics button[aria-pressed="true"] {
+  border-color: #54808a;
+  background: #1b4a57;
 }
-.space [data-family="c"] {
-  --family: var(--family-c);
+.space .space-topics button[aria-pressed="true"] {
+  border-color: #fff;
+}
+.space-years {
+  flex: 1 1 320px;
+}
+.space-bars {
+  display: flex;
+  align-items: flex-end;
+  height: 54px;
+  /* Line the bars up with the slider, whose first stop means every year. */
+  margin-left: calc(100% / 31);
+}
+.space-bars > i {
+  flex: 1;
+  margin: 0 1px;
+  border-radius: 2px 2px 0 0;
+  background: #4f9c97;
+  transition: height .25s ease-out;
+}
+.space-bars > .on {
+  background: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .space-bars > i {
+    transition: none;
+  }
+}
+.space-years input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.space-years input:focus-visible {
+  outline: 3px solid #f0a35e;
+}
+.space-year {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.space-year output {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.space-about {
+  margin-top: 16px;
 }
 .space-result {
   margin-top: 20px;
@@ -557,42 +649,20 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.space details {
-  margin-top: 18px;
-}
-.space summary {
-  font-weight: 600;
-  cursor: pointer;
-}
-.space table {
-  width: 100%;
-  margin-top: 10px;
-  border-collapse: collapse;
-}
-.space :is(th, td) {
-  padding: 6px 0;
-  border-bottom: 1px solid #2b5561;
-  text-align: left;
-  font-weight: 450;
-}
-.space thead th {
-  font-weight: 700;
-}
-.space tbody th::before {
-  margin-right: 10px;
-}
-.space :is(td, th + th) {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+/* The text keeps its measure while the map uses the whole column. */
+@media (min-width: 901px) {
+  .reading:has(.space) {
+    grid-template-columns: minmax(170px, 22%) minmax(0, 1fr);
+  }
+  .prose:has(.space) > :not(.space) {
+    max-width: 67ch;
+  }
 }
 @media (max-width: 600px) {
   .space-stage {
     height: 360px;
   }
   .space-queries label {
-    padding: 5px 9px;
-  }
-  .space-legend button {
     padding: 5px 9px;
   }
 }
