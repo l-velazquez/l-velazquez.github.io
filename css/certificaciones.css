@@ -32,9 +32,8 @@
   --paper: #103d48;
   background-color: #103d48;
   background-image: linear-gradient(#b9f1fa0a 1px, transparent 1px),
-    linear-gradient(90deg, #b9f1fa0a 1px, transparent 1px),
-    radial-gradient(ellipse at 70% 40%, #196463, transparent 75%);
-  background-size: 26px 26px, 26px 26px, cover;
+    linear-gradient(90deg, #b9f1fa0a 1px, transparent 1px);
+  background-size: 26px 26px;
   border-radius: 18px;
   padding: clamp(20px, 3vw, 44px);
 }
