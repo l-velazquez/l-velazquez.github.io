@@ -9,7 +9,14 @@
   const tip = stage.querySelector(".space-tip");
   const result = figure.querySelector(".space-result");
   const spinButton = figure.querySelector('[data-view="spin"]');
-  const legend = [...figure.querySelectorAll(".space-legend button")];
+  const topicButtons = [...figure.querySelectorAll("[data-topic]")];
+  const familyButtons = [...figure.querySelectorAll(".space-family")];
+  const everything = figure.querySelector('[name="space-query"][value="-1"]');
+  const about = figure.querySelector(".space-about");
+  const slider = figure.querySelector(".space-years input");
+  const bars = figure.querySelector(".space-bars");
+  const yearLabel = figure.querySelector(".space-year output");
+  const playButton = figure.querySelector('[data-view="play"]');
   const spanish = document.documentElement.lang === "es";
   const bodies = spanish
     ? ["Senado Académico", "Junta Administrativa"]
@@ -17,16 +24,18 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   // Word joiners keep a year range on one line.
   const range = (year) => year.replace("-", "\u2060–\u2060");
-  const topics = [...figure.querySelectorAll("tbody tr")].map((row) => ({
-    name: row.querySelector("th").textContent,
-    family: row.dataset.family,
+  const topics = topicButtons.map((button) => ({
+    name: button.querySelector("span").textContent,
+    family: button.closest("[data-family]").dataset.family,
   }));
-  const home = { yaw: 0.5, pitch: 0.3, zoom: 1, x: 0, y: 0, z: 0 };
+  const allYears = yearLabel.textContent;
+  const number = new Intl.NumberFormat("en-US");
+  const home = { yaw: 0.5, pitch: 0.3, zoom: 1.05, x: 0, y: 0, z: 0 };
   const view = { ...home };
   let goal = { ...home };
-  let data, count, points, screen, order, sprites;
+  let data, count, points, screen, order, sprites, topicOf, lit, slots;
   let width = 0, height = 0;
-  let query = null, near = null, family = null, hovered = -1;
+  let query = null, near = null, family = null, topic = -1, year = 0, playing = 0, hovered = -1;
   let spinning = !still.matches, visible = false, frame = 0, last = 0;
 
   function sprite(color) {
@@ -55,16 +64,44 @@
   }
   function prepare() {
     count = data.topic.length;
+    // One base-16 digit for each point.
+    topicOf = Uint8Array.from(data.topic, (digit) => parseInt(digit, 16));
+    lit = new Uint8Array(count).fill(1);
     points = Float32Array.from(data.xyz, (v) => v / 1000);
     screen = new Float32Array(count * 3);
     order = Uint16Array.from({ length: count }, (_, i) => i);
     topics.forEach((topic, t) => {
-      const members = [...order].filter((i) => +data.topic[i] === t);
+      const members = [...order].filter((i) => topicOf[i] === t);
+      topic.members = members;
       topic.size = members.length;
       topic.at = [0, 1, 2].map((axis) => median(members.map((i) => points[i * 3 + axis])));
+      topicButtons[t].querySelector("b").textContent = number.format(members.length);
     });
-    const style = getComputedStyle(figure);
-    sprites = Object.fromEntries(["a", "b", "c"].map((key) => [key, sprite(style.getPropertyValue("--family-" + key))]));
+    sprites = topicButtons.map((button) => sprite(getComputedStyle(button).getPropertyValue("--topic")));
+    for (const button of [...topicButtons, ...familyButtons]) button.disabled = false;
+    // One bar for each academic year, with a gap where the archive has none.
+    const starts = data.years.map((name) => parseInt(name));
+    slots = Array.from({ length: starts.at(-1) - starts[0] + 1 }, (_, n) => starts.indexOf(starts[0] + n));
+    slider.max = slots.length;
+    bars.replaceChildren(...slots.map(() => document.createElement("i")));
+    countYears();
+  }
+  const inTopic = (i) => topic >= 0 ? topicOf[i] === topic : !family || topics[topicOf[i]].family === family;
+  // Recalculate which points stay bright after any filter changes.
+  function light() {
+    const wanted = year ? slots[year - 1] : -1;
+    for (let i = 0; i < count; i++)
+      lit[i] = near ? near.has(i) : inTopic(i) && (!year || data.year[i] === wanted);
+  }
+  function countYears() {
+    const totals = new Array(data.years.length).fill(0);
+    for (let i = 0; i < count; i++) if (inTopic(i)) totals[data.year[i]]++;
+    const most = Math.max(...totals);
+    [...bars.children].forEach((bar, n) => {
+      const index = slots[n];
+      bar.style.height = (index < 0 ? 0 : totals[index] / most * 100) + "%";
+      bar.classList.toggle("on", year === n + 1);
+    });
   }
   // The axes of this projection have no units. The cube only shows depth.
   function drawCube() {
@@ -106,13 +143,12 @@
     order.sort((a, b) => screen[a * 3 + 2] - screen[b * 3 + 2]);
     const base = width < 480 ? 1.7 : 2.3;
     for (const i of order) {
-      const key = topics[data.topic[i]].family;
       const depth = screen[i * 3 + 2];
-      const faded = near ? !near.has(i) : family && family !== key;
-      const r = base * depth * Math.sqrt(view.zoom) * (near && !faded ? 1.9 : 1);
-      context.globalAlpha = faded ? 0.13 : Math.min(1, Math.max(0.3, (depth - 0.65) * 1.5));
-      if (near && !faded) context.globalAlpha = 1;
-      context.drawImage(sprites[key], screen[i * 3] - r, screen[i * 3 + 1] - r, r * 2, r * 2);
+      const faded = !lit[i];
+      const r = base * depth * Math.sqrt(view.zoom) * (faded ? 1 : near ? 1.9 : year ? 1.5 : 1);
+      context.globalAlpha = faded ? 0.1 : Math.min(1, Math.max(0.3, (depth - 0.65) * 1.5));
+      if ((near || year) && !faded) context.globalAlpha = 1;
+      context.drawImage(sprites[topicOf[i]], screen[i * 3] - r, screen[i * 3 + 1] - r, r * 2, r * 2);
     }
     context.globalAlpha = 1;
     const boxes = [];
@@ -142,10 +178,11 @@
         label(text, x, i ? y + 28 : y - 15, boxes, 16);
       });
     } else {
-      for (const topic of [...topics].sort((a, b) => b.size - a.size)) {
-        if (family && family !== topic.family) continue;
-        const [x, y] = project(...topic.at);
-        label(topic.name, x, y, boxes, width < 480 ? 13 : 15);
+      for (const item of [...topics].sort((a, b) => b.size - a.size)) {
+        if (family && family !== item.family) continue;
+        if (topic >= 0 && topics[topic] !== item) continue;
+        const [x, y] = project(...item.at);
+        label(item.name, x, y, boxes, width < 480 ? 13 : 15);
       }
     }
     if (hovered >= 0) {
@@ -211,7 +248,7 @@
     const x = event.clientX - box.left, y = event.clientY - box.top;
     let best = -1, distance = 18 ** 2;
     for (let i = 0; i < count; i++) {
-      if (near ? !near.has(i) : family && family !== topics[data.topic[i]].family) continue;
+      if (!lit[i]) continue;
       const d = (screen[i * 3] - x) ** 2 + (screen[i * 3 + 1] - y) ** 2;
       if (d < distance) { distance = d; best = i; }
     }
@@ -219,7 +256,7 @@
     hovered = best;
     tip.hidden = best < 0;
     if (best >= 0) {
-      tip.firstElementChild.textContent = topics[data.topic[best]].name;
+      tip.firstElementChild.textContent = topics[topicOf[best]].name;
       tip.lastElementChild.textContent = bodies[data.body[best]] + ", " + range(data.years[data.year[best]]);
     }
     redraw();
@@ -230,11 +267,89 @@
     tip.hidden = true;
     redraw();
   }
-  function setFamily(key) {
-    family = key;
-    for (const button of legend)
-      button.setAttribute("aria-pressed", String(button.dataset.family === key));
+  // The middle of some points and the zoom that fits most of them.
+  function frameOn(members, limit) {
+    const [x, y, z] = [0, 1, 2].map((axis) => median(members.map((i) => points[i * 3 + axis])));
+    const reach = members
+      .map((i) => Math.hypot(points[i * 3] - x, points[i * 3 + 1] - y, points[i * 3 + 2] - z))
+      .sort((a, b) => a - b)[Math.floor((members.length - 1) * 0.8)];
+    goal = { ...goal, x, y, z, zoom: Math.max(home.zoom, Math.min(limit, 0.7 / Math.max(0.1, reach))) };
+  }
+  function describe() {
+    about.hidden = topic < 0;
+    if (topic < 0) return;
+    const { name, members, size } = topics[topic];
+    const senate = members.filter((i) => data.body[i] === "0").length;
+    const share = Math.max(senate, size - senate) / size;
+    const body = bodies[senate * 2 >= size ? 0 : 1];
+    const tally = {};
+    for (const i of members) tally[data.year[i]] = (tally[data.year[i]] || 0) + 1;
+    const [busiest, most] = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
+    const percent = Math.min(99, Math.round(share * 100));
+    const [title, text] = about.firstElementChild.children;
+    title.textContent = name + ".";
+    text.textContent = spanish
+      ? `${number.format(size)} certificaciones. ${share === 1 ? "Todas son" : `El ${percent}% es`} ${body === bodies[0] ? "del " : "de la "}${body}. El año con más fue ${range(data.years[busiest])}, con ${most}.`
+      : `${number.format(size)} certifications. ${share === 1 ? "All" : percent + "%"} came from the ${body}. The busiest year was ${range(data.years[busiest])}, with ${most}.`;
+  }
+  function refresh() {
+    familyButtons.forEach((button) => button.setAttribute("aria-pressed",
+      String(topic < 0 && button.parentElement.dataset.family === family)));
+    topicButtons.forEach((button, t) => button.setAttribute("aria-pressed", String(t === topic)));
+    if (!query) everything.checked = !family && topic < 0 && !year;
+    light();
+    countYears();
+    describe();
+    leave();
     redraw();
+  }
+  function clearQuery() {
+    if (query) setQuery(-1);
+  }
+  function pick(nextFamily, nextTopic) {
+    clearQuery();
+    family = nextFamily;
+    topic = nextTopic;
+    if (topic >= 0) frameOn(topics[topic].members, 2.6);
+    else goal = { ...home, yaw: goal.yaw, pitch: goal.pitch };
+    refresh();
+  }
+  function setYear(next) {
+    if (next) clearQuery();
+    year = next;
+    slider.value = next;
+    let text = allYears;
+    if (next) {
+      const index = slots[next - 1];
+      const start = parseInt(data.years[0]) + next - 1;
+      const matches = index < 0 ? 0 : data.year.filter((y, i) => y === index && inTopic(i)).length;
+      text = `${range(`${start}-${start + 1}`)}: ${number.format(matches)}`;
+    }
+    yearLabel.textContent = text;
+    slider.setAttribute("aria-valuetext", text);
+    refresh();
+  }
+  function showAll() {
+    family = null;
+    topic = -1;
+    play(false);
+    setQuery(-1);
+    setYear(0);
+  }
+  function play(on) {
+    clearInterval(playing);
+    playing = 0;
+    const [start, stop] = playButton.children;
+    start.hidden = on;
+    stop.hidden = !on;
+    if (!on) return;
+    setYear(year < slots.length ? year + 1 : 1);
+    playing = setInterval(() => {
+      if (!visible) return;
+      if (year < slots.length) return setYear(year + 1);
+      play(false);
+      setYear(0);
+    }, 900);
   }
   function setQuery(index) {
     leave();
@@ -243,10 +358,13 @@
     result.hidden = !query;
     if (!query) {
       goal = { ...home, yaw: goal.yaw };
-      redraw();
+      refresh();
       return;
     }
-    setFamily(null);
+    family = null;
+    topic = -1;
+    play(false);
+    setYear(0);
     // Frame both searches and everything they reach.
     const all = [query.es.at, query.en.at].map((p) => p.map((v) => v / 1000));
     for (const i of near) all.push([...points.subarray(i * 3, i * 3 + 3)]);
@@ -307,24 +425,32 @@
     else if (action === "in") zoom(1.3);
     else if (action === "out") zoom(1 / 1.3);
     else if (action === "reset") {
-      figure.querySelector('[name="space-query"][value="-1"]').checked = true;
-      setFamily(null);
-      setQuery(-1);
+      showAll();
       // Take the short way back instead of unwinding every turn.
       view.yaw = goal.yaw = view.yaw % (Math.PI * 2);
       goal = { ...home };
       redraw();
     }
   });
-  for (const button of legend)
+  for (const button of familyButtons)
     button.addEventListener("click", () => {
-      if (query) {
-        figure.querySelector('[name="space-query"][value="-1"]').checked = true;
-        setQuery(-1);
-      }
-      setFamily(family === button.dataset.family ? null : button.dataset.family);
+      const key = button.parentElement.dataset.family;
+      pick(family === key && topic < 0 ? null : key, -1);
+      if (year) setYear(year);
     });
-  figure.querySelector(".space-queries").addEventListener("change", (event) => setQuery(+event.target.value));
+  topicButtons.forEach((button, t) => button.addEventListener("click", () => {
+    pick(null, topic === t ? -1 : t);
+    if (year) setYear(year);
+  }));
+  slider.addEventListener("input", () => {
+    play(false);
+    setYear(+slider.value);
+  });
+  playButton.addEventListener("click", () => play(!playing));
+  figure.querySelector(".space-queries").addEventListener("change", (event) => {
+    if (event.target === everything) showAll();
+    else setQuery(+event.target.value);
+  });
 
   async function load() {
     const status = figure.querySelector(".space-status");
@@ -335,7 +461,7 @@
       prepare();
       for (const name of [".space-queries", ".space-tools"]) figure.querySelector(name).hidden = false;
       spin(spinning);
-      setQuery(+figure.querySelector('[name="space-query"]:checked').value);
+      setQuery(+(figure.querySelector('[name="space-query"]:checked') || everything).value);
     } catch (error) {
       data = undefined;
       figure.querySelector(".space-error").hidden = false;

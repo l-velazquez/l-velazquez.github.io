@@ -189,19 +189,21 @@
             <label><input type="radio" name="space-query" value="0"><span>Asistencia a clases</span></label>
             <label><input type="radio" name="space-query" value="1"><span>Programa nuevo</span></label>
             <label><input type="radio" name="space-query" value="2"><span>Inicio del semestre</span></label>
+            <label><input type="radio" name="space-query" value="3"><span>Clases en la pandemia</span></label>
+            <label><input type="radio" name="space-query" value="4"><span>Protección en la investigación</span></label>
           </fieldset>
           <div class="space-stage">
             <canvas tabindex="0" role="img" aria-labelledby="space-label"></canvas>
-            <p id="space-label" class="arrow-word">Mapa tridimensional de las certificaciones. Arrástralo o usa las flechas para girarlo. La tabla de abajo enumera los temas.</p>
+            <p id="space-label" class="arrow-word">Mapa tridimensional de las certificaciones. Arrástralo o usa las flechas para girarlo. Los botones de abajo enumeran los temas.</p>
             <div class="space-tip" hidden><strong></strong><span></span></div>
             <p class="space-status" role="status">Cargando el mapa…</p>
             <p class="space-error" role="alert" hidden>No se pudo cargar el mapa. Vuelve a cargar la página para intentarlo.</p>
           </div>
           <div class="space-tools" hidden>
-            <div class="space-legend">
-            <button type="button" data-family="a" aria-pressed="false"><span>Decisiones de personal</span></button>
-            <button type="button" data-family="b" aria-pressed="false"><span>Comités y reconocimientos</span></button>
-            <button type="button" data-family="c" aria-pressed="false"><span>Programas y política</span></button>
+            <div class="space-years">
+              <div class="space-bars" aria-hidden="true"></div>
+              <input type="range" min="0" value="0" aria-label="Año académico">
+              <div class="space-year"><button type="button" data-view="play"><span>Ver año por año</span><span hidden>Detener</span></button><output>Todos los años</output></div>
             </div>
             <div class="space-view">
               <button type="button" data-view="spin"><span>Pausar</span><span hidden>Girar</span></button>
@@ -210,33 +212,56 @@
               <button type="button" data-view="reset"><span>Restablecer</span></button>
             </div>
           </div>
+          <div class="space-about" aria-live="polite" hidden><p><strong></strong> <span></span></p></div>
           <div class="space-result" aria-live="polite" hidden>
             <p class="space-pair"><span lang="es"></span><span lang="en"></span></p>
             <p><b></b> <span>de las diez certificaciones más cercanas son las mismas en ambas búsquedas:</span></p>
             <ul></ul>
           </div>
-          <details>
-            <summary><span>Temas y cantidad de certificaciones</span></summary>
-            <table>
-              <thead><tr><th scope="col">Tema</th><th scope="col">Certificaciones</th></tr></thead>
-              <tbody>
-                <tr data-family="a"><th scope="row">Rangos académicos</th><td>880</td></tr>
-                <tr data-family="a"><th scope="row">Ascensos en rango</th><td>441</td></tr>
-                <tr data-family="a"><th scope="row">Permanencias</th><td>170</td></tr>
-                <tr data-family="a"><th scope="row">Licencias, viajes y ayudas</th><td>251</td></tr>
-                <tr data-family="b"><th scope="row">Comités y elecciones</th><td>390</td></tr>
-                <tr data-family="b"><th scope="row">Reconocimientos</th><td>143</td></tr>
-                <tr data-family="c"><th scope="row">Programas académicos</th><td>138</td></tr>
-                <tr data-family="c"><th scope="row">Acuerdos del Senado</th><td>1,245</td></tr>
-                <tr data-family="c"><th scope="row">Procedimientos de la Junta</th><td>462</td></tr>
-              </tbody>
-            </table>
-          </details>
+          <div class="space-topics">
+            <div data-family="a">
+              <button type="button" class="space-family" aria-pressed="false" disabled><span>Decisiones de personal</span></button>
+              <ul>
+                <li><button type="button" data-topic="0" aria-pressed="false" disabled><span>Rangos académicos</span> <b>512</b></button></li>
+                <li><button type="button" data-topic="1" aria-pressed="false" disabled><span>Nombramientos ad honorem</span> <b>272</b></button></li>
+                <li><button type="button" data-topic="2" aria-pressed="false" disabled><span>Ascensos en rango</span> <b>543</b></button></li>
+                <li><button type="button" data-topic="3" aria-pressed="false" disabled><span>Permanencias</span> <b>173</b></button></li>
+                <li><button type="button" data-topic="4" aria-pressed="false" disabled><span>Licencias, viajes y ayudas</span> <b>365</b></button></li>
+              </ul>
+            </div>
+            <div data-family="b">
+              <button type="button" class="space-family" aria-pressed="false" disabled><span>Personas y comités</span></button>
+              <ul>
+                <li><button type="button" data-topic="5" aria-pressed="false" disabled><span>Comités y elecciones</span> <b>628</b></button></li>
+                <li><button type="button" data-topic="6" aria-pressed="false" disabled><span>Reconocimientos</span> <b>275</b></button></li>
+              </ul>
+            </div>
+            <div data-family="c">
+              <button type="button" class="space-family" aria-pressed="false" disabled><span>Vida académica</span></button>
+              <ul>
+                <li><button type="button" data-topic="7" aria-pressed="false" disabled><span>Programas y cursos</span> <b>352</b></button></li>
+                <li><button type="button" data-topic="8" aria-pressed="false" disabled><span>Calendarios</span> <b>79</b></button></li>
+                <li><button type="button" data-topic="9" aria-pressed="false" disabled><span>Estudiantes</span> <b>62</b></button></li>
+                <li><button type="button" data-topic="10" aria-pressed="false" disabled><span>Investigación</span> <b>48</b></button></li>
+              </ul>
+            </div>
+            <div data-family="d">
+              <button type="button" class="space-family" aria-pressed="false" disabled><span>Gobierno y administración</span></button>
+              <ul>
+                <li><button type="button" data-topic="11" aria-pressed="false" disabled><span>Normas para docentes</span> <b>144</b></button></li>
+                <li><button type="button" data-topic="12" aria-pressed="false" disabled><span>Reglamentos y gobierno</span> <b>406</b></button></li>
+                <li><button type="button" data-topic="13" aria-pressed="false" disabled><span>Retiro y salarios</span> <b>73</b></button></li>
+                <li><button type="button" data-topic="14" aria-pressed="false" disabled><span>Presupuesto y planificación</span> <b>114</b></button></li>
+                <li><button type="button" data-topic="15" aria-pressed="false" disabled><span>Servicios del recinto</span> <b>74</b></button></li>
+              </ul>
+            </div>
+          </div>
         </figure>
         <div class="chapter">
-          <p>Nadie le dio al modelo una lista de temas. Aun así, las permanencias, las licencias y las elecciones de comités formaron sus propias regiones. Usé otro algoritmo, k-means, para encontrar grupos en los vectores originales y les puse nombre después de leer ejemplos de cada uno.</p>
+          <p>El mapa surgió sin una lista de temas. Aun así, las permanencias, los ascensos y las elecciones de comités formaron sus propias regiones. Los acuerdos del Senado quedaron en una sola nube. Cuando intenté separarla con k-means, otro algoritmo, muchos grupos se formaron por frases como «luego de recibir el informe del comité» y no por el asunto.</p>
+          <p>Para darles color, un modelo de lenguaje pequeño leyó cada certificación en mi computadora y escogió uno de 16 temas. Unas reglas sencillas corrigieron las decisiones de personal, que usan siempre las mismas frases. En una muestra de 160, diez por tema, cerca de nueve de cada diez quedaron en un tema razonable. Las decisiones de personal casi nunca fallan. Las de política a veces caben en dos temas.</p>
           <p>Cada búsqueda del mapa aparece una vez en español y otra en inglés. Las líneas llevan a sus diez certificaciones más cercanas en las 768 dimensiones. Para la asistencia a clases, seis de las diez coinciden en ambos idiomas. Algunas de esas seis tratan sobre senadores que faltan a reuniones. El modelo encontró ausencias, pero un documento cercano todavía puede ser la respuesta equivocada.</p>
-          <p>Tres dimensiones también pierden detalle. En promedio, el 38% de los diez vecinos más cercanos de una certificación siguen entre los diez más cercanos en el mapa. Mira los grupos como vecindarios y no midas la distancia entre ellos. El catálogo nunca usa este mapa. Compara los vectores originales, incluidos los de los anejos.</p>
+          <p>Tres dimensiones también pierden detalle. En promedio, el 39% de los diez vecinos más cercanos de una certificación siguen entre los diez más cercanos en el mapa. Mira los grupos como vecindarios y no midas la distancia entre ellos. El catálogo nunca usa este mapa. Compara los vectores originales, incluidos los de los anejos.</p>
           <h2 id="annex">Por qué un anejo largo podía quedar primero</h2>
           <p>Muchas primeras páginas empiezan y terminan con las mismas fórmulas. Quitamos ese texto repetido antes de generar los vectores. En las páginas siguientes usamos pasajes de unos 1,400 caracteres que comparten 200 caracteres con el pasaje vecino para conservar el contexto en los cortes.</p>
           <p>Comparamos el vector de la consulta con cada pasaje mediante la distancia coseno. Cuanto menor sea la distancia, mayor es la similitud. El mejor pasaje representa a su certificación. Así, un anejo largo tenía decenas de oportunidades de superar una decisión de una página sobre el tema exacto. Sumamos 0.02 a la distancia de los pasajes posteriores a la primera página. Una coincidencia clara en un anejo todavía puede quedar primera.</p>

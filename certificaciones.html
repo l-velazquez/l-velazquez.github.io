@@ -188,19 +188,21 @@
             <label><input type="radio" name="space-query" value="0"><span data-es="Asistencia a clases">Class attendance</span></label>
             <label><input type="radio" name="space-query" value="1"><span data-es="Programa nuevo">New degree program</span></label>
             <label><input type="radio" name="space-query" value="2"><span data-es="Inicio del semestre">Start of the semester</span></label>
+            <label><input type="radio" name="space-query" value="3"><span data-es="Clases en la pandemia">Pandemic classes</span></label>
+            <label><input type="radio" name="space-query" value="4"><span data-es="Protección en la investigación">Research protections</span></label>
           </fieldset>
           <div class="space-stage">
             <canvas tabindex="0" role="img" aria-labelledby="space-label"></canvas>
-            <p id="space-label" class="arrow-word" data-es="Mapa tridimensional de las certificaciones. Arrástralo o usa las flechas para girarlo. La tabla de abajo enumera los temas.">Three-dimensional map of the certifications. Drag it or use the arrow keys to turn it. The table below lists the topics.</p>
+            <p id="space-label" class="arrow-word" data-es="Mapa tridimensional de las certificaciones. Arrástralo o usa las flechas para girarlo. Los botones de abajo enumeran los temas.">Three-dimensional map of the certifications. Drag it or use the arrow keys to turn it. The buttons below list the topics.</p>
             <div class="space-tip" hidden><strong></strong><span></span></div>
             <p class="space-status" role="status" data-es="Cargando el mapa…">Loading the map…</p>
             <p class="space-error" role="alert" hidden data-es="No se pudo cargar el mapa. Vuelve a cargar la página para intentarlo.">The map could not load. Reload the page to try again.</p>
           </div>
           <div class="space-tools" hidden>
-            <div class="space-legend">
-            <button type="button" data-family="a" aria-pressed="false"><span data-es="Decisiones de personal">Personnel decisions</span></button>
-            <button type="button" data-family="b" aria-pressed="false"><span data-es="Comités y reconocimientos">Committees and honors</span></button>
-            <button type="button" data-family="c" aria-pressed="false"><span data-es="Programas y política">Programs and policy</span></button>
+            <div class="space-years">
+              <div class="space-bars" aria-hidden="true"></div>
+              <input type="range" min="0" value="0" aria-label="Academic year">
+              <div class="space-year"><button type="button" data-view="play"><span data-es="Ver año por año">Play the years</span><span hidden data-es="Detener">Stop</span></button><output data-es="Todos los años">All years</output></div>
             </div>
             <div class="space-view">
               <button type="button" data-view="spin"><span data-es="Pausar">Pause</span><span hidden data-es="Girar">Rotate</span></button>
@@ -209,33 +211,56 @@
               <button type="button" data-view="reset"><span data-es="Restablecer">Reset</span></button>
             </div>
           </div>
+          <div class="space-about" aria-live="polite" hidden><p><strong></strong> <span></span></p></div>
           <div class="space-result" aria-live="polite" hidden>
             <p class="space-pair"><span lang="es"></span><span lang="en"></span></p>
             <p><b></b> <span data-es="de las diez certificaciones más cercanas son las mismas en ambas búsquedas:">of the ten nearest certifications are the same for both searches:</span></p>
             <ul></ul>
           </div>
-          <details>
-            <summary><span data-es="Temas y cantidad de certificaciones">Topics and number of certifications</span></summary>
-            <table>
-              <thead><tr><th scope="col" data-es="Tema">Topic</th><th scope="col" data-es="Certificaciones">Certifications</th></tr></thead>
-              <tbody>
-                <tr data-family="a"><th scope="row" data-es="Rangos académicos">Faculty ranks</th><td>880</td></tr>
-                <tr data-family="a"><th scope="row" data-es="Ascensos en rango">Promotions</th><td>441</td></tr>
-                <tr data-family="a"><th scope="row" data-es="Permanencias">Tenure</th><td>170</td></tr>
-                <tr data-family="a"><th scope="row" data-es="Licencias, viajes y ayudas">Leave, travel and study aid</th><td>251</td></tr>
-                <tr data-family="b"><th scope="row" data-es="Comités y elecciones">Committees and elections</th><td>390</td></tr>
-                <tr data-family="b"><th scope="row" data-es="Reconocimientos">Honors</th><td>143</td></tr>
-                <tr data-family="c"><th scope="row" data-es="Programas académicos">Academic programs</th><td>138</td></tr>
-                <tr data-family="c"><th scope="row" data-es="Acuerdos del Senado">Senate agreements</th><td>1,245</td></tr>
-                <tr data-family="c"><th scope="row" data-es="Procedimientos de la Junta">Board procedures</th><td>462</td></tr>
-              </tbody>
-            </table>
-          </details>
+          <div class="space-topics">
+            <div data-family="a">
+              <button type="button" class="space-family" aria-pressed="false" disabled><span data-es="Decisiones de personal">Personnel decisions</span></button>
+              <ul>
+                <li><button type="button" data-topic="0" aria-pressed="false" disabled><span data-es="Rangos académicos">Faculty ranks</span> <b>512</b></button></li>
+                <li><button type="button" data-topic="1" aria-pressed="false" disabled><span data-es="Nombramientos ad honorem">Ad honorem appointments</span> <b>272</b></button></li>
+                <li><button type="button" data-topic="2" aria-pressed="false" disabled><span data-es="Ascensos en rango">Promotions</span> <b>543</b></button></li>
+                <li><button type="button" data-topic="3" aria-pressed="false" disabled><span data-es="Permanencias">Tenure</span> <b>173</b></button></li>
+                <li><button type="button" data-topic="4" aria-pressed="false" disabled><span data-es="Licencias, viajes y ayudas">Leave, travel and study aid</span> <b>365</b></button></li>
+              </ul>
+            </div>
+            <div data-family="b">
+              <button type="button" class="space-family" aria-pressed="false" disabled><span data-es="Personas y comités">People and committees</span></button>
+              <ul>
+                <li><button type="button" data-topic="5" aria-pressed="false" disabled><span data-es="Comités y elecciones">Committees and elections</span> <b>628</b></button></li>
+                <li><button type="button" data-topic="6" aria-pressed="false" disabled><span data-es="Reconocimientos">Honors</span> <b>275</b></button></li>
+              </ul>
+            </div>
+            <div data-family="c">
+              <button type="button" class="space-family" aria-pressed="false" disabled><span data-es="Vida académica">Academic life</span></button>
+              <ul>
+                <li><button type="button" data-topic="7" aria-pressed="false" disabled><span data-es="Programas y cursos">Programs and courses</span> <b>352</b></button></li>
+                <li><button type="button" data-topic="8" aria-pressed="false" disabled><span data-es="Calendarios">Calendars</span> <b>79</b></button></li>
+                <li><button type="button" data-topic="9" aria-pressed="false" disabled><span data-es="Estudiantes">Students</span> <b>62</b></button></li>
+                <li><button type="button" data-topic="10" aria-pressed="false" disabled><span data-es="Investigación">Research</span> <b>48</b></button></li>
+              </ul>
+            </div>
+            <div data-family="d">
+              <button type="button" class="space-family" aria-pressed="false" disabled><span data-es="Gobierno y administración">Running the campus</span></button>
+              <ul>
+                <li><button type="button" data-topic="11" aria-pressed="false" disabled><span data-es="Normas para docentes">Faculty policies</span> <b>144</b></button></li>
+                <li><button type="button" data-topic="12" aria-pressed="false" disabled><span data-es="Reglamentos y gobierno">Rules and governance</span> <b>406</b></button></li>
+                <li><button type="button" data-topic="13" aria-pressed="false" disabled><span data-es="Retiro y salarios">Retirement and pay</span> <b>73</b></button></li>
+                <li><button type="button" data-topic="14" aria-pressed="false" disabled><span data-es="Presupuesto y planificación">Budget and planning</span> <b>114</b></button></li>
+                <li><button type="button" data-topic="15" aria-pressed="false" disabled><span data-es="Servicios del recinto">Campus services</span> <b>74</b></button></li>
+              </ul>
+            </div>
+          </div>
         </figure>
         <div class="chapter">
-          <p data-es="Nadie le dio al modelo una lista de temas. Aun así, las permanencias, las licencias y las elecciones de comités formaron sus propias regiones. Usé otro algoritmo, k-means, para encontrar grupos en los vectores originales y les puse nombre después de leer ejemplos de cada uno.">Nobody gave the model a list of topics. Tenure decisions, leaves and committee elections still formed their own regions. I used another algorithm, k-means, to find groups in the original vectors and named them after reading examples from each one.</p>
+          <p data-es="El mapa surgió sin una lista de temas. Aun así, las permanencias, los ascensos y las elecciones de comités formaron sus propias regiones. Los acuerdos del Senado quedaron en una sola nube. Cuando intenté separarla con k-means, otro algoritmo, muchos grupos se formaron por frases como «luego de recibir el informe del comité» y no por el asunto.">The map took shape without a list of topics. Tenure decisions, promotions and committee elections still formed their own regions. The Senate’s agreements ended up in a single cloud. When I tried to split it with another algorithm, k-means, many groups formed around phrases like “after receiving the committee’s report” instead of the subject.</p>
+          <p data-es="Para darles color, un modelo de lenguaje pequeño leyó cada certificación en mi computadora y escogió uno de 16 temas. Unas reglas sencillas corrigieron las decisiones de personal, que usan siempre las mismas frases. En una muestra de 160, diez por tema, cerca de nueve de cada diez quedaron en un tema razonable. Las decisiones de personal casi nunca fallan. Las de política a veces caben en dos temas.">To color them, a small language model read each certification on my computer and chose one of 16 topics. Simple rules corrected the personnel decisions, which always use the same phrases. In a sample of 160, ten from each topic, about nine in ten landed in a reasonable topic. Personnel decisions are rarely wrong. Policy decisions sometimes fit two topics.</p>
           <p data-es="Cada búsqueda del mapa aparece una vez en español y otra en inglés. Las líneas llevan a sus diez certificaciones más cercanas en las 768 dimensiones. Para la asistencia a clases, seis de las diez coinciden en ambos idiomas. Algunas de esas seis tratan sobre senadores que faltan a reuniones. El modelo encontró ausencias, pero un documento cercano todavía puede ser la respuesta equivocada.">Each search in the map appears once in Spanish and once in English. The lines lead to its ten nearest certifications in the full 768 dimensions. For class attendance, six of the ten are the same in both languages. Some of those six are about senators missing meetings. The model found absences, but a nearby document can still be the wrong answer.</p>
-          <p data-es="Tres dimensiones también pierden detalle. En promedio, el 38% de los diez vecinos más cercanos de una certificación siguen entre los diez más cercanos en el mapa. Mira los grupos como vecindarios y no midas la distancia entre ellos. El catálogo nunca usa este mapa. Compara los vectores originales, incluidos los de los anejos.">Three dimensions also lose detail. On average, 38% of a certification’s ten nearest neighbors remain among its ten nearest on the map. Read the clusters as neighborhoods and don’t measure the distance between them. The catalog never uses this map. It compares the original vectors, including those from attachments.</p>
+          <p data-es="Tres dimensiones también pierden detalle. En promedio, el 39% de los diez vecinos más cercanos de una certificación siguen entre los diez más cercanos en el mapa. Mira los grupos como vecindarios y no midas la distancia entre ellos. El catálogo nunca usa este mapa. Compara los vectores originales, incluidos los de los anejos.">Three dimensions also lose detail. On average, 39% of a certification’s ten nearest neighbors remain among its ten nearest on the map. Read the clusters as neighborhoods and don’t measure the distance between them. The catalog never uses this map. It compares the original vectors, including those from attachments.</p>
           <h2 id="annex" data-es="Por qué un anejo largo podía quedar primero">Why a long attachment could win</h2>
           <p data-es="Muchas primeras páginas empiezan y terminan con las mismas fórmulas. Quitamos ese texto repetido antes de generar los vectores. En las páginas siguientes usamos pasajes de unos 1,400 caracteres que comparten 200 caracteres con el pasaje vecino para conservar el contexto en los cortes.">Many first pages begin and end with the same formal language. We strip out that repeated wording before embedding. On later pages we use passages of about 1,400 characters with 200 characters of overlap, so a sentence split at a boundary still has context.</p>
           <p data-es="Comparamos el vector de la consulta con cada pasaje mediante la distancia coseno. Cuanto menor sea la distancia, mayor es la similitud. El mejor pasaje representa a su certificación. Así, un anejo largo tenía decenas de oportunidades de superar una decisión de una página sobre el tema exacto. Sumamos 0.02 a la distancia de los pasajes posteriores a la primera página. Una coincidencia clara en un anejo todavía puede quedar primera.">We compare the query vector with each passage using cosine distance. A smaller distance means a closer match. The best passage represents its certification. That gave a lengthy attachment dozens of chances to beat a one-page decision about the exact topic. We added 0.02 to the distance of passages after page one. A strong match in an attachment can still win.</p>
