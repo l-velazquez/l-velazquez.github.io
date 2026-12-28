@@ -128,14 +128,14 @@
     "image": "images/projects/rcm.webp",
     "repo": "Organigrama-RCM",
     "live": "https://l-velazquez.com/Organigrama-RCM/",
-    "stack": ["HTML", "CSS", "JavaScript"],
+    "stack": ["HTML", "CSS", "JavaScript", "D3.js"],
     "description": {
-      "en": "Explore the academic and administrative structure of the University of Puerto Rico’s Medical Sciences Campus.",
-      "es": "Explora la estructura académica y administrativa del Recinto de Ciencias Médicas de la Universidad de Puerto Rico."
+      "en": "Find any of the 231 units at the UPR Medical Sciences Campus and see where each one sits in the academic and administrative structure.",
+      "es": "Encuentra cualquiera de las 231 unidades del Recinto de Ciencias Médicas de la UPR y mira dónde se ubica en la estructura académica y administrativa."
     },
     "details": {
-      "en": "Expand branches of the bilingual chart to trace how offices and departments connect to the campus leadership.",
-      "es": "Expande las ramas del organigrama bilingüe para ver cómo se relacionan las oficinas y departamentos con la rectoría."
+      "en": "Search by unit or person, browse the directory or open the chart one branch at a time. Colors identify each type of unit, and a side panel shows who leads it and where it belongs. The bilingual data follows the official campus list.",
+      "es": "Busca por unidad o persona, recorre el directorio o abre el organigrama una rama a la vez. Los colores identifican cada tipo de unidad y un panel lateral muestra quién la dirige y a qué unidad pertenece. Los datos bilingües siguen la lista oficial del recinto."
     }
   },
   {

@@ -15,3 +15,14 @@ For a university case study, provide a bilingual `role` line with campus, role a
 The catalog build also regenerates the Spanish pages in `es/` and the language metadata. After changing only page text, run `node scripts/build-locales.mjs`. Edit the root HTML and its `data-es` attributes, then include the generated pages. Keep translated text on elements without child markup.
 
 For a public campus project, add both `live` and `image` to the role entry. The Certificaciones del RCM preview comes from https://certificaciones.rcm.upr.edu/static/catalog/social-preview.png.
+
+## Certification map
+
+`certification-map.json` supplies the 3D map in `certificaciones.html`. It was made from the 4,120 certifications in the November 30, 2026 production backup.
+
+1. Take the title and first page of each certification, clean them with `catalog/services/embeddings.py` from the catalog project and embed them with EmbeddingGemma 2 through Ollama.
+2. Project the vectors with UMAP (3 components, cosine distance, 20 neighbors, minimum distance 0.18, seed 7).
+3. Group the original vectors with k-means (24 groups, seed 0). The nine topic names combine those groups and were assigned after reading examples.
+4. For each sample search, find the ten nearest certifications in the original 768 dimensions.
+
+`xyz` holds three integers for each point. `topic`, `body` and `year` follow the same order. Points are sorted by topic and position and carry no title, number or link because many certifications name a person. Only the certifications shared by both versions of a sample search link to the catalog. Review those for names before adding a search. If you change the topics, update the table in `certificaciones.html` too.
