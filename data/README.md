@@ -16,6 +16,10 @@ The catalog build also regenerates the Spanish pages in `es/` and the language m
 
 For a public campus project, add both `live` and `image` to the role entry. The Certificaciones del RCM preview comes from https://certificaciones.rcm.upr.edu/static/catalog/social-preview.png.
 
+## Homepage map
+
+`sea-map.js` rolls waves through the sea lines on the homepage. It draws `waves.webp` with help from `coast.webp`, which covers the same area and stores the distance to the nearest shore, up to 1,000 pixels of `waves.webp`, as `sqrt(distance / 1000)`. If you redraw the map, remake both so they still line up.
+
 ## Certification map
 
 `certification-map.json` supplies the 3D map in `certificaciones.html`. It was made from the 4,120 certifications in the November 30, 2026 production backup.

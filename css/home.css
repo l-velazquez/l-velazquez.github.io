@@ -1,3 +1,13 @@
+/* The moving sea takes the place of the still one. See sea-map.js. */
+canvas.waves {
+  aspect-ratio: 2500/1700;
+  opacity: 1;
+}
+.atlas:not(.live) canvas.waves,
+.atlas.live img.waves {
+  visibility: hidden;
+}
+
 .hire {
   background: var(--button);
 }
