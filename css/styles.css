@@ -404,6 +404,14 @@ footer h2 {
   color: var(--body);
 }
 /* Keep Mona clear of the intro text and Culebra on screen. */
+/* The 404 copy is short, so reserve room for the whole map beside it. */
+@media (min-width: 801px) {
+  .not-found .intro {
+    display: grid;
+    align-items: center;
+    min-height: 480px;
+  }
+}
 @media (min-width: 701px) and (max-width: 1150px) {
   .atlas {
     left: 52.5%;
