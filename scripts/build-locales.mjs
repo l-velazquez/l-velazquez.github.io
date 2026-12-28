@@ -58,6 +58,7 @@ for (const [name, [title, description]] of Object.entries(pages)) {
     .replaceAll("images/share.jpg", "images/share-es.jpg")
     .replace("Cambiar a español", "Switch to English")
     .replace("Toggle color theme", "Modo oscuro")
+    .replace('aria-label="Sound effects"', 'aria-label="Efectos de sonido"')
     .replace("<span>ES</span>", "<span>EN</span>")
     .replace(metadata(en), metadata(es));
   if (spanish.includes("data-es=")) throw Error("Untranslated markup in " + file);

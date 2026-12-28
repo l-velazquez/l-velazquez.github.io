@@ -40,6 +40,8 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and 
 
 `lets-work.html` turns a short form into an email with `lets-work.js`. The visitor sends it from their own email app, so the site needs no server or form service.
 
+`sounds.js` synthesizes the interface sounds, with a coquí call for dark mode, a pitirre for light mode and a key click for every link and button. They are on by default; the speaker button in the header turns them off.
+
 To inspect an older design without changing your working directory, extract the desired tag into a fresh folder.
 
 ```sh

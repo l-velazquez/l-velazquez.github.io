@@ -61,6 +61,43 @@
         noun +
         (count === 1 ? "" : "s");
     }
+    // Projects that stay glide to their new place; new ones fade in.
+    function animateProjects(update) {
+      const items = [...document.querySelectorAll(".year-heading, .project")];
+      const place = (el) => el.getBoundingClientRect();
+      const before = new Map(items.map((el) => [el, place(el)]));
+      // Measured mid-flight, so a quick second click continues smoothly.
+      for (const el of items) el.getAnimations().forEach((a) => a.cancel());
+      update();
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const after = items.map((el) => [el, before.get(el), place(el)]);
+      let entering = 0;
+      for (const [el, from, to] of after) {
+        if (!to.width || to.top > innerHeight || to.bottom < 0) continue;
+        const x = from.left - to.left;
+        const y = from.top - to.top;
+        if (from.width && Math.abs(y) < innerHeight) {
+          if (still || (!x && !y)) continue;
+          el.animate(
+            { transform: [`translate(${x}px, ${y}px)`, "none"] },
+            { duration: 280, easing: "cubic-bezier(0.77, 0, 0.175, 1)" },
+          );
+        } else {
+          el.animate(
+            {
+              opacity: [0, 1],
+              transform: [still ? "none" : "translateY(14px)", "none"],
+            },
+            {
+              duration: 260,
+              delay: Math.min(entering++, 5) * 45,
+              easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+              fill: "backwards",
+            },
+          );
+        }
+      }
+    }
     if (filters) {
       filters.hidden = false;
       filters.addEventListener("click", (event) => {
@@ -72,7 +109,7 @@
           url.searchParams.delete("category");
         else url.searchParams.set("category", button.dataset.filter);
         history.pushState(null, "", url);
-        filterProjects();
+        animateProjects(filterProjects);
       });
       window.addEventListener("popstate", filterProjects);
     }
@@ -87,6 +124,9 @@
         es ? "Switch to English" : "Cambiar a español",
       );
       theme.setAttribute("aria-label", es ? "Modo oscuro" : "Dark mode");
+      document
+        .querySelector("#sound")
+        ?.setAttribute("aria-label", es ? "Efectos de sonido" : "Sound effects");
       if (pdf)
         pdf.href = es
           ? "Luis-Velazquez-Sosa-ES.pdf"
