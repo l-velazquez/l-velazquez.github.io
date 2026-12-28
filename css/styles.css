@@ -21,6 +21,7 @@
   --grid: #477fad;
   --map-filter: hue-rotate(38deg) saturate(1.15);
   --line: #a5bdd6;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -166,13 +167,22 @@ nav a {
   position: relative;
   padding: 12px 0;
 }
-nav a[aria-current]::after {
+nav a::after {
   content: "";
   position: absolute;
   bottom: 4px;
   height: 2px;
   inset-inline: 0;
   background: currentColor;
+  transform: scaleX(0);
+}
+nav a[aria-current]::after {
+  transform: none;
+}
+@media (hover: hover) {
+  nav a:hover::after {
+    transform: none;
+  }
 }
 .settings {
   gap: 20px;
@@ -184,6 +194,7 @@ nav a[aria-current]::after {
   height: 22px;
   border-left: 1px solid var(--line);
 }
+#sound,
 #theme {
   width: 32px;
 }
@@ -192,6 +203,8 @@ nav a[aria-current]::after {
   height: 22px;
 }
 html:not([data-theme]) .settings,
+#sound[aria-pressed="true"] .sound-off,
+#sound[aria-pressed="false"] .sound-on,
 .sun,
 [data-theme="dark"] .moon {
   display: none;
@@ -424,6 +437,9 @@ footer h2 {
   .bar {
     font-size: 15px;
   }
+  .settings {
+    gap: 6px;
+  }
 }
 @media (max-width: 800px) {
   .bar {
@@ -450,7 +466,7 @@ footer h2 {
     flex-wrap: wrap;
     gap: 0 6px;
   }
-  nav a[aria-current]::after {
+  nav a::after {
     bottom: 0;
   }
   .intro {
@@ -568,6 +584,14 @@ footer h2 {
   }
 }
 @media (max-width: 375px) {
+  .brand {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .settings,
+  #language {
+    gap: 4px;
+  }
   .buttons,
   .social,
   .actions {
@@ -599,5 +623,8 @@ footer h2 {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+  nav a::after {
+    transition: transform 0.18s var(--ease-out);
   }
 }

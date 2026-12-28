@@ -275,7 +275,45 @@ details p {
     padding-inline: 6%;
   }
 }
+/* Browsers without interpolate-size open details instantly. */
+@supports (interpolate-size: allow-keywords) {
+  .project details {
+    interpolate-size: allow-keywords;
+  }
+  .project details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    overflow-clip-margin: 8px;
+    transition:
+      height 0.24s var(--ease-out),
+      opacity 0.2s ease,
+      content-visibility 0.24s allow-discrete;
+  }
+  .project details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project details::details-content {
+    transition:
+      height 0s,
+      opacity 0.2s ease,
+      content-visibility 0.2s allow-discrete;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .filters button,
+  .preview {
+    transition: transform 0.16s var(--ease-out);
+  }
+  .filters button:active {
+    transform: scale(0.96);
+  }
+  .preview:active {
+    transform: scale(0.985);
+  }
   .preview img {
     transition: transform 0.35s;
   }
