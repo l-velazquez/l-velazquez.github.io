@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drawing a garita — Luis Velázquez</title>
+    <meta
+      name="description"
+      content="Every version of the garita on my site, from the first drawing to the last pixel, and a tool to make your own."
+    />
+    <meta
+      property="og:title"
+      content="Drawing a garita — Luis Velázquez"
+    />
+    <meta
+      property="og:description"
+      content="Every version of the garita on my site, from the first drawing to the last pixel, and a tool to make your own."
+    />
+    <meta
+      property="og:image"
+      content="https://l-velazquez.com/images/pi-4-edited.jpg"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/ico/LV.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="images/ico/LV.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="images/ico/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/garitas.css" />
+    <script src="site.js"></script>
+    <script defer src="sounds.js"></script>
+    <script defer src="garitas.js"></script>
+    <!-- locales:start -->
+    <link rel="canonical" href="https://l-velazquez.com/garitas.html" />
+    <meta property="og:url" content="https://l-velazquez.com/garitas.html" />
+    <link rel="alternate" hreflang="en" href="https://l-velazquez.com/garitas.html" />
+    <link rel="alternate" hreflang="es" href="https://l-velazquez.com/es/garitas.html" />
+    <!-- locales:end -->
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><img src="images/ico/LV.svg" width="36" height="36" alt="" />Luis Velázquez</a
+        >
+        <nav>
+          <a href="index.html"
+            ><span data-es="Inicio">Home</span></a
+          ><a href="projects.html"><span data-es="Proyectos">Projects</span></a
+          ><a href="stories.html" aria-current="page"><span data-es="Historias">Stories</span></a
+          ><a href="resume.html"><span data-es="Currículum">Résumé</span></a
+          ><a href="lets-work.html"><span data-es="Trabajemos">Let’s Work</span></a
+          ><a href="contact.html"><span data-es="Contacto">Contact</span></a>
+        </nav>
+        <div class="settings">
+          <button id="language" aria-label="Cambiar a español">
+            <svg
+              class="globe"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2Q3 12 12 22Q21 12 12 2Z"
+              /></svg
+            ><span>ES</span></button
+          ><button id="sound" aria-label="Sound effects" aria-pressed="true">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 9.500v5h4l5 4.500v-14l-5 4.500z" /><path class="sound-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18.500 6a9 9 0 0 1 0 12" /><path class="sound-off" d="m16.500 9.500 5 5m0-5-5 5" /></svg></button
+          ><button id="theme" aria-label="Toggle color theme">
+            <svg
+              class="moon"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
+            ><svg
+              class="sun"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path
+                d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="garitas">
+      <section class="lineup">
+        <div class="wrap">
+          <h1 data-es="Cómo llegué a esta garita">How I got to this garita</h1>
+          <p data-es="Quería una de las garitas de San Juan en mi página. Hicieron falta muchos dibujos para dar con la que era. Estos son los que pasaron por el camino, en orden.">I wanted one of San Juan’s sentry boxes on my site. It took a lot of drawings to find the right one. These are the ones I went through, in order.</p>
+        </div>
+        <ul>
+          <li><a href="#first"><img src="images/garitas/garita-first.svg" width="480" height="720" alt="First drawing" data-es-alt="Primer dibujo" /></a></li>
+          <li><a href="#six"><img src="images/garitas/garita-night.svg" width="480" height="720" alt="Night" data-es-alt="Noche" /></a></li>
+          <li><a href="#six"><img src="images/garitas/garita-sunset.svg" width="480" height="720" alt="Sunset" data-es-alt="Atardecer" /></a></li>
+          <li><a href="#six"><img src="images/garitas/garita-flat.svg" width="480" height="720" alt="Flat" data-es-alt="Plana" /></a></li>
+          <li><a href="#six"><img src="images/garitas/garita-ink.svg" width="480" height="720" alt="Ink" data-es-alt="Tinta" /></a></li>
+          <li><a href="#six"><img src="images/garitas/garita-faceted.svg" width="480" height="720" alt="Eight sides" data-es-alt="Ocho lados" /></a></li>
+          <li><a href="#photo"><img src="images/garitas/garita-floodlit.svg" width="480" height="720" alt="Floodlit" data-es-alt="Iluminada" /></a></li>
+          <li><a href="#simple"><img src="images/garitas/garita-simple.svg" width="480" height="702" alt="Simplified" data-es-alt="Simplificada" /></a></li>
+          <li><a href="#surface"><img src="images/garitas/garita-bricks.svg" width="480" height="702" alt="Bricks" data-es-alt="Ladrillos" /></a></li>
+          <li><a href="#surface"><img src="images/garitas/garita-dither-chunky.svg" width="480" height="700" alt="Big pixels" data-es-alt="Píxeles grandes" /></a></li>
+          <li><a href="#places"><img src="images/garitas/garita-dither-fine.svg" width="480" height="700" alt="Final" data-es-alt="Final" /></a></li>
+        </ul>
+      </section>
+      <section id="first" class="wrap round">
+        <div class="note">
+          <h2 data-es="Empezar en azul y blanco">Start with blue and white</h2>
+          <p data-es="La primera idea era sencilla. Una garita en azul y blanco con degradados amplios. Tenía cúpula, ménsula y cada piedra de la muralla.">The first idea was simple. A garita in blue and white with wide gradients. It had a dome, a corbel and every stone in the wall.</p>
+        </div>
+        <div class="solo">
+          <figure><img src="images/garitas/garita-first.svg" width="480" height="720" loading="lazy" alt="The first garita, with an arched window and stone walls" data-es-alt="La primera garita, con ventana en arco y muros de piedra" /><figcaption data-es="El primer dibujo">The first drawing</figcaption></figure>
+        </div>
+      </section>
+      <section id="six" class="wrap round">
+        <div class="note">
+          <h2 data-es="Otras seis maneras de dibujarla">Six other ways to draw it</h2>
+          <p data-es="Antes de seguir quise verla con otros estilos. En algunas solo cambia la luz. La de ocho lados es otro edificio.">Before going further I wanted to see it in different looks. Some only change the light. The one with eight sides is a different building.</p>
+        </div>
+        <div class="six">
+          <figure class="night"><img src="images/garitas/garita-night.svg" width="480" height="720" loading="lazy" alt="Garita at night with a lamp inside" data-es-alt="Garita de noche con una lámpara adentro" /><figcaption data-es="De noche, con la lámpara prendida">Night, with a lamp on</figcaption></figure>
+          <figure class="sunset"><img src="images/garitas/garita-sunset.svg" width="480" height="720" loading="lazy" alt="Garita in warm sandstone" data-es-alt="Garita en piedra arenisca" /><figcaption data-es="Atardecer">Sunset</figcaption></figure>
+          <figure class="flat"><img src="images/garitas/garita-flat.svg" width="480" height="720" loading="lazy" alt="Garita in flat colors" data-es-alt="Garita en colores planos" /><figcaption data-es="Plana">Flat</figcaption></figure>
+          <figure class="badge"><img src="images/garitas/garita-badge.svg" width="480" height="480" loading="lazy" alt="Round badge with a garita above the sea" data-es-alt="Emblema redondo con una garita sobre el mar" /><figcaption data-es="Emblema">Badge</figcaption></figure>
+          <figure class="ink"><img src="images/garitas/garita-ink.svg" width="480" height="720" loading="lazy" alt="Garita as an ink drawing" data-es-alt="Garita dibujada en tinta" /><figcaption data-es="Tinta">Ink</figcaption></figure>
+          <figure class="faceted"><img src="images/garitas/garita-faceted.svg" width="480" height="720" loading="lazy" alt="Eight-sided garita with a pointed roof" data-es-alt="Garita de ocho lados con techo en punta" /><figcaption data-es="Ocho lados">Eight sides</figcaption></figure>
+        </div>
+      </section>
+      <section id="photo" class="wrap round">
+        <div class="note">
+          <h2 data-es="Entonces volví a una foto que tomé">Then I went back to a photo I took</h2>
+          <p data-es="Lo que tenía en mente era la garita en la esquina de una muralla larga, iluminada de anaranjado al anochecer. El dibujo se acercó. También tenía demasiado detalle para un espacio pequeño en una página.">What I had in mind was the garita on the corner of a long wall, lit up in orange at dusk. The drawing got close. It was also far too detailed for a small spot on a page.</p>
+        </div>
+        <div class="pair">
+          <figure><img src="images/garitas/photo.webp" width="1170" height="877" loading="lazy" alt="Garita on the corner of a fortress wall lit in orange at dusk" data-es-alt="Garita en la esquina de una muralla iluminada de anaranjado al anochecer" /><figcaption data-es="Mi foto, tomada con un iPhone 17 Pro Max">My photo, taken on an iPhone 17 Pro Max</figcaption></figure>
+          <figure><img src="images/garitas/garita-dusk.svg" width="1200" height="900" loading="lazy" alt="Drawing of the same garita and wall at dusk" data-es-alt="Dibujo de la misma garita y la muralla al anochecer" /><figcaption data-es="El dibujo">The drawing</figcaption></figure>
+        </div>
+      </section>
+      <section id="simple" class="wrap round">
+        <div class="note">
+          <h2 data-es="Dejar la esquina y quitar lo demás">Keep the corner, drop the rest</h2>
+          <p data-es="Me quedé con la esquina de la muralla de la foto y volví al azul y blanco. Después de eso, casi todo el trabajo fue la altura de la cúpula.">I kept the corner of the wall from the photo and went back to blue and white. After that, most of the work was the height of the dome.</p>
+        </div>
+        <div class="domes">
+          <figure><img src="images/garitas/garita-dome-124.svg" width="300" height="250" loading="lazy" alt="" /><figcaption data-es="Muy alta">Too tall</figcaption></figure>
+          <figure><img src="images/garitas/garita-dome-88.svg" width="300" height="250" loading="lazy" alt="" /><figcaption data-es="Todavía muy alta">Still too tall</figcaption></figure>
+          <figure><img src="images/garitas/garita-dome-60.svg" width="300" height="250" loading="lazy" alt="" /><figcaption data-es="Muy baja">Too low</figcaption></figure>
+          <figure class="pick"><img src="images/garitas/garita-dome-106.svg" width="300" height="250" loading="lazy" alt="" /><figcaption data-es="La primera, un poco más baja">The first one, a little shorter</figcaption></figure>
+        </div>
+      </section>
+      <section id="window" class="wrap round">
+        <div class="note">
+          <h2 data-es="Una ventanita, cinco intentos">One small window, five tries</h2>
+          <p data-es="El último cambio salió de pensar dónde estás parado. Una garita se mira desde abajo, así que debes ver la parte de arriba del hueco por debajo y uno de sus lados. El cuarto de atrás se queda oscuro.">The last change came from thinking about where you stand. You look up at a garita from below, so you should see the underside of the opening and one side of it. The room behind stays dark.</p>
+        </div>
+        <div class="windows">
+          <figure><img src="images/garitas/garita-window-slit.svg" width="164" height="128" loading="lazy" alt="" /><figcaption data-es="Ranura">Slit</figcaption></figure>
+          <figure><img src="images/garitas/garita-window-square.svg" width="164" height="128" loading="lazy" alt="" /><figcaption data-es="Cuadrada">Square</figcaption></figure>
+          <figure><img src="images/garitas/garita-window-rectangle.svg" width="164" height="128" loading="lazy" alt="" /><figcaption data-es="Rectángulo">Rectangle</figcaption></figure>
+          <figure><img src="images/garitas/garita-window-right.svg" width="164" height="128" loading="lazy" alt="" /><figcaption data-es="La luz en el lado equivocado">Light on the wrong side</figcaption></figure>
+          <figure class="pick"><img src="images/garitas/garita-window-below.svg" width="164" height="128" loading="lazy" alt="" /><figcaption data-es="Vista desde abajo">Seen from below</figcaption></figure>
+        </div>
+      </section>
+      <section id="surface" class="wrap round">
+        <div class="note">
+          <h2 data-es="Ladrillos o píxeles">Bricks or pixels</h2>
+          <p data-es="Le faltaba textura. Probé con ladrillos tenues y no me gustaron. El tramado funcionó. La sombra se hace con cuadritos de unos pocos azules, y la muralla se deshace donde termina. Los píxeles grandes funcionan mejor cuando la garita es pequeña, y los finos cuando es grande.">It needed some texture. I tried faint bricks and didn’t like them. Dithering did it. The shading is made of small squares in a few blues, and the wall breaks apart where it ends. Big pixels work better when the garita is small, and fine ones when it’s large.</p>
+        </div>
+        <div class="surfaces">
+          <figure><img src="images/garitas/garita-simple.svg" width="480" height="702" loading="lazy" alt="" /><figcaption data-es="Lisa">Smooth</figcaption></figure>
+          <figure><img src="images/garitas/garita-bricks.svg" width="480" height="702" loading="lazy" alt="" /><figcaption data-es="Ladrillos tenues">Faint bricks</figcaption></figure>
+          <figure class="pick"><img src="images/garitas/garita-dither-chunky.svg" width="480" height="700" loading="lazy" alt="" /><figcaption data-es="Píxeles grandes, para el pie de página">Big pixels, for the footer</figcaption></figure>
+          <figure class="pick"><img src="images/garitas/garita-dither-fine.svg" width="480" height="700" loading="lazy" alt="" /><figcaption data-es="Píxeles finos, para la página 404">Fine pixels, for the 404 page</figcaption></figure>
+        </div>
+      </section>
+      <section id="make" class="make">
+        <div class="wrap">
+          <canvas width="960" height="1400" role="img" aria-label="Your garita"></canvas>
+          <form>
+            <h2 data-es="Haz la tuya">Make your own</h2>
+            <p data-es="Cambia lo mismo que yo cambiaba.">Change what I kept changing.</p>
+            <label class="range"><span data-es="Altura de la cúpula">Dome height</span><input type="range" name="dome" min="40" max="150" value="106" /></label>
+            <fieldset><legend data-es="Píxeles">Pixels</legend><label><input type="radio" name="pixels" value="0" /><span data-es="Ninguno">None</span></label><label><input type="radio" name="pixels" value="5" checked /><span data-es="Finos">Fine</span></label><label><input type="radio" name="pixels" value="10" /><span data-es="Grandes">Big</span></label><label><input type="radio" name="pixels" value="20" /><span data-es="Enormes">Huge</span></label></fieldset>
+            <fieldset><legend data-es="Ventana">Window</legend><label><input type="radio" name="window" value="slit" /><span data-es="Ranura">Slit</span></label><label><input type="radio" name="window" value="square" /><span data-es="Cuadrada">Square</span></label><label><input type="radio" name="window" value="rectangle" checked /><span data-es="Rectángulo">Rectangle</span></label></fieldset>
+            <fieldset><legend data-es="Color">Color</legend><label><input type="radio" name="color" value="blue" checked /><span data-es="Azul">Blue</span></label><label><input type="radio" name="color" value="sunset" /><span data-es="Atardecer">Sunset</span></label><label><input type="radio" name="color" value="sea" /><span data-es="Verde mar">Sea green</span></label><label><input type="radio" name="color" value="ink" /><span data-es="Tinta">Ink</span></label></fieldset>
+            <button type="reset" class="secondary"><span data-es="Volver a la mía">Back to mine</span></button>
+          </form>
+        </div>
+      </section>
+      <section id="places" class="wrap round">
+        <div class="note">
+          <h2 data-es="Buscarle un lugar">Finding it a home</h2>
+          <p data-es="Empezó en el mapa de la página de inicio, donde se veía rara. Al pie de la página tiene una línea donde pararse. En la página 404 tiene espacio para ser grande.">It started on the homepage map, where it looked awkward. In the footer it has a line to stand on. On the 404 page it has room to be big.</p>
+        </div>
+        <div class="places">
+          <figure class="wide"><img src="images/garitas/place-404.webp" width="2800" height="1132" loading="lazy" alt="The 404 page with a large garita" data-es-alt="La página 404 con una garita grande" /><figcaption data-es="La página 404">The 404 page</figcaption></figure>
+          <figure><img src="images/garitas/place-footer.webp" width="1000" height="600" loading="lazy" alt="The homepage footer with the garita beside the contact links" data-es-alt="El pie de la página de inicio con la garita al lado de los enlaces de contacto" /><figcaption data-es="El pie de la página de inicio">The homepage footer</figcaption></figure>
+          <figure><img src="images/garitas/place-map.webp" width="1200" height="720" loading="lazy" alt="The garita standing on San Juan on the homepage map" data-es-alt="La garita sobre San Juan en el mapa de la página de inicio" /><figcaption data-es="En el mapa, antes de moverla">On the map, before I moved it</figcaption></figure>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div>
+          <h2><span data-es="Contacto">Get in touch</span></h2>
+          <a href="mailto:luisfj.velazquez@gmail.com"
+            >luisfj.velazquez@gmail.com
+            <svg
+              class="out"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/l-velazquez"
+            ><img src="images/logo/github.webp" alt="" />GitHub</a
+          ><a href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
+            ><img src="images/logo/linkedin.webp" alt="" />LinkedIn</a
+          ><a href="mailto:luisfj.velazquez@gmail.com"
+            ><svg
+              class="mail"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M2 5h20v14H2z M2 6l10 8L22 6" /></svg
+            ><span data-es="Correo">Email</span></a
+          >
+        </div>
+      </div>
+      <div class="wrap fine">
+        © 2026 Luis Fernando Javier Velázquez-Sosa
+        <a href="history/"><span data-es="Historia del portafolio">Portfolio history</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" role="img" aria-labelledby="garita-faceted-title">
+  <title id="garita-faceted-title">Eight-sided garita with a pointed roof</title>
+  <defs>
+    <linearGradient id="garita-faceted-s1" x2="0" y2="1"><stop stop-color="#d5f3ec"/><stop offset="1" stop-color="#a5dccf"/></linearGradient>
+    <linearGradient id="garita-faceted-s2" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#c5ebe3"/></linearGradient>
+    <linearGradient id="garita-faceted-s3" x2="0" y2="1"><stop stop-color="#4fa39a"/><stop offset="1" stop-color="#1b5f68"/></linearGradient>
+    <linearGradient id="garita-faceted-t1" x2="0" y2="1"><stop stop-color="#8fd0c4"/><stop offset="1" stop-color="#5fb0a6"/></linearGradient>
+    <linearGradient id="garita-faceted-t2" x2="0" y2="1"><stop stop-color="#e9faf6"/><stop offset="1" stop-color="#8fd0c4"/></linearGradient>
+    <linearGradient id="garita-faceted-t3" x2="0" y2="1"><stop stop-color="#2b7a7c"/><stop offset="1" stop-color="#103d48"/></linearGradient>
+    <linearGradient id="garita-faceted-r1" x2="0" y2="1"><stop stop-color="#5fb8b0"/><stop offset="1" stop-color="#1f7f86"/></linearGradient>
+    <linearGradient id="garita-faceted-r2" x2="0" y2="1"><stop stop-color="#a8e6dc"/><stop offset="1" stop-color="#2f8f93"/></linearGradient>
+    <linearGradient id="garita-faceted-r3" x2="0" y2="1"><stop stop-color="#1f6c75"/><stop offset="1" stop-color="#0c2f3a"/></linearGradient>
+  </defs>
+  <path fill="url(#garita-faceted-s1)" d="M16 456L240 480V720L16 690Z"/>
+  <path fill="url(#garita-faceted-s3)" d="M464 456L240 480V720L464 690Z"/>
+  <path fill="#f3fcfa" d="M16 456L240 480V496L16 472Z"/>
+  <path fill="#6dbab0" d="M464 456L240 480V496L464 472Z"/>
+  <g>
+    <path fill="url(#garita-faceted-s1)" d="M188.0 604.0L218.2 609.2L238.7 664.3L237.0 664.0Z"/>
+    <path fill="url(#garita-faceted-s2)" d="M218.2 609.2L261.8 609.2L241.3 664.3L238.7 664.3Z"/>
+    <path fill="url(#garita-faceted-s3)" d="M261.8 609.2L292.0 604.0L243.0 664.0L241.3 664.3Z"/>
+    <path fill="url(#garita-faceted-t1)" d="M180.0 590.0L214.8 596.0L214.8 612.0L180.0 606.0Z"/>
+    <path fill="url(#garita-faceted-t2)" d="M214.8 596.0L265.2 596.0L265.2 612.0L214.8 612.0Z"/>
+    <path fill="url(#garita-faceted-t3)" d="M265.2 596.0L300.0 590.0L300.0 606.0L265.2 612.0Z"/>
+    <path fill="url(#garita-faceted-s1)" d="M128.0 518.0L193.0 529.2L217.3 599.4L186.0 594.0Z"/>
+    <path fill="url(#garita-faceted-s2)" d="M193.0 529.2L287.0 529.2L262.7 599.4L217.3 599.4Z"/>
+    <path fill="url(#garita-faceted-s3)" d="M287.0 529.2L352.0 518.0L294.0 594.0L262.7 599.4Z"/>
+    <path fill="url(#garita-faceted-s1)" d="M110.0 498.0L185.4 511.0L193.0 531.2L128.0 520.0Z"/>
+    <path fill="url(#garita-faceted-s2)" d="M185.4 511.0L294.6 511.0L287.0 531.2L193.0 531.2Z"/>
+    <path fill="url(#garita-faceted-s3)" d="M294.6 511.0L370.0 498.0L352.0 520.0L287.0 531.2Z"/>
+    <path fill="url(#garita-faceted-t1)" d="M108.0 474.0L184.6 487.2L184.6 513.2L108.0 500.0Z"/>
+    <path fill="url(#garita-faceted-t2)" d="M184.6 487.2L295.4 487.2L295.4 513.2L184.6 513.2Z"/>
+    <path fill="url(#garita-faceted-t3)" d="M295.4 487.2L372.0 474.0L372.0 500.0L295.4 513.2Z"/>
+    <path fill="url(#garita-faceted-s1)" d="M140.0 270.0L198.0 280.0L195.5 492.6L134.0 482.0Z"/>
+    <path fill="url(#garita-faceted-s2)" d="M198.0 280.0L282.0 280.0L284.5 492.6L195.5 492.6Z"/>
+    <path fill="url(#garita-faceted-s3)" d="M282.0 280.0L340.0 270.0L346.0 482.0L284.5 492.6Z"/>
+    <path fill="url(#garita-faceted-s1)" d="M122.0 256.0L190.4 267.8L196.3 284.4L136.0 274.0Z"/>
+    <path fill="url(#garita-faceted-s2)" d="M190.4 267.8L289.6 267.8L283.7 284.4L196.3 284.4Z"/>
+    <path fill="url(#garita-faceted-s3)" d="M289.6 267.8L358.0 256.0L344.0 274.0L283.7 284.4Z"/>
+    <path fill="url(#garita-faceted-t1)" d="M102.0 232.0L182.0 245.8L182.0 269.8L102.0 256.0Z"/>
+    <path fill="url(#garita-faceted-t2)" d="M182.0 245.8L298.0 245.8L298.0 269.8L182.0 269.8Z"/>
+    <path fill="url(#garita-faceted-t3)" d="M298.0 245.8L378.0 232.0L378.0 256.0L298.0 269.8Z"/>
+    <path fill="url(#garita-faceted-r1)" d="M233.0 74.0L237.1 74.7L185.4 245.0L110.0 232.0Z"/>
+    <path fill="url(#garita-faceted-r2)" d="M237.1 74.7L242.9 74.7L294.6 245.0L185.4 245.0Z"/>
+    <path fill="url(#garita-faceted-r3)" d="M242.9 74.7L247.0 74.0L370.0 232.0L294.6 245.0Z"/>
+    <path fill="#0c2f3a" d="M216 428V340L240 312L264 340V428Z"/>
+    <path fill="#fff" fill-opacity=".8" d="M206 428H274V438H206Z"/>
+    <path fill="#0c2f3a" d="M156 352L170 344V414L156 412Z"/>
+    <path fill="#0c2f3a" d="M324 352L310 344V414L324 412Z"/>
+    <path fill="url(#garita-faceted-r1)" d="M240 34L224 56L240 62Z"/><path fill="url(#garita-faceted-r3)" d="M240 34L256 56L240 62Z"/>
+    <path fill="url(#garita-faceted-t2)" d="M224 56L240 80V62Z"/><path fill="url(#garita-faceted-t3)" d="M256 56L240 80V62Z"/>
+    <path fill="url(#garita-faceted-r1)" d="M240 6L234 38H240Z"/><path fill="url(#garita-faceted-r3)" d="M240 6L246 38H240Z"/>
+  </g>
+</svg>

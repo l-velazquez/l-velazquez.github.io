@@ -35,6 +35,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://l-velazquez.com/es/facturando.html" />
   </url>
   <url>
+    <loc>https://l-velazquez.com/garitas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://l-velazquez.com/garitas.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://l-velazquez.com/es/garitas.html" />
+  </url>
+  <url>
+    <loc>https://l-velazquez.com/es/garitas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://l-velazquez.com/garitas.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://l-velazquez.com/es/garitas.html" />
+  </url>
+  <url>
     <loc>https://l-velazquez.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://l-velazquez.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://l-velazquez.com/es/" />

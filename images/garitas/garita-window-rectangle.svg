@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="158 236 164 128" role="img" aria-labelledby="garita-window-rectangle-title">
+  <title id="garita-window-rectangle-title">Rectangular window</title>
+  <defs>
+    <linearGradient id="garita-window-rectangle-stone">
+      <stop offset="0" stop-color="#c3def7"/>
+      <stop offset=".35" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#7db3e6"/>
+    </linearGradient>
+    <linearGradient id="garita-window-rectangle-blue">
+      <stop offset="0" stop-color="#4b96da"/>
+      <stop offset="1" stop-color="#14508a"/>
+    </linearGradient>
+    <linearGradient id="garita-window-rectangle-base">
+      <stop offset="0" stop-color="#8fc0ec"/>
+      <stop offset=".35" stop-color="#d9ebfb"/>
+      <stop offset="1" stop-color="#7db3e6"/>
+    </linearGradient>
+    <linearGradient id="garita-window-rectangle-wall">
+      <stop offset="0" stop-color="#4b96da"/>
+      <stop offset=".6" stop-color="#1f66a6"/>
+      <stop offset="1" stop-color="#1f66a6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="garita-window-rectangle-parapet">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#a9d0f3"/>
+      <stop offset="1" stop-color="#7db3e6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="garita">
+    <path fill="url(#garita-window-rectangle-base)" d="M130 420C118 462 146 484 172 500C200 518 204 560 240 600C276 560 280 518 308 500C334 484 362 462 350 420Z"/>
+    <path fill="url(#garita-window-rectangle-stone)" d="M156 214H324V404H156Z"/>
+    <rect x="130" y="398" width="220" height="30" rx="8" fill="url(#garita-window-rectangle-blue)"/>
+    <path fill="url(#garita-window-rectangle-blue)" d="M150 206C150 143 188 105 240 100C292 105 330 143 330 206Z"/>
+    <rect x="132" y="198" width="216" height="30" rx="15" fill="url(#garita-window-rectangle-stone)"/>
+    <rect x="218" y="84" width="44" height="22" rx="6" fill="url(#garita-window-rectangle-stone)"/>
+    <circle cx="240" cy="64" r="22" fill="url(#garita-window-rectangle-blue)"/>
+    <rect x="221" y="272" width="38" height="70" rx="6" fill="#103d6b"/>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="garita-badge-title">
+  <title id="garita-badge-title">Round badge with a garita above the sea</title>
+  <defs>
+    <linearGradient id="garita-badge-sky" x2="0" y2="1"><stop stop-color="#0f4a86"/><stop offset=".55" stop-color="#4b9be0"/><stop offset=".8" stop-color="#d9eeff"/></linearGradient>
+    <clipPath id="garita-badge-disc"><circle cx="240" cy="240" r="212"/></clipPath>
+    <mask id="garita-badge-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="720">
+      <path fill="#fff" d="M220 634L232 656A8 1.0 0 0 0 248 656L260 634A20 2.6 0 0 0 220 634Z"/>
+      <path fill="#fff" d="M194 602L214 634A26 3.4 0 0 0 266 634L286 602A46 6.0 0 0 0 194 602Z"/>
+      <path fill="#fff" d="M186 588L186 604A54 7.0 0 0 0 294 604L294 588A54 7.0 0 0 0 186 588Z"/>
+      <path fill="#fff" d="M158 552L188 588A52 6.8 0 0 0 292 588L322 552A82 10.7 0 0 0 158 552Z"/>
+      <path fill="#fff" d="M146 536L146 554A94 12.2 0 0 0 334 554L334 536A94 12.2 0 0 0 146 536Z"/>
+      <path fill="#fff" d="M118 496L150 536A90 11.7 0 0 0 330 536L362 496A122 15.9 0 0 0 118 496Z"/>
+      <path fill="#fff" d="M104 474L104 498A136 17.7 0 0 0 376 498L376 474A136 17.7 0 0 0 104 474Z"/>
+      <path fill="#fff" d="M136 262L136 474A104 13.5 0 0 0 344 474L344 262A104 13.5 0 0 0 136 262Z"/>
+      <path fill="#fff" d="M104 228L104 254A136 17.7 0 0 0 376 254L376 228A136 17.7 0 0 0 104 228Z"/>
+      <path fill="#fff" d="M124 228C124 150 176 106 240 92C304 106 356 150 356 228A116 15 0 0 1 124 228Z"/>
+      <path fill="#fff" d="M216 84H264L270 98Q240 106 210 98ZM231 66H249L254 86H226ZM240 8Q243 24 250 36H230Q237 24 240 8Z"/>
+      <circle cx="240" cy="50" r="20" fill="k"/>
+      <path fill="#fff" d="M214 420V339A26 26 0 0 1 266 339V420ZM150 344Q155 334 160 346V408L150 406ZM330 344Q325 334 320 346V408L330 406Z"/>
+      <path fill="#fff" d="M202 418H278V430H202Z"/>
+    </mask>
+  </defs>
+  <circle cx="240" cy="240" r="236" fill="#10243a"/>
+  <circle cx="240" cy="240" r="224" fill="#fff"/>
+  <g clip-path="url(#garita-badge-disc)">
+    <path fill="url(#garita-badge-sky)" d="M0 0H480V480H0Z"/>
+    <circle cx="120" cy="214" r="42" fill="#ffd27a"/>
+    <path fill="#2f7cc0" d="M0 330Q30 314 60 330T120 330T180 330T240 330T300 330T360 330T420 330T480 330V480H0Z"/>
+    <path fill="#1767ad" d="M0 368Q30 352 60 368T120 368T180 368T240 368T300 368T360 368T420 368T480 368V480H0Z"/>
+    <path fill="#10406f" d="M480 312L272 338V480H480Z"/>
+    <path fill="#5fa2de" d="M480 312L272 338V352L480 326Z"/>
+    <g transform="translate(118 46) scale(.64)">
+    <path fill="#a9d0f3" d="M220 634L232 656A8 1.0 0 0 0 248 656L260 634A20 2.6 0 0 0 220 634Z"/>
+    <path fill="#f4f9ff" d="M194 602L214 634A26 3.4 0 0 0 266 634L286 602A46 6.0 0 0 0 194 602Z"/>
+    <path fill="#a9d0f3" d="M186 588L186 604A54 7.0 0 0 0 294 604L294 588A54 7.0 0 0 0 186 588Z"/>
+    <path fill="#f4f9ff" d="M158 552L188 588A52 6.8 0 0 0 292 588L322 552A82 10.7 0 0 0 158 552Z"/>
+    <path fill="#a9d0f3" d="M146 536L146 554A94 12.2 0 0 0 334 554L334 536A94 12.2 0 0 0 146 536Z"/>
+    <path fill="#f4f9ff" d="M118 496L150 536A90 11.7 0 0 0 330 536L362 496A122 15.9 0 0 0 118 496Z"/>
+    <path fill="#a9d0f3" d="M104 474L104 498A136 17.7 0 0 0 376 498L376 474A136 17.7 0 0 0 104 474Z"/>
+    <path fill="#f4f9ff" d="M136 262L136 474A104 13.5 0 0 0 344 474L344 262A104 13.5 0 0 0 136 262Z"/>
+    <path fill="#a9d0f3" d="M104 228L104 254A136 17.7 0 0 0 376 254L376 228A136 17.7 0 0 0 104 228Z"/>
+    <path fill="#e8f3fe" d="M124 228C124 150 176 106 240 92C304 106 356 150 356 228A116 15 0 0 1 124 228Z"/>
+    <path fill="#a9d0f3" d="M216 84H264L270 98Q240 106 210 98ZM231 66H249L254 86H226ZM240 8Q243 24 250 36H230Q237 24 240 8Z"/>
+    <circle cx="240" cy="50" r="20" fill="#e8f3fe"/>
+    <path fill="#10243a" d="M214 420V339A26 26 0 0 1 266 339V420ZM150 344Q155 334 160 346V408L150 406ZM330 344Q325 334 320 346V408L330 406Z"/>
+    <path fill="#a9d0f3" d="M202 418H278V430H202Z"/>
+      <path fill="#1767ad" fill-opacity=".32" mask="url(#garita-badge-shape)" d="M276 0H480V720H276Z"/>
+    </g>
+    <path fill="#103d6b" d="M0 418Q30 402 60 418T120 418T180 418T240 418T300 418T360 418T420 418T480 418V480H0Z"/>
+  </g>
+</svg>

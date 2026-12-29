@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" role="img" aria-labelledby="garita-sunset-title">
+  <title id="garita-sunset-title">Garita in warm sandstone at sunset</title>
+  <defs>
+    <linearGradient id="garita-sunset-stone">
+      <stop offset="0" stop-color="#f2bd85"/>
+      <stop offset=".28" stop-color="#fff3d9"/>
+      <stop offset=".62" stop-color="#e59a63"/>
+      <stop offset=".9" stop-color="#9c4a45"/>
+      <stop offset="1" stop-color="#bd6450"/>
+    </linearGradient>
+    <linearGradient id="garita-sunset-trim">
+      <stop offset="0" stop-color="#dc8f5c"/>
+      <stop offset=".28" stop-color="#ffe9c4"/>
+      <stop offset=".62" stop-color="#cd7650"/>
+      <stop offset=".9" stop-color="#6f2f42"/>
+      <stop offset="1" stop-color="#a85049"/>
+    </linearGradient>
+    <linearGradient id="garita-sunset-lip">
+      <stop offset="0" stop-color="#ffe2b8"/>
+      <stop offset=".35" stop-color="#fff3d9"/>
+      <stop offset="1" stop-color="#c9744f"/>
+    </linearGradient>
+    <radialGradient id="garita-sunset-dome" cx=".32" cy=".34" r=".8">
+      <stop offset="0" stop-color="#fff3d9"/>
+      <stop offset=".3" stop-color="#f7a072"/>
+      <stop offset=".65" stop-color="#d1503f"/>
+      <stop offset="1" stop-color="#742441"/>
+    </radialGradient>
+    <linearGradient id="garita-sunset-shade" x2="0" y2="1">
+      <stop offset="0" stop-color="#a4483f" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#a4483f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="garita-sunset-opening">
+      <stop offset="0" stop-color="#3a1730"/>
+      <stop offset="1" stop-color="#7d3546"/>
+    </linearGradient>
+    <linearGradient id="garita-sunset-wall-light" x2="1" y2=".3">
+      <stop offset="0" stop-color="#fbdcae"/>
+      <stop offset="1" stop-color="#e8a268"/>
+    </linearGradient>
+    <linearGradient id="garita-sunset-wall-dark">
+      <stop offset="0" stop-color="#bd6450"/>
+      <stop offset="1" stop-color="#6f2f42"/>
+    </linearGradient>
+    <linearGradient id="garita-sunset-fade" x2="0" y2="1">
+      <stop offset=".45" stop-color="#fff3d9"/>
+      <stop offset="1" stop-color="#fff3d9" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="garita-sunset-wall-mask" maskUnits="userSpaceOnUse" x="0" y="440" width="480" height="280">
+      <path fill="url(#garita-sunset-fade)" d="M0 440H480V720H0Z"/>
+    </mask>
+  </defs>
+
+  <g id="wall" mask="url(#garita-sunset-wall-mask)">
+    <path fill="url(#garita-sunset-wall-light)" d="M20 462L240 490V720H4Z"/>
+    <path fill="url(#garita-sunset-wall-dark)" d="M460 462L240 490V720H476Z"/>
+    <path fill="#f7c78f" d="M16 450L240 478V494L16 466Z"/>
+    <path fill="#c9744f" d="M464 450L240 478V494L464 466Z"/>
+    <g fill="none" stroke-width="2">
+      <path stroke="#c9744f" stroke-opacity=".45" d="M16 512L240 540M13 558L240 586M10 604L240 632M7 650L240 678M70 519V565M110 570V616M50 563V609M75 612V658M150 621V667"/>
+      <path stroke="#ffd9a8" stroke-opacity=".28" d="M464 512L240 540M467 558L240 586M470 604L240 632M473 650L240 678M410 519V565M370 570V616M430 563V609M405 612V658M330 621V667"/>
+    </g>
+  </g>
+
+  <g id="corbel">
+    <path fill="url(#garita-sunset-trim)" d="M220 634Q214 645 234 656A6 0.8 0 0 0 246 656Q266 645 260 634A20 2.6 0 0 0 220 634Z"/>
+    <path fill="url(#garita-sunset-stone)" d="M196 600L216 632A24 3.1 0 0 0 264 632L284 600A44 5.7 0 0 0 196 600Z"/>
+    <path fill="url(#garita-sunset-trim)" d="M190 588Q185 595 190 602A50 6.5 0 0 0 290 602Q295 595 290 588A50 6.5 0 0 0 190 588Z"/>
+    <ellipse cx="240" cy="588" rx="50" ry="6.5" fill="url(#garita-sunset-lip)"/>
+    <path fill="url(#garita-sunset-stone)" d="M160 550L190 588A50 6.5 0 0 0 290 588L320 550A80 10.4 0 0 0 160 550Z"/>
+    <path fill="url(#garita-sunset-trim)" d="M152 536Q146 544 152 552A88 11.4 0 0 0 328 552Q334 544 328 536A88 11.4 0 0 0 152 536Z"/>
+    <ellipse cx="240" cy="536" rx="88" ry="11.4" fill="url(#garita-sunset-lip)"/>
+    <path fill="url(#garita-sunset-stone)" d="M118 496L152 536A88 11.4 0 0 0 328 536L362 496A122 15.9 0 0 0 118 496Z"/>
+    <path fill="url(#garita-sunset-trim)" d="M110 474Q103 485 110 496A130 16.9 0 0 0 370 496Q377 485 370 474A130 16.9 0 0 0 110 474Z"/>
+    <ellipse cx="240" cy="474" rx="130" ry="16.9" fill="url(#garita-sunset-lip)"/>
+  </g>
+
+  <g id="body">
+    <path fill="url(#garita-sunset-stone)" d="M136 262L136 474A104 13.5 0 0 0 344 474L344 262A104 13.5 0 0 0 136 262Z"/>
+    <path fill="url(#garita-sunset-shade)" d="M136 262V300A104 13.5 0 0 0 344 300V262Z"/>
+    <path fill="none" stroke="#9c4a45" stroke-opacity=".3" stroke-width="2" d="M136 318A104 13.5 0 0 0 344 318M136 354A104 13.5 0 0 0 344 354M136 390A104 13.5 0 0 0 344 390M136 426A104 13.5 0 0 0 344 426M160 290.6v36M300 293.0v36M182 329.2v36M324 326.0v36M156 362.0v36M304 364.6v36M180 401.0v36M326 397.6v36M156 434.0v36M220 439.2v36M290 437.8v36"/>
+    <path fill="url(#garita-sunset-trim)" d="M208 424V338A32 32 0 0 1 272 338V424Q240 428 208 424Z"/>
+    <path fill="url(#garita-sunset-opening)" d="M219 418V339A21 21 0 0 1 261 339V418Q240 421 219 418Z"/>
+    <path fill="#fff3d9" fill-opacity=".85" d="M204 420Q240 426 276 420V430Q240 436 204 430Z"/>
+    <path fill="url(#garita-sunset-opening)" d="M150 344Q155 334 160 346V408L150 406Z"/>
+    <path fill="url(#garita-sunset-opening)" d="M330 344Q325 334 320 346V408L330 406Z"/>
+  </g>
+
+  <g id="roof">
+    <path fill="url(#garita-sunset-stone)" d="M124 250L132 264A108 14.0 0 0 0 348 264L356 250A116 15.1 0 0 0 124 250Z"/>
+    <path fill="url(#garita-sunset-trim)" d="M110 228Q103 239 110 250A130 16.9 0 0 0 370 250Q377 239 370 228A130 16.9 0 0 0 110 228Z"/>
+    <ellipse cx="240" cy="228" rx="130" ry="16.9" fill="url(#garita-sunset-lip)"/>
+    <path fill="url(#garita-sunset-dome)" d="M124 228C124 150 176 106 240 92C304 106 356 150 356 228A116 15 0 0 1 124 228Z"/>
+    <path fill="none" stroke="#fff3d9" stroke-opacity=".3" stroke-width="2" d="M240 92C196 118 176 170 178 240M240 92C284 118 304 170 302 240"/>
+    <path fill="url(#garita-sunset-trim)" d="M216 84Q207 91 210 98A30 3.9 0 0 0 270 98Q273 91 264 84A24 3.1 0 0 0 216 84Z"/>
+    <ellipse cx="240" cy="84" rx="24" ry="3.1" fill="url(#garita-sunset-lip)"/>
+    <path fill="url(#garita-sunset-stone)" d="M231 66L226 84A14 1.8 0 0 0 254 84L249 66A9 1.2 0 0 0 231 66Z"/>
+    <circle cx="240" cy="50" r="20" fill="url(#garita-sunset-dome)"/>
+    <path fill="url(#garita-sunset-stone)" d="M240 8Q243 24 248 32A8 3 0 0 1 232 32Q237 24 240 8Z"/>
+  </g>
+</svg>

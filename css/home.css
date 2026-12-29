@@ -87,6 +87,26 @@ canvas.waves {
   margin: 10px 0 12px;
 }
 
+/* The garita stands on the footer's dividing line, beside the contact links.
+   Its drawing is 48 squares wide, so its width is a multiple of 48px. */
+footer .lookout {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 44px;
+}
+.lookout .garita {
+  --width: 144px;
+  align-self: end;
+  margin-left: -3px;
+}
+.lookout .social {
+  margin-top: 18px;
+}
+footer .lookout + .fine {
+  margin-top: 0;
+}
+
 .fine .clock {
   color: var(--ink);
   white-space: nowrap;
@@ -120,6 +140,46 @@ footer .fine .clock {
 @media (max-width: 700px) {
   footer .fine .clock {
     margin-left: 0;
+  }
+}
+/* Phones keep the garita beside the links, with both a little smaller. */
+@media (max-width: 520px) {
+  footer .lookout {
+    gap: 14px;
+  }
+  .lookout .garita {
+    --width: 96px;
+    margin-left: -2px;
+  }
+  .lookout > div {
+    flex: 1;
+    padding-bottom: 14px;
+  }
+  .lookout h2 {
+    margin-bottom: 4px;
+  }
+  .lookout a {
+    font-size: clamp(14px, 4.2vw, 17px);
+    white-space: nowrap;
+    min-height: 36px;
+  }
+  .lookout .social {
+    margin-top: 0;
+  }
+  /* Without this, the tap areas of the address and these links overlap. */
+  .lookout .social a {
+    margin-block: 0;
+  }
+  /* The address above already opens an email. */
+  .lookout .social a:last-child {
+    display: none;
+  }
+  footer .lookout + .fine {
+    flex-direction: row;
+    gap: 2px 18px;
+  }
+  .lookout + .fine a {
+    min-height: 32px;
   }
 }
 /* On phones the photo sits beside the heading and the text gets the full width. */

@@ -404,12 +404,68 @@ footer h2 {
   color: var(--body);
 }
 /* Keep Mona clear of the intro text and Culebra on screen. */
-/* The 404 copy is short, so reserve room for the whole map beside it. */
+/* The garita opens the page about how it was drawn. Its width is a multiple of
+   48px to keep the pixels even. The link leaves out the empty left quarter of
+   the drawing, so it never covers what is beside it. */
+.garita {
+  --width: 288px;
+  display: block;
+  width: calc(var(--width) * 0.75);
+}
+.garita img {
+  display: block;
+  width: var(--width);
+  max-width: none;
+  height: auto;
+  margin-left: calc(var(--width) * -0.25);
+  pointer-events: none;
+  transform-origin: 60% 100%;
+}
+.garita span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* It stands a little taller when you find it. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .garita img {
+    transition: transform 0.2s var(--ease-out);
+  }
+  .garita:hover img {
+    transform: scale(1.04);
+  }
+}
+.not-found .garita {
+  position: absolute;
+  right: 14%;
+  bottom: 0;
+}
+/* The 404 copy is short, so reserve room for the whole garita beside it. */
 @media (min-width: 801px) {
   .not-found .intro {
     display: grid;
     align-items: center;
     min-height: 480px;
+  }
+}
+@media (max-width: 800px) {
+  /* These outrank the phone layout below, where the map follows the text. */
+  .not-found .intro {
+    min-height: 340px;
+  }
+  .not-found .copy {
+    width: 58%;
+  }
+  .not-found .atlas {
+    position: absolute;
+    top: 60%;
+    margin: 0;
+  }
+  .not-found .garita {
+    --width: 192px;
+    right: 0;
   }
 }
 @media (min-width: 701px) and (max-width: 1150px) {
