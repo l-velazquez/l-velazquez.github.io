@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 14 300 250" role="img" aria-labelledby="garita-dome-124-title">
+  <title id="garita-dome-124-title">Garita dome, 124 units tall</title>
+  <defs>
+    <linearGradient id="garita-dome-124-stone">
+      <stop offset="0" stop-color="#c3def7"/>
+      <stop offset=".35" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#7db3e6"/>
+    </linearGradient>
+    <linearGradient id="garita-dome-124-blue">
+      <stop offset="0" stop-color="#4b96da"/>
+      <stop offset="1" stop-color="#14508a"/>
+    </linearGradient>
+    <linearGradient id="garita-dome-124-base">
+      <stop offset="0" stop-color="#8fc0ec"/>
+      <stop offset=".35" stop-color="#d9ebfb"/>
+      <stop offset="1" stop-color="#7db3e6"/>
+    </linearGradient>
+    <linearGradient id="garita-dome-124-wall">
+      <stop offset="0" stop-color="#4b96da"/>
+      <stop offset=".6" stop-color="#1f66a6"/>
+      <stop offset="1" stop-color="#1f66a6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="garita-dome-124-parapet">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#a9d0f3"/>
+      <stop offset="1" stop-color="#7db3e6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="garita">
+    <path fill="url(#garita-dome-124-base)" d="M130 420C118 462 146 484 172 500C200 518 204 560 240 600C276 560 280 518 308 500C334 484 362 462 350 420Z"/>
+    <path fill="url(#garita-dome-124-stone)" d="M156 214H324V404H156Z"/>
+    <rect x="130" y="398" width="220" height="30" rx="8" fill="url(#garita-dome-124-blue)"/>
+    <path fill="url(#garita-dome-124-blue)" d="M150 206C150 132 188 87 240 82C292 87 330 132 330 206Z"/>
+    <rect x="132" y="198" width="216" height="30" rx="15" fill="url(#garita-dome-124-stone)"/>
+    <rect x="218" y="66" width="44" height="22" rx="6" fill="url(#garita-dome-124-stone)"/>
+    <circle cx="240" cy="46" r="22" fill="url(#garita-dome-124-blue)"/>
+  </g>
+  <g id="wall">
+    <path fill="url(#garita-dome-124-parapet)" d="M304 346L480 316V400L286 428Z"/>
+    <path fill="url(#garita-dome-124-wall)" d="M286 428L480 400V720H204L236 590Z"/>
+  </g>
+</svg>

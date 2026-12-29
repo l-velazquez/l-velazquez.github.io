@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" role="img" aria-labelledby="garita-night-title">
+  <title id="garita-night-title">Garita at night with a lamp inside</title>
+  <defs>
+    <linearGradient id="garita-night-stone">
+      <stop offset="0" stop-color="#3f6da3"/>
+      <stop offset=".28" stop-color="#a9c8ec"/>
+      <stop offset=".62" stop-color="#274f82"/>
+      <stop offset=".9" stop-color="#0f2747"/>
+      <stop offset="1" stop-color="#23497a"/>
+    </linearGradient>
+    <linearGradient id="garita-night-trim">
+      <stop offset="0" stop-color="#2f5b90"/>
+      <stop offset=".28" stop-color="#86acd8"/>
+      <stop offset=".62" stop-color="#1f4576"/>
+      <stop offset=".9" stop-color="#0a1c36"/>
+      <stop offset="1" stop-color="#1d3f6b"/>
+    </linearGradient>
+    <linearGradient id="garita-night-lip">
+      <stop offset="0" stop-color="#7fa6d3"/>
+      <stop offset=".35" stop-color="#a9c8ec"/>
+      <stop offset="1" stop-color="#2a5488"/>
+    </linearGradient>
+    <radialGradient id="garita-night-dome" cx=".32" cy=".34" r=".8">
+      <stop offset="0" stop-color="#a9c8ec"/>
+      <stop offset=".3" stop-color="#6f9bcd"/>
+      <stop offset=".65" stop-color="#1f4576"/>
+      <stop offset="1" stop-color="#0a1c36"/>
+    </radialGradient>
+    <linearGradient id="garita-night-shade" x2="0" y2="1">
+      <stop offset="0" stop-color="#081629" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#081629" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="garita-night-opening" cx=".5" cy=".62" r=".7">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset=".45" stop-color="#ffc857"/>
+      <stop offset="1" stop-color="#e0781f"/>
+    </radialGradient>
+    <radialGradient id="garita-night-glow">
+      <stop offset="0" stop-color="#ffc857" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#ffb03a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="garita-night-wall-light" x2="1" y2=".3">
+      <stop offset="0" stop-color="#4a78ad"/>
+      <stop offset="1" stop-color="#234877"/>
+    </linearGradient>
+    <linearGradient id="garita-night-wall-dark">
+      <stop offset="0" stop-color="#23497a"/>
+      <stop offset="1" stop-color="#0a1c36"/>
+    </linearGradient>
+    <linearGradient id="garita-night-fade" x2="0" y2="1">
+      <stop offset=".45" stop-color="#8fb4de"/>
+      <stop offset="1" stop-color="#8fb4de" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="garita-night-wall-mask" maskUnits="userSpaceOnUse" x="0" y="440" width="480" height="280">
+      <path fill="url(#garita-night-fade)" d="M0 440H480V720H0Z"/>
+    </mask>
+  </defs>
+
+  <g id="wall" mask="url(#garita-night-wall-mask)">
+    <path fill="url(#garita-night-wall-light)" d="M20 462L240 490V720H4Z"/>
+    <path fill="url(#garita-night-wall-dark)" d="M460 462L240 490V720H476Z"/>
+    <path fill="#6d98c9" d="M16 450L240 478V494L16 466Z"/>
+    <path fill="#2c5588" d="M464 450L240 478V494L464 466Z"/>
+    <g fill="none" stroke-width="2">
+      <path stroke="#2a5488" stroke-opacity=".45" d="M16 512L240 540M13 558L240 586M10 604L240 632M7 650L240 678M70 519V565M110 570V616M50 563V609M75 612V658M150 621V667"/>
+      <path stroke="#6d98c9" stroke-opacity=".28" d="M464 512L240 540M467 558L240 586M470 604L240 632M473 650L240 678M410 519V565M370 570V616M430 563V609M405 612V658M330 621V667"/>
+    </g>
+  </g>
+
+  <g id="corbel">
+    <path fill="url(#garita-night-trim)" d="M220 634Q214 645 234 656A6 0.8 0 0 0 246 656Q266 645 260 634A20 2.6 0 0 0 220 634Z"/>
+    <path fill="url(#garita-night-stone)" d="M196 600L216 632A24 3.1 0 0 0 264 632L284 600A44 5.7 0 0 0 196 600Z"/>
+    <path fill="url(#garita-night-trim)" d="M190 588Q185 595 190 602A50 6.5 0 0 0 290 602Q295 595 290 588A50 6.5 0 0 0 190 588Z"/>
+    <ellipse cx="240" cy="588" rx="50" ry="6.5" fill="url(#garita-night-lip)"/>
+    <path fill="url(#garita-night-stone)" d="M160 550L190 588A50 6.5 0 0 0 290 588L320 550A80 10.4 0 0 0 160 550Z"/>
+    <path fill="url(#garita-night-trim)" d="M152 536Q146 544 152 552A88 11.4 0 0 0 328 552Q334 544 328 536A88 11.4 0 0 0 152 536Z"/>
+    <ellipse cx="240" cy="536" rx="88" ry="11.4" fill="url(#garita-night-lip)"/>
+    <path fill="url(#garita-night-stone)" d="M118 496L152 536A88 11.4 0 0 0 328 536L362 496A122 15.9 0 0 0 118 496Z"/>
+    <path fill="url(#garita-night-trim)" d="M110 474Q103 485 110 496A130 16.9 0 0 0 370 496Q377 485 370 474A130 16.9 0 0 0 110 474Z"/>
+    <ellipse cx="240" cy="474" rx="130" ry="16.9" fill="url(#garita-night-lip)"/>
+  </g>
+
+  <g id="body">
+    <path fill="url(#garita-night-stone)" d="M136 262L136 474A104 13.5 0 0 0 344 474L344 262A104 13.5 0 0 0 136 262Z"/>
+    <path fill="url(#garita-night-shade)" d="M136 262V300A104 13.5 0 0 0 344 300V262Z"/>
+    <path fill="none" stroke="#0f2747" stroke-opacity=".3" stroke-width="2" d="M136 318A104 13.5 0 0 0 344 318M136 354A104 13.5 0 0 0 344 354M136 390A104 13.5 0 0 0 344 390M136 426A104 13.5 0 0 0 344 426M160 290.6v36M300 293.0v36M182 329.2v36M324 326.0v36M156 362.0v36M304 364.6v36M180 401.0v36M326 397.6v36M156 434.0v36M220 439.2v36M290 437.8v36"/>
+    <path fill="url(#garita-night-glow)" d="M136 270H344V474H136Z"/>
+    <path fill="url(#garita-night-trim)" d="M208 424V338A32 32 0 0 1 272 338V424Q240 428 208 424Z"/>
+    <path fill="url(#garita-night-opening)" d="M219 418V339A21 21 0 0 1 261 339V418Q240 421 219 418Z"/>
+    <path fill="#ffd98a" fill-opacity=".9" d="M204 420Q240 426 276 420V430Q240 436 204 430Z"/>
+    <path fill="url(#garita-night-opening)" d="M150 344Q155 334 160 346V408L150 406Z"/>
+    <path fill="url(#garita-night-opening)" d="M330 344Q325 334 320 346V408L330 406Z"/>
+  </g>
+
+  <g id="roof">
+    <path fill="url(#garita-night-stone)" d="M124 250L132 264A108 14.0 0 0 0 348 264L356 250A116 15.1 0 0 0 124 250Z"/>
+    <path fill="url(#garita-night-trim)" d="M110 228Q103 239 110 250A130 16.9 0 0 0 370 250Q377 239 370 228A130 16.9 0 0 0 110 228Z"/>
+    <ellipse cx="240" cy="228" rx="130" ry="16.9" fill="url(#garita-night-lip)"/>
+    <path fill="url(#garita-night-dome)" d="M124 228C124 150 176 106 240 92C304 106 356 150 356 228A116 15 0 0 1 124 228Z"/>
+    <path fill="none" stroke="#8fb4de" stroke-opacity=".3" stroke-width="2" d="M240 92C196 118 176 170 178 240M240 92C284 118 304 170 302 240"/>
+    <path fill="url(#garita-night-trim)" d="M216 84Q207 91 210 98A30 3.9 0 0 0 270 98Q273 91 264 84A24 3.1 0 0 0 216 84Z"/>
+    <ellipse cx="240" cy="84" rx="24" ry="3.1" fill="url(#garita-night-lip)"/>
+    <path fill="url(#garita-night-stone)" d="M231 66L226 84A14 1.8 0 0 0 254 84L249 66A9 1.2 0 0 0 231 66Z"/>
+    <circle cx="240" cy="50" r="20" fill="url(#garita-night-dome)"/>
+    <path fill="url(#garita-night-stone)" d="M240 8Q243 24 248 32A8 3 0 0 1 232 32Q237 24 240 8Z"/>
+  </g>
+</svg>

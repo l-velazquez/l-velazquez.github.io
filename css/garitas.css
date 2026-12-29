@@ -1,0 +1,336 @@
+.garitas img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.garitas figure {
+  margin: 0;
+}
+.garitas figcaption {
+  margin-top: 12px;
+  color: var(--body);
+}
+
+/* Every version stands on the same line, with the final one closest. */
+.lineup {
+  overflow: hidden;
+  padding-top: clamp(40px, 5.5vw, 80px);
+  background: linear-gradient(105deg, var(--paper) 2%, var(--sea) 85%);
+  border-bottom: 1px solid var(--edge);
+}
+.lineup p {
+  max-width: 34em;
+  margin-top: 18px;
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+.lineup ul {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  width: min(94%, 1360px);
+  margin: clamp(36px, 5vw, 64px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+.lineup li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.lineup li:last-child {
+  flex-grow: 2.1;
+}
+.lineup a {
+  display: block;
+  width: auto;
+}
+.lineup img {
+  width: 100%;
+}
+
+.round {
+  padding-top: clamp(56px, 7vw, 104px);
+}
+.note {
+  max-width: 38em;
+  margin-bottom: 36px;
+}
+.note p {
+  margin-top: 14px;
+  font-size: clamp(18px, 1.5vw, 20px);
+}
+.round:last-child {
+  padding-bottom: clamp(56px, 7vw, 104px);
+}
+/* The choice that moved on to the next round. */
+.pick figcaption {
+  color: var(--accent);
+  font-weight: 650;
+}
+.pick figcaption::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  background: currentColor;
+}
+
+#first {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+#first .note {
+  margin: 0;
+}
+.solo img {
+  width: min(340px, 80%);
+  margin: auto;
+}
+.solo figcaption {
+  text-align: center;
+}
+
+.six {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1.35fr;
+  gap: 16px;
+}
+.six figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px 20px 16px;
+  border-radius: 15px;
+  background: #e3effb;
+}
+.six img {
+  width: 100%;
+  max-height: 210px;
+  object-fit: contain;
+  margin: auto;
+}
+.six :is(.night, .badge) {
+  grid-row: span 2;
+}
+.six .night {
+  grid-column: 1;
+  background: #0b1a30;
+}
+.six .badge {
+  grid-area: 1 / 4 / span 2;
+  background: #bfdcf6;
+}
+.six :is(.night, .badge) img {
+  max-height: 440px;
+}
+.six .sunset {
+  background: #fbe3cc;
+}
+.six .ink {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.six .faceted {
+  background: #d3eee7;
+}
+.six figcaption {
+  margin: 0;
+  color: #10243a;
+}
+.six .night figcaption {
+  color: #eff7ff;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.pair img,
+.places img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.domes,
+.surfaces {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.domes img {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+.surfaces img {
+  width: 100%;
+}
+.windows {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.windows img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.make {
+  margin-top: clamp(56px, 7vw, 104px);
+  background: var(--sea);
+  border-block: 1px solid var(--edge);
+}
+.make > .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 6%;
+  padding-top: 48px;
+}
+.make canvas {
+  display: block;
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+.make form {
+  display: grid;
+  gap: 24px;
+  align-self: center;
+  padding-bottom: 48px;
+}
+.make form > p {
+  margin-top: -12px;
+  font-size: 20px;
+}
+.make fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.make legend,
+.range span {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.range {
+  display: grid;
+}
+.range input {
+  width: min(100%, 380px);
+  height: 32px;
+  margin: 0;
+  accent-color: var(--button);
+}
+.make fieldset label {
+  position: relative;
+}
+.make fieldset input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.make fieldset span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+.make input:checked + span {
+  border-color: var(--button);
+  background: var(--button);
+  color: #fff;
+}
+.make input:focus-visible + span {
+  outline: 3px solid #cf7018;
+  outline-offset: 3px;
+}
+.make fieldset label:hover input:not(:checked) + span {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 20px;
+}
+.places .wide {
+  grid-column: 1 / -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lineup img {
+    transform-origin: 50% 100%;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .lineup a:hover img {
+    transform: scale(1.08);
+  }
+}
+@media (max-width: 800px) {
+  #first,
+  .make > .wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .make canvas {
+    order: 1;
+    width: 260px;
+  }
+  .make form {
+    padding-bottom: 0;
+  }
+  /* Two rows on phones, so each garita stays big enough to read. */
+  .lineup ul {
+    flex-wrap: wrap;
+  }
+  .lineup li {
+    flex: 0 0 20%;
+  }
+  .lineup li:last-child {
+    flex-basis: 46%;
+  }
+  .six,
+  .domes,
+  .surfaces {
+    grid-template-columns: 1fr 1fr;
+  }
+  .six :is(.night, .badge) {
+    grid-area: auto;
+  }
+  .six :is(.night, .badge) img {
+    max-height: 210px;
+  }
+  .windows {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .windows figure {
+    grid-column: span 2;
+  }
+  .windows figure:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 520px) {
+  .pair,
+  .places {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" role="img" aria-labelledby="garita-flat-title">
+  <title id="garita-flat-title">Garita in flat colors</title>
+  <defs>
+    <mask id="garita-flat-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="720">
+      <path fill="#fff" d="M220 634L232 656A8 1.0 0 0 0 248 656L260 634A20 2.6 0 0 0 220 634Z"/>
+      <path fill="#fff" d="M194 602L214 634A26 3.4 0 0 0 266 634L286 602A46 6.0 0 0 0 194 602Z"/>
+      <path fill="#fff" d="M186 588L186 604A54 7.0 0 0 0 294 604L294 588A54 7.0 0 0 0 186 588Z"/>
+      <path fill="#fff" d="M158 552L188 588A52 6.8 0 0 0 292 588L322 552A82 10.7 0 0 0 158 552Z"/>
+      <path fill="#fff" d="M146 536L146 554A94 12.2 0 0 0 334 554L334 536A94 12.2 0 0 0 146 536Z"/>
+      <path fill="#fff" d="M118 496L150 536A90 11.7 0 0 0 330 536L362 496A122 15.9 0 0 0 118 496Z"/>
+      <path fill="#fff" d="M104 474L104 498A136 17.7 0 0 0 376 498L376 474A136 17.7 0 0 0 104 474Z"/>
+      <path fill="#fff" d="M136 262L136 474A104 13.5 0 0 0 344 474L344 262A104 13.5 0 0 0 136 262Z"/>
+      <path fill="#fff" d="M104 228L104 254A136 17.7 0 0 0 376 254L376 228A136 17.7 0 0 0 104 228Z"/>
+      <path fill="#fff" d="M124 228C124 150 176 106 240 92C304 106 356 150 356 228A116 15 0 0 1 124 228Z"/>
+      <path fill="#fff" d="M216 84H264L270 98Q240 106 210 98ZM231 66H249L254 86H226ZM240 8Q243 24 250 36H230Q237 24 240 8Z"/>
+      <circle cx="240" cy="50" r="20" fill="k"/>
+      <path fill="#fff" d="M214 420V339A26 26 0 0 1 266 339V420ZM150 344Q155 334 160 346V408L150 406ZM330 344Q325 334 320 346V408L330 406Z"/>
+      <path fill="#fff" d="M202 418H278V430H202Z"/>
+    </mask>
+  </defs>
+  <path fill="#bfdcf6" d="M16 450L240 478V720H16Z"/>
+  <path fill="#185d9b" d="M464 450L240 478V720H464Z"/>
+  <path fill="#e4f1fd" d="M16 450L240 478V500L16 472Z"/>
+  <path fill="#2f7cc0" d="M464 450L240 478V500L464 472Z"/>
+  <g>
+    <path fill="#7db6ea" d="M220 634L232 656A8 1.0 0 0 0 248 656L260 634A20 2.6 0 0 0 220 634Z"/>
+    <path fill="#f4f9ff" d="M194 602L214 634A26 3.4 0 0 0 266 634L286 602A46 6.0 0 0 0 194 602Z"/>
+    <path fill="#7db6ea" d="M186 588L186 604A54 7.0 0 0 0 294 604L294 588A54 7.0 0 0 0 186 588Z"/>
+    <path fill="#f4f9ff" d="M158 552L188 588A52 6.8 0 0 0 292 588L322 552A82 10.7 0 0 0 158 552Z"/>
+    <path fill="#7db6ea" d="M146 536L146 554A94 12.2 0 0 0 334 554L334 536A94 12.2 0 0 0 146 536Z"/>
+    <path fill="#f4f9ff" d="M118 496L150 536A90 11.7 0 0 0 330 536L362 496A122 15.9 0 0 0 118 496Z"/>
+    <path fill="#7db6ea" d="M104 474L104 498A136 17.7 0 0 0 376 498L376 474A136 17.7 0 0 0 104 474Z"/>
+    <path fill="#f4f9ff" d="M136 262L136 474A104 13.5 0 0 0 344 474L344 262A104 13.5 0 0 0 136 262Z"/>
+    <path fill="#7db6ea" d="M104 228L104 254A136 17.7 0 0 0 376 254L376 228A136 17.7 0 0 0 104 228Z"/>
+    <path fill="#1767ad" d="M124 228C124 150 176 106 240 92C304 106 356 150 356 228A116 15 0 0 1 124 228Z"/>
+    <path fill="#7db6ea" d="M216 84H264L270 98Q240 106 210 98ZM231 66H249L254 86H226ZM240 8Q243 24 250 36H230Q237 24 240 8Z"/>
+    <circle cx="240" cy="50" r="20" fill="#1767ad"/>
+    <path fill="#10243a" d="M214 420V339A26 26 0 0 1 266 339V420ZM150 344Q155 334 160 346V408L150 406ZM330 344Q325 334 320 346V408L330 406Z"/>
+    <path fill="#7db6ea" d="M202 418H278V430H202Z"/>
+  </g>
+  <path fill="#10243a" fill-opacity=".2" mask="url(#garita-flat-shape)" d="M284 0H480V720H284Z"/>
+</svg>

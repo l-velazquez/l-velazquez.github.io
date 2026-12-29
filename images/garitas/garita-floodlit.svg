@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" role="img" aria-labelledby="garita-floodlit-title">
+  <title id="garita-floodlit-title">Floodlit garita on the corner of a fortress wall</title>
+  <defs>
+    <linearGradient id="garita-floodlit-dome" x2="0" y2="1"><stop offset="0" stop-color="#4a2013"/><stop offset="0.55" stop-color="#6b2f19"/><stop offset="1" stop-color="#93401f"/></linearGradient>
+    <linearGradient id="garita-floodlit-cornice" x2="0" y2="1"><stop offset="0" stop-color="#7a3018"/><stop offset="0.45" stop-color="#c9512a"/><stop offset="1" stop-color="#a03c1e"/></linearGradient>
+    <linearGradient id="garita-floodlit-upper" x2="0" y2="1"><stop offset="0" stop-color="#7c301a"/><stop offset="0.25" stop-color="#9c3f21"/><stop offset="1" stop-color="#bb4c27"/></linearGradient>
+    <linearGradient id="garita-floodlit-lower" x2="0" y2="1"><stop offset="0" stop-color="#c65228"/><stop offset="1" stop-color="#de602e"/></linearGradient>
+    <linearGradient id="garita-floodlit-corbel" x2="0" y2="1"><stop offset="0" stop-color="#e0612f"/><stop offset="0.4" stop-color="#ef6e36"/><stop offset="1" stop-color="#ff8b4a"/></linearGradient>
+    <linearGradient id="garita-floodlit-round" x2="1" y2="0"><stop offset="0" stop-color="#2a0d08" stop-opacity="0.45"/><stop offset="0.22" stop-color="#ffb27a" stop-opacity="0.16"/><stop offset="0.5" stop-color="#2a0d08" stop-opacity="0"/><stop offset="1" stop-color="#2a0d08" stop-opacity="0.62"/></linearGradient>
+    <linearGradient id="garita-floodlit-parapet" x2="1" y2="0"><stop offset="0" stop-color="#d4562a"/><stop offset="0.35" stop-color="#b04423"/><stop offset="1" stop-color="#6a2715"/></linearGradient>
+    <filter id="garita-floodlit-stone" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".022 .034" numOctaves="6" seed="7" result="noise"/>
+      <feColorMatrix in="noise" values="0 0 0 0 .2  0 0 0 0 .05  0 0 0 0 .02  1.5 .9 0 0 -1.02" result="stain"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".16 .22" numOctaves="3" seed="3" result="fine"/>
+      <feColorMatrix in="fine" values="0 0 0 0 1  0 0 0 0 .72  0 0 0 0 .4  0 1.1 0 0 -.5" result="grain"/>
+      <feMerge result="texture"><feMergeNode in="SourceGraphic"/><feMergeNode in="stain"/><feMergeNode in="grain"/></feMerge>
+      <feComposite in="texture" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <linearGradient id="garita-floodlit-face" x2="0" y2="1"><stop offset="0" stop-color="#d4582a"/><stop offset="0.6" stop-color="#f58540"/><stop offset="1" stop-color="#ff9d4e"/></linearGradient>
+    <linearGradient id="garita-floodlit-right" x2="1" y2="0"><stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="garita-floodlit-down" x2="0" y2="1"><stop offset="0.74" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="garita-floodlit-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="720">
+      <path fill="url(#garita-floodlit-right)" d="M0 0H480V720H0Z"/>
+      <path fill="url(#garita-floodlit-down)" d="M0 0H480V720H0Z"/>
+    </mask>
+    <clipPath id="garita-floodlit-corner"><path d="M0 0H480V326L315 347Q303 398 291 449L257 603L225 720H0Z"/></clipPath>
+  </defs>
+  <g id="garita" clip-path="url(#garita-floodlit-corner)">
+    <g transform="translate(4.800 -42) scale(.75)">
+    <g filter="url(#garita-floodlit-stone)">
+      <path fill="url(#garita-floodlit-corbel)" d="M209 644Q180 664 181 690Q183 714 214 726Q226 756 262 776Q284 792 292 826L316 850Q306 872 318 886Q337 898 356 886Q368 872 358 850L382 826Q390 792 412 776Q448 756 460 726Q491 714 493 690Q494 664 465 644Q337 628 209 644Z"/>
+      <path fill="url(#garita-floodlit-lower)" d="M209 606Q337 588 465 606V652Q337 636 209 652Z"/>
+      <path fill="url(#garita-floodlit-lower)" d="M218 484Q337 468 456 484V614Q337 598 218 614Z"/>
+      <path fill="url(#garita-floodlit-upper)" d="M224 300H450V492Q337 476 224 492Z"/>
+      <path fill="url(#garita-floodlit-cornice)" d="M218 262Q214 276 199 284Q192 292 202 300Q220 306 224 324Q337 306 450 324Q454 306 472 300Q482 292 475 284Q460 276 456 262Q337 240 218 262Z"/>
+      <path fill="url(#garita-floodlit-dome)" d="M219 268C219 190 268 134 337 130C406 134 455 190 455 268Q337 252 219 268Z"/>
+      <path fill="url(#garita-floodlit-cornice)" d="M306 134V114Q318 112 320 106H354Q356 112 368 114V134Q337 126 306 134Z"/>
+      <path fill="url(#garita-floodlit-cornice)" d="M328 94H346L350 108H324Z"/>
+      <circle cx="337" cy="83" r="16" fill="url(#garita-floodlit-cornice)"/>
+    </g>
+    <path fill="url(#garita-floodlit-round)" d="M219 268C219 190 268 134 337 130C406 134 455 190 455 268Q337 252 219 268Z"/>
+    <path fill="url(#garita-floodlit-round)" d="M219 268Q337 252 455 268L456 262Q460 276 475 284Q482 292 472 300Q454 306 450 324V482L456 484V604L465 606V644Q494 664 493 690Q491 714 460 726Q448 756 412 776Q390 792 382 826L358 850Q368 872 356 886Q337 898 318 886Q306 872 316 850L292 826Q284 792 262 776Q226 756 214 726Q183 714 181 690Q180 664 209 644V606L218 604V484L224 482V324Q220 306 202 300Q192 292 199 284Q214 276 218 262Z"/>
+    <g fill="none" stroke="#240a06" stroke-linecap="round">
+      <path stroke-width="5" stroke-opacity=".75" d="M219 268Q337 252 455 268M209 652Q337 636 465 652"/>
+      <path stroke-width="4" stroke-opacity=".6" d="M221 483Q337 467 453 483M214 605Q337 589 460 605"/>
+      <path stroke-width="3" stroke-opacity=".3" d="M214 726Q337 708 460 726M262 776Q337 764 412 776M300 830Q337 822 374 830M337 130Q306 180 304 256"/>
+    </g>
+    <path fill="#190806" d="M331 383H353V452H331Z"/>
+    <path fill="#ffc98f" d="M335 418H346V449H335Z"/>
+    </g>
+  </g>
+  <g id="wall" mask="url(#garita-floodlit-fade)">
+    <path filter="url(#garita-floodlit-stone)" fill="url(#garita-floodlit-parapet)" d="M312 344L480 324V428L288 450Q300 396 312 344Z"/>
+    <path filter="url(#garita-floodlit-stone)" fill="url(#garita-floodlit-face)" d="M288 446L254 602L222 720H480V424Z"/>
+    <path fill="none" stroke="#1d0805" stroke-width="5" stroke-opacity=".8" d="M288 449L480 427"/>
+  </g>
+</svg>
