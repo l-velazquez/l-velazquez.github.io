@@ -47,9 +47,11 @@
       for (const card of document.querySelectorAll(".project")) {
         card.hidden =
           selected.dataset.filter !== "all" &&
-          card.dataset.category !== selected.dataset.filter;
+          !card.dataset.category.split(" ").includes(selected.dataset.filter);
         if (!card.hidden) count++;
       }
+      for (const panel of document.querySelectorAll("[data-tab]"))
+        panel.hidden = panel.dataset.tab !== selected.dataset.filter;
       for (const group of document.querySelectorAll(".year-group"))
         group.hidden = !group.querySelector(".project:not([hidden])");
       const noun = root.lang === "es" ? "proyecto" : "project";
@@ -63,7 +65,7 @@
     }
     // Projects that stay glide to their new place; new ones fade in.
     function animateProjects(update) {
-      const items = [...document.querySelectorAll(".year-heading, .project")];
+      const items = [...document.querySelectorAll("[data-tab], .year-heading, .project")];
       const place = (el) => el.getBoundingClientRect();
       const before = new Map(items.map((el) => [el, place(el)]));
       // Measured mid-flight, so a quick second click continues smoothly.

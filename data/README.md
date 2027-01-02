@@ -4,6 +4,7 @@ Edit `projects.json` and run `node scripts/build-projects.mjs` from the reposito
 
 - The catalog is grouped by year, and array order breaks ties. Use a unique lowercase ID and keep existing IDs stable for links.
 - Use `apps`, `data`, `web`, `systems`, or `hardware` for the category.
+- Add `"raspberryPi": true` to also list a project in the Raspberry Pi tab, under the 3D board.
 - The homepage shows a single row of three projects. To put one there, give it a `homeOrder` number for its position, an `image` and a one-sentence `summary` in English and Spanish. Add a `homeTitle` if the full title uses an acronym visitors may not know. Each card opens the project’s catalog entry. Omit both fields for catalog-only projects.
 - Set `featured` to `wide` to show the whole preview on a colored backdrop and the technical details in the catalog.
 - Set `compact` to `true` to list older work as a single row without its image.
@@ -20,6 +21,16 @@ For a public campus project, add both `live` and `image` to the role entry. The 
 ## Homepage map
 
 `sea-map.js` rolls waves through the sea lines on the homepage. It draws `waves.webp` with help from `coast.webp`, which covers the same area and stores the distance to the nearest shore, up to 1,000 pixels of `waves.webp`, as `sqrt(distance / 1000)`. If you redraw the map, remake both so they still line up.
+
+## Raspberry Pi 5 model
+
+`models/raspberry-pi-5.glb` is Raspberry Pi’s own [“With Graphics” STEP file](https://pip.raspberrypi.com/categories/892-raspberry-pi-5), released under the MIT License. Keep `raspberry-pi-5-LICENSE.txt` beside it. To make the file small enough for the web, it was meshed with OpenCASCADE, the smallest resistors and capacitors became plain boxes in Blender and the result was compressed with `gltfpack -cc -vp 14 -si 0.5 -se 0.0005`. A looser `-se` makes the smallest parts disappear. One unit is one centimeter. The gold pads around the four mounting holes aren’t in the STEP file; they were added from the official mechanical drawing.
+
+The ambient occlusion is baked in with Blender Cycles (distance 0.9), as vertex colors on the parts and as a texture on the flat green board. The printed markings were hidden while baking so they don’t shade what they are printed on.
+
+`images/projects/raspberry-pi-5.webp` shows while the model loads. It is the opening view of `pi-model.js` on a transparent 4:3 frame, so render it again if the model, lighting or opening angle changes.
+
+`pi-model.js` shows it with `vendor/three-viewer.js`, an esbuild bundle of the parts of three.js 0.180.0 that the page uses.
 
 ## Certification map
 

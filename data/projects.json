@@ -209,6 +209,7 @@
   {
     "id": "clock",
     "category": "hardware",
+    "raspberryPi": true,
     "year": 2025,
     "title": { "en": "LED Matrix Clock", "es": "Reloj de matriz LED" },
     "image": "images/projects/clock.svg",
