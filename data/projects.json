@@ -1,12 +1,16 @@
 [
   {
     "id": "certificaciones",
+    "homeOrder": 1,
+    "summary": {
+      "en": "Search more than 4,000 university certifications in English or Spanish.",
+      "es": "Busca entre más de 4,000 certificaciones universitarias en español o inglés."
+    },
     "caseStudy": "certificaciones.html",
     "detailLink": { "text": "EmbeddingGemma 2", "url": "https://huggingface.co/google/embeddinggemma-2" },
     "category": "data",
     "year": 2026,
     "featured": "wide",
-    "homeOrder": 1,
     "title": { "en": "RCM certification search", "es": "Buscador de certificaciones del RCM" },
     "role": {
       "en": "UPR Medical Sciences · Software Engineer",
@@ -26,11 +30,15 @@
   },
   {
     "id": "facturando",
+    "homeOrder": 3,
+    "summary": {
+      "en": "Add your hours to a calendar and get a finished invoice.",
+      "es": "Anota tus horas en un calendario y obtén la factura lista."
+    },
     "caseStudy": "facturando.html",
     "category": "apps",
     "year": 2026,
     "featured": "wide",
-    "homeOrder": 4,
     "title": "Facturando",
     "image": "images/projects/facturando-card.webp",
     "stack": ["Django", "Typst", "PostgreSQL", "Neon"],
@@ -48,7 +56,6 @@
     "category": "apps",
     "year": 2026,
     "featured": "wide",
-    "homeOrder": 5,
     "title": "azul-code",
     "image": "images/projects/azul.webp",
     "repo": "ai-codeing-stats",
@@ -66,8 +73,6 @@
     "id": "pele",
     "category": "apps",
     "year": 2026,
-    "featured": "standard",
-    "homeOrder": 6,
     "title": "Pele Studio",
     "image": "images/projects/pele.webp",
     "repo": "pele-studio",
@@ -104,8 +109,6 @@
     "id": "subwasm",
     "category": "apps",
     "year": 2026,
-    "featured": "standard",
-    "homeOrder": 7,
     "title": "Subwasm",
     "image": "images/projects/subwasm.webp",
     "repo": "subwasm",
@@ -143,7 +146,6 @@
     "category": "web",
     "year": 2026,
     "featured": "wide",
-    "homeOrder": 8,
     "title": "Caribbean Health AI Congress",
     "image": "images/projects/chaic.webp",
     "repo": "CHAIC",
@@ -186,8 +188,6 @@
     "id": "flood",
     "category": "data",
     "year": 2025,
-    "featured": "standard",
-    "homeOrder": 3,
     "title": {
       "en": "Puerto Rico Flood Hazard Map",
       "es": "Mapa de inundaciones de Puerto Rico"
@@ -224,10 +224,13 @@
   },
   {
     "id": "health",
+    "homeOrder": 2,
+    "summary": {
+      "en": "Compare health risk with social factors across Puerto Rico.",
+      "es": "Compara el riesgo de salud con factores sociales en Puerto Rico."
+    },
     "category": "data",
     "year": 2024,
-    "featured": "standard",
-    "homeOrder": 2,
     "title": {
       "en": "SDOH Health Risk Dashboard",
       "es": "Riesgo de salud y determinantes sociales"

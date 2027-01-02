@@ -1,7 +1,7 @@
 // Run from the repository root with node scripts/build-projects.mjs.
 // Keep all project copy in data/projects.json. Projects are listed newest first
 // by "year" (the year work started); array order breaks ties within a year.
-// The homepage lists featured projects by "homeOrder" instead.
+// The homepage shows only projects with a "homeOrder", in that order.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const projects = JSON.parse(readFileSync("data/projects.json", "utf8")).sort(
@@ -17,15 +17,15 @@ const categories = {
 };
 const ids = new Set();
 for (const project of projects) {
-  const { id, category, image, featured, homeOrder, year, until } = project;
+  const { id, category, image, featured, homeOrder, summary, year, until } = project;
   if (
     !/^[a-z][a-z0-9-]*$/.test(id) ||
     ids.has(id) ||
     !Object.hasOwn(categories, category) ||
     category === "all" ||
     (project.role ? (!project.role.en || !project.role.es || (project.live && !existsSync(image))) : !existsSync(image) || !(project.repo || project.caseStudy)) ||
-    ![undefined, "standard", "wide"].includes(featured) ||
-    Boolean(featured) !== Number.isInteger(homeOrder) ||
+    ![undefined, "wide"].includes(featured) ||
+    (homeOrder !== undefined && !(Number.isInteger(homeOrder) && existsSync(image) && summary?.en && summary.es)) ||
     !Number.isInteger(year) ||
     ![undefined, "present"].includes(until) && !(Number.isInteger(until) && until > year)
   ) {
@@ -80,7 +80,7 @@ function link(url, text) {
   const internal = !url.startsWith("https://");
   return `<a href="${escape(url)}">${text}${internal ? internalArrow : arrow}</a>`;
 }
-function projectLinks(p, home) {
+function projectLinks(p) {
   const links = [];
   if (p.role) {
     if (p.live) links.push(link(p.live, label("Search certifications", "Buscar certificaciones")));
@@ -98,23 +98,29 @@ function projectLinks(p, home) {
             : label("Open app", "Abrir aplicación"),
       ),
     );
-  } else if (home && !p.caseStudy) {
-    links.push(link("projects.html#" + p.id, label("Explore project", "Ver proyecto")));
   }
   if (p.caseStudy) links.push(link(p.caseStudy, label("Read the story", "Leer la historia")));
   if (p.repo) links.push(link("https://github.com/l-velazquez/" + p.repo, label("Source code", "Código fuente")));
   return links;
 }
+// The homepage only introduces a project. Its catalog entry has the rest.
+function homeCard(p) {
+  return `<article id="${p.id}" class="project">
+  <div class="preview"><img src="${escape(p.image)}" loading="lazy" alt=""></div>
+  <h3><a href="projects.html#${p.id}">${localize(p.title)}</a></h3>
+  <p>${localize(p.summary)}</p>
+</article>`;
+}
 // Grouped cards sit under a year heading, so they only repeat multi-year ranges.
-function card(p, home, grouped) {
-  const tag = grouped || home ? "h3" : "h2";
+function card(p, grouped) {
+  const tag = grouped ? "h3" : "h2";
   const title = `<${tag} id="${p.id}-title">${localize(p.title)}</${tag}>`;
   const role = p.role
     ? `<p class="role-line">${localize(p.role)}${grouped && !p.until ? "" : " · " + years(p)}</p>`
     : "";
   const stack = `<div class="stack">${p.stack.map(escape).join(" &nbsp;·&nbsp; ")}</div>`;
   const howItWorks = `<details><summary>${label("How it works", "Cómo funciona")}</summary><p>${projectDetails(p)}</p></details>`;
-  const links = projectLinks(p, home);
+  const links = projectLinks(p);
   const actions = links.length ? `<div class="actions">\n      ${links.join("\n      ")}\n    </div>` : "";
   const attributes = `id="${p.id}" data-category="${p.category}"`;
 
@@ -133,7 +139,7 @@ function card(p, home, grouped) {
   </div>
 </article>`;
   }
-  if (p.role && !home) {
+  if (p.role) {
     return `<article ${attributes} class="project public-work">
   <a class="preview" href="${escape(p.live)}" aria-labelledby="${p.id}-title"><img src="${escape(p.image)}" alt=""></a>
   <div class="project-info">
@@ -147,7 +153,7 @@ function card(p, home, grouped) {
   }
   const wide = p.featured === "wide";
   const destination =
-    p.live || p.caseStudy || (home ? "projects.html#" + p.id : "https://github.com/l-velazquez/" + p.repo);
+    p.live || p.caseStudy || "https://github.com/l-velazquez/" + p.repo;
   return `<article ${attributes} class="project${wide ? " wide" : ""}">
   <a class="preview" href="${escape(destination)}" aria-labelledby="${p.id}-title">
     <img src="${escape(p.image)}" loading="lazy" alt="">
@@ -157,7 +163,7 @@ function card(p, home, grouped) {
     ${title}
     <p>${localize(p.description)}</p>
     ${stack}
-    ${home ? "" : wide ? `<p>${projectDetails(p)}</p>` : howItWorks}
+    ${wide ? `<p>${projectDetails(p)}</p>` : howItWorks}
     ${actions}
   </div>
 </article>`;
@@ -169,7 +175,7 @@ function yearGroups(list) {
       (year) => `<section class="year-group" aria-labelledby="year-${year}">
 <h2 class="year-heading" id="year-${year}">${year}</h2>
 <div class="projects">
-${list.filter((p) => p.year === year).map((p) => card(p, false, true)).join("\n")}
+${list.filter((p) => p.year === year).map((p) => card(p, true)).join("\n")}
 </div>
 </section>`,
     )
@@ -180,7 +186,7 @@ for (const file of ["index.html", "projects.html", "styleguide.html"]) {
   const home = file === "index.html";
   const list = projects.filter((p) =>
     home
-      ? p.featured
+      ? p.homeOrder
       : file === "styleguide.html"
         ? ["health", "packet"].includes(p.id)
         : true,
@@ -197,7 +203,7 @@ ${filters}
   const block = `<!-- catalog:start -->
 <!-- Generated by scripts/build-projects.mjs from data/projects.json -->
 ${controls}
-${grouped ? yearGroups(list) : `<div class="projects">\n${list.map((p) => card(p, home)).join("\n")}\n</div>`}
+${grouped ? yearGroups(list) : `<div class="projects">\n${list.map((p) => (home ? homeCard(p) : card(p))).join("\n")}\n</div>`}
 <!-- catalog:end -->`;
   const page = readFileSync(file, "utf8");
   const region = /<!-- catalog:start -->[\s\S]*?<!-- catalog:end -->/;
