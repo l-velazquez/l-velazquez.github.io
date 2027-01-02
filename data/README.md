@@ -4,7 +4,7 @@ Edit `projects.json` and run `node scripts/build-projects.mjs` from the reposito
 
 - The catalog is grouped by year, and array order breaks ties. Use a unique lowercase ID and keep existing IDs stable for links.
 - Use `apps`, `data`, `web`, `systems`, or `hardware` for the category.
-- The homepage shows a single row of three projects. To put one there, give it a `homeOrder` number for its position, an `image` and a one-sentence `summary` in English and Spanish. Each card opens the project’s catalog entry. Omit both fields for catalog-only projects.
+- The homepage shows a single row of three projects. To put one there, give it a `homeOrder` number for its position, an `image` and a one-sentence `summary` in English and Spanish. Add a `homeTitle` if the full title uses an acronym visitors may not know. Each card opens the project’s catalog entry. Omit both fields for catalog-only projects.
 - Set `featured` to `wide` to show the whole preview on a colored backdrop and the technical details in the catalog.
 - Set `compact` to `true` to list older work as a single row without its image.
 - Use the GitHub repository name under l-velazquez for `repo`. Add an optional HTTPS `live` URL for a demo. For a private repository, omit `repo` and set `caseStudy` to a local story page.

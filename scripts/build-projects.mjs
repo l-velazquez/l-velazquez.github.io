@@ -107,7 +107,7 @@ function projectLinks(p) {
 function homeCard(p) {
   return `<article id="${p.id}" class="project">
   <div class="preview"><img src="${escape(p.image)}" loading="lazy" alt=""></div>
-  <h3><a href="projects.html#${p.id}">${localize(p.title)}</a></h3>
+  <h3><a href="projects.html#${p.id}">${localize(p.homeTitle ?? p.title)}&nbsp;${internalArrow}</a></h3>
   <p>${localize(p.summary)}</p>
 </article>`;
 }

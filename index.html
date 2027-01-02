@@ -159,7 +159,7 @@
               <span data-es="Desarrollo software para la salud, la investigación y la vida diaria, desde mapas de Puerto Rico hasta herramientas de desarrollo y aplicaciones de escritorio.">I build software for healthcare, research, and everyday use, from interactive maps of Puerto Rico to developer tools and desktop apps.</span>
             </p>
             <div class="buttons">
-              <a class="primary" href="projects.html"
+              <a class="primary" href="#work"
                 ><span data-es="Ver proyectos">Explore my work</span>
                 <svg
                   class="arrow"
@@ -223,7 +223,7 @@
           </div>
         </div>
       </section>
-      <section class="wrap work">
+      <section id="work" class="wrap work">
         <div class="heading">
           <h2><span data-es="Proyectos destacados">Selected work</span></h2>
           <a href="projects.html"
@@ -249,30 +249,21 @@
         <div class="projects">
         <article id="certificaciones" class="project">
           <div class="preview"><img src="images/projects/certificaciones.png" loading="lazy" alt=""></div>
-          <h3><a href="projects.html#certificaciones"><span data-es="Buscador de certificaciones del RCM">RCM certification search</span></a></h3>
-          <p><span data-es="Busca entre más de 4,000 certificaciones universitarias en español o inglés.">Search more than 4,000 university certifications in English or Spanish.</span></p>
+          <h3><a href="projects.html#certificaciones"><span data-es="Buscador de certificaciones universitarias">University certification search</span>&nbsp;<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3>
+          <p><span data-es="Busca entre más de 4,000 certificaciones en español o inglés.">Search more than 4,000 certifications in English or Spanish.</span></p>
         </article>
         <article id="health" class="project">
           <div class="preview"><img src="images/health.webp" loading="lazy" alt=""></div>
-          <h3><a href="projects.html#health"><span data-es="Riesgo de salud y determinantes sociales">SDOH Health Risk Dashboard</span></a></h3>
-          <p><span data-es="Compara el riesgo de salud con factores sociales en Puerto Rico.">Compare health risk with social factors across Puerto Rico.</span></p>
+          <h3><a href="projects.html#health"><span data-es="Mapa de riesgo de salud de Puerto Rico">Puerto Rico health risk map</span>&nbsp;<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3>
+          <p><span data-es="Compara el riesgo de salud con factores sociales por municipio y código postal.">Compare health risk with social factors by town and ZIP code.</span></p>
         </article>
         <article id="facturando" class="project">
           <div class="preview"><img src="images/projects/facturando-card.webp" loading="lazy" alt=""></div>
-          <h3><a href="projects.html#facturando">Facturando</a></h3>
+          <h3><a href="projects.html#facturando">Facturando&nbsp;<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3>
           <p><span data-es="Anota tus horas en un calendario y obtén la factura lista.">Add your hours to a calendar and get a finished invoice.</span></p>
         </article>
         </div>
         <!-- catalog:end -->
-      </section>
-      <section class="hire" aria-labelledby="hire-title">
-        <div class="wrap">
-          <div>
-            <h2 id="hire-title" data-es="Trabajemos juntos">Let’s work together</h2>
-            <p data-es="¿Necesitas un sitio web, una base de datos o conectar una API? Cuéntame qué tienes en mente.">Need a website, a database or an API connected? Tell me what you have in mind.</p>
-          </div>
-          <a class="secondary" href="lets-work.html"><span data-es="Ver cómo puedo ayudarte">See how I can help</span><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
-        </div>
       </section>
       <section class="about" aria-labelledby="about-title">
         <div class="wrap">
@@ -284,6 +275,15 @@
               <a href="stories.html"><span data-es="Leer mis historias">Read my stories</span><svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
             </div>
           </div>
+        </div>
+      </section>
+      <section class="hire" aria-labelledby="hire-title">
+        <div class="wrap">
+          <div>
+            <h2 id="hire-title" data-es="Trabajemos juntos">Let’s work together</h2>
+            <p data-es="¿Necesitas un sitio web, una base de datos o conectar una API? Cuéntame qué tienes en mente.">Need a website, a database or an API connected? Tell me what you have in mind.</p>
+          </div>
+          <a class="secondary" href="lets-work.html"><span data-es="Ver cómo puedo ayudarte">See how I can help</span><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
         </div>
       </section>
     </main>
@@ -315,21 +315,6 @@
               ><img src="images/logo/github.webp" alt="" />GitHub</a
             ><a href="https://www.linkedin.com/in/luis-f-velazquez-sosa/"
               ><img src="images/logo/linkedin.webp" alt="" />LinkedIn</a
-            ><a href="mailto:luisfj.velazquez@gmail.com"
-              ><svg
-                class="mail"
-                aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.8"
-              >
-                <path d="M2 5h20v14H2z M2 6l10 8L22 6" /></svg
-              ><span data-es="Correo">Email</span></a
             >
           </div>
         </div>

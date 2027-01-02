@@ -2,9 +2,10 @@
   {
     "id": "certificaciones",
     "homeOrder": 1,
+    "homeTitle": { "en": "University certification search", "es": "Buscador de certificaciones universitarias" },
     "summary": {
-      "en": "Search more than 4,000 university certifications in English or Spanish.",
-      "es": "Busca entre más de 4,000 certificaciones universitarias en español o inglés."
+      "en": "Search more than 4,000 certifications in English or Spanish.",
+      "es": "Busca entre más de 4,000 certificaciones en español o inglés."
     },
     "caseStudy": "certificaciones.html",
     "detailLink": { "text": "EmbeddingGemma 2", "url": "https://huggingface.co/google/embeddinggemma-2" },
@@ -225,9 +226,10 @@
   {
     "id": "health",
     "homeOrder": 2,
+    "homeTitle": { "en": "Puerto Rico health risk map", "es": "Mapa de riesgo de salud de Puerto Rico" },
     "summary": {
-      "en": "Compare health risk with social factors across Puerto Rico.",
-      "es": "Compara el riesgo de salud con factores sociales en Puerto Rico."
+      "en": "Compare health risk with social factors by town and ZIP code.",
+      "es": "Compara el riesgo de salud con factores sociales por municipio y código postal."
     },
     "category": "data",
     "year": 2024,

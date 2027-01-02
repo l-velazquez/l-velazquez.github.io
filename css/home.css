@@ -64,6 +64,10 @@ canvas.waves {
   inset: 0;
   border-radius: 15px;
 }
+.work h3 svg {
+  color: var(--accent);
+  vertical-align: -0.05em;
+}
 .work .project:hover h3 a {
   color: var(--accent);
 }
@@ -166,6 +170,10 @@ footer .fine .clock {
     aspect-ratio: 1.3;
     border-radius: 10px;
   }
+  /* Show the whole name instead of cutting it at both ends. */
+  #certificaciones .preview img {
+    object-fit: contain;
+  }
   .work h3 {
     align-self: end;
     margin: 0 0 4px;
@@ -208,10 +216,6 @@ footer .fine .clock {
   /* Without this, the tap areas of the address and these links overlap. */
   .lookout .social a {
     margin-block: 0;
-  }
-  /* The address above already opens an email. */
-  .lookout .social a:last-child {
-    display: none;
   }
   footer .lookout + .fine {
     flex-direction: row;
